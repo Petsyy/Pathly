@@ -27,14 +27,14 @@ export default function AppLayout({
 
             {/* Flash Messages */}
             {flash?.success && (
-                <div className="mx-auto max-w-7xl px-6 pt-4 sm:px-8">
+                <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8">
                     <div className="rounded-2xl border-2 border-charcoal bg-mint p-4 text-sm font-bold text-charcoal shadow-[3px_3px_0px_#29243A]">
                         {flash.success}
                     </div>
                 </div>
             )}
             {flash?.error && (
-                <div className="mx-auto max-w-7xl px-6 pt-4 sm:px-8">
+                <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8">
                     <div className="rounded-2xl border-2 border-charcoal bg-peach p-4 text-sm font-bold text-charcoal shadow-[3px_3px_0px_#29243A]">
                         {flash.error}
                     </div>
@@ -43,7 +43,7 @@ export default function AppLayout({
 
             {/* Optional Page Header */}
             {header && (
-                <header className="mx-auto max-w-7xl px-6 py-6 sm:px-8">
+                <header className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
                     {header}
                 </header>
             )}

@@ -3,20 +3,20 @@ import { HOW_IT_WORKS_STEPS } from '../data/howItWorks';
 
 export default function HowItWorksSection() {
     return (
-        <section id="how-it-works" className="relative scroll-mt-10 py-16 sm:py-24">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <section id="how-it-works" className="relative scroll-mt-10 py-12 sm:py-24">
+            <div className="mx-auto max-w-7xl px-4 sm:px-8">
                 {/* Header */}
                 <div className="max-w-xl">
                     <p className="font-heading text-sm font-semibold tracking-wide text-purple sm:text-base">
                         the plan, in three tiny steps
                     </p>
-                    <h2 className="mt-1 font-heading text-4xl font-bold tracking-tight text-charcoal sm:text-5xl lg:text-[54px] lg:leading-[1.1]">
+                    <h2 className="mt-1 font-heading text-3xl font-bold tracking-tight text-charcoal sm:text-5xl lg:text-[54px] lg:leading-[1.1]">
                         How it works
                     </h2>
                 </div>
 
                 {/* 3-Step Process Grid */}
-                <div className="relative mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10 lg:gap-16 sm:mt-16">
+                <div className="relative mt-10 grid grid-cols-1 gap-10 sm:mt-16 md:grid-cols-3 md:gap-10 lg:gap-16">
                     {/* Doodle Arrow: Step 1 to Step 2 */}
                     <div className="pointer-events-none absolute top-6 left-[28%] hidden w-16 select-none md:block lg:left-[29%] lg:w-20">
                         <svg

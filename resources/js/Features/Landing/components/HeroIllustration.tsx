@@ -7,15 +7,15 @@ export default function HeroIllustration() {
     const dataCareer = getCareerById('data-and-ai');
 
     return (
-        <div className="relative flex justify-center lg:col-span-5">
+        <div className="relative flex justify-center lg:col-span-5 max-w-full overflow-hidden sm:overflow-visible pt-8 pb-6 sm:pt-8 sm:pb-0">
             {/* Top sparkle */}
-            <span className="absolute -top-5 left-2 z-30 select-none text-2xl text-purple sm:-top-6 sm:left-1">
+            <span className="absolute top-2 left-4 z-30 select-none text-2xl text-purple sm:-top-5 sm:left-1">
                 ✦
             </span>
 
             {/* Lavender dotted backdrop */}
             <div
-                className="relative h-[420px] w-[310px] rounded-[2.5rem] bg-[#F1EBFC] sm:h-[435px] sm:w-[340px]"
+                className="relative h-[390px] w-[280px] rounded-[2rem] bg-[#F1EBFC] sm:h-[435px] sm:w-[340px] sm:rounded-[2.5rem]"
                 style={{
                     backgroundImage:
                         'radial-gradient(rgba(139, 92, 246, 0.28) 1.5px, transparent 1.5px)',
@@ -23,7 +23,7 @@ export default function HeroIllustration() {
                 }}
             >
                 {/* Playful Tag */}
-                <span className="absolute -top-5 right-5 -rotate-6 whitespace-nowrap font-heading text-xs font-semibold text-purple/80 select-none sm:-top-6 sm:right-6 sm:text-sm">
+                <span className="absolute -top-7 right-3 z-30 -rotate-6 whitespace-nowrap font-heading text-xs font-bold text-purple select-none sm:-top-8 sm:right-5 sm:text-sm">
                     which one is you?
                 </span>
 
@@ -34,8 +34,8 @@ export default function HeroIllustration() {
                         subtitle={codeCareer.title}
                         tag="</>"
                         color={codeCareer.color}
-                        rotationClass="-rotate-6"
-                        className="absolute top-4 -left-7 z-10 sm:top-5 sm:-left-9"
+                        rotationClass="-rotate-3 sm:-rotate-6"
+                        className="absolute top-4 -left-4 z-10 sm:top-6 sm:-left-9 scale-90 sm:scale-100 origin-left"
                         icon={codeCareer.icon}
                     />
                 )}
@@ -47,8 +47,8 @@ export default function HeroIllustration() {
                         subtitle={designCareer.title}
                         tag="Aa"
                         color={designCareer.color}
-                        rotationClass="rotate-[1.5deg]"
-                        className="absolute top-[115px] -right-6 z-20 sm:top-[120px] sm:-right-8"
+                        rotationClass="rotate-[1deg] sm:rotate-[1.5deg]"
+                        className="absolute top-[108px] -right-4 z-20 sm:top-[120px] sm:-right-8 scale-90 sm:scale-100 origin-right"
                         icon={designCareer.icon}
                     />
                 )}
@@ -60,15 +60,15 @@ export default function HeroIllustration() {
                         subtitle={dataCareer.title}
                         tag="%"
                         color={dataCareer.color}
-                        rotationClass="-rotate-[1.5deg]"
-                        className="absolute top-[220px] -left-5 z-10 sm:top-[228px] sm:-left-7"
+                        rotationClass="-rotate-[1deg] sm:-rotate-[1.5deg]"
+                        className="absolute top-[205px] -left-3 z-10 sm:top-[228px] sm:-left-7 scale-90 sm:scale-100 origin-left"
                         icon={dataCareer.icon}
                     />
                 )}
 
                 {/* Bottom decorative curve */}
                 <svg
-                    className="pointer-events-none absolute -bottom-5 -left-8 w-28 select-none text-charcoal/40 sm:-bottom-6 sm:-left-10 sm:w-32"
+                    className="pointer-events-none absolute -bottom-4 -left-4 w-24 select-none text-charcoal/40 sm:-bottom-6 sm:-left-10 sm:w-32"
                     viewBox="0 0 120 35"
                     fill="none"
                     aria-hidden="true"
@@ -82,7 +82,7 @@ export default function HeroIllustration() {
                 </svg>
 
                 {/* Bottom-right sparkle */}
-                <span className="absolute bottom-6 -right-3 select-none text-sm text-charcoal sm:bottom-7 sm:-right-4">
+                <span className="absolute bottom-5 right-0 select-none text-sm text-charcoal sm:bottom-7 sm:-right-4">
                     ✦
                 </span>
             </div>

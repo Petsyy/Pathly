@@ -1,5 +1,6 @@
 import Badge from '@/Components/ui/Badge';
 import Button from '@/Components/ui/Button';
+import { Link } from '@inertiajs/react';
 
 export default function HeroHeadline() {
     return (
@@ -12,13 +13,13 @@ export default function HeroHeadline() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="mt-4 font-heading text-5xl font-bold tracking-tight text-charcoal sm:mt-5 sm:text-6xl lg:text-7xl lg:leading-[1.08]">
+            <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-charcoal sm:mt-5 sm:text-6xl lg:text-7xl lg:leading-[1.08]">
                 Your future
                 <br />
                 <span className="relative inline-block text-purple">
                     in tech
                     <svg
-                        className="absolute -bottom-2.5 left-0 w-full text-purple sm:-bottom-3"
+                        className="absolute -bottom-2 left-0 w-full text-purple sm:-bottom-3"
                         height="14"
                         viewBox="0 0 160 12"
                         fill="none"
@@ -39,23 +40,23 @@ export default function HeroHeadline() {
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-muted sm:text-xl">
+            <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-muted sm:mt-6 sm:text-xl">
                 Not sure which IT career fits you? Answer a few fun questions and discover the tech paths that match your interests.
             </p>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-5 sm:gap-6">
-                <Button href={route('welcome')} size="lg">
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full sm:w-auto">
+                <Button href={route('welcome')} size="lg" className="w-full sm:w-auto text-center justify-center">
                     <span>Take the Career Quiz</span>
                     <span className="text-lg">↗</span>
                 </Button>
 
-                <a
-                    href="#explore-careers"
-                    className="font-sans text-base font-bold text-charcoal underline decoration-2 underline-offset-4 transition-colors hover:text-purple"
+                <Link
+                    href={route('careers')}
+                    className="font-sans text-base font-bold text-charcoal underline decoration-2 underline-offset-4 transition-colors hover:text-purple text-center sm:text-left py-1"
                 >
                     Or explore careers first
-                </a>
+                </Link>
             </div>
         </div>
     );

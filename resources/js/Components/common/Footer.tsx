@@ -4,7 +4,7 @@ import { CAREER_PATHS } from '@/Features/Careers/data/careers';
 export default function Footer() {
     return (
         <footer className="border-t-2 border-charcoal/15 bg-cream">
-            <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-16">
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
                     {/* Brand Column */}
                     <div className="md:col-span-5">
@@ -48,20 +48,20 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <a
-                                    href="#explore-careers"
+                                <Link
+                                    href={route('careers')}
                                     className="transition-colors hover:text-purple"
                                 >
                                     Explore Careers
-                                </a>
+                                </Link>
                             </li>
                             <li>
-                                <a
-                                    href="#how-it-works"
+                                <Link
+                                    href={route('how-it-works')}
                                     className="transition-colors hover:text-purple"
                                 >
                                     How It Works
-                                </a>
+                                </Link>
                             </li>
                             <li>
                                 <Link
@@ -81,13 +81,13 @@ export default function Footer() {
                         </h4>
                         <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 font-sans text-xs sm:text-sm font-medium text-muted">
                             {CAREER_PATHS.map((career) => (
-                                <a
+                                <Link
                                     key={career.id}
-                                    href="#explore-careers"
+                                    href={route('careers')}
                                     className="transition-colors hover:text-purple"
                                 >
                                     {career.title}
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     </div>
