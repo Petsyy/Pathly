@@ -1,7 +1,8 @@
 import { QuizResult } from '../types';
 import { getCareerById } from '@/Features/Careers/data/careers';
 import QuizResultCard from './QuizResultCard';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
+import { PageProps } from '@/types';
 
 interface QuizResultsViewProps {
     result: QuizResult;
@@ -9,6 +10,7 @@ interface QuizResultsViewProps {
 }
 
 export default function QuizResultsView({ result, onRetake }: QuizResultsViewProps) {
+    const { auth } = usePage<PageProps>().props;
     // Map top 3 careers with their respective scores
     const topCareerItems = result.topCareers.slice(0, 3).map((careerId, index) => {
         const career = getCareerById(careerId);
@@ -108,6 +110,32 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
                     >
                         <span>Compare Top 2 Matches</span>
                         <span>↗</span>
+                    </Link>
+                </div>
+            )}
+
+            {/* Guest Save Progress Callout */}
+            {!auth?.user && (
+                <div className="mt-6 rounded-3xl border-2 border-charcoal bg-mint/40 p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white shadow-[2px_2px_0px_#29243A]">
+                            <span className="font-heading font-bold text-lg text-purple select-none">✦</span>
+                        </div>
+                        <div>
+                            <p className="font-heading text-sm sm:text-base font-bold text-charcoal">
+                                Keep your matches & XP across your devices
+                            </p>
+                            <p className="font-sans text-xs sm:text-sm text-charcoal/80">
+                                Create a free account to permanently save your quiz history and track learning roadmap milestones.
+                            </p>
+                        </div>
+                    </div>
+                    <Link
+                        href={route('register')}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-charcoal bg-white px-5 py-2.5 font-heading text-xs sm:text-sm font-bold text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] cursor-pointer"
+                    >
+                        <span>Save My Progress</span>
+                        <span className="text-purple">↗</span>
                     </Link>
                 </div>
             )}

@@ -6,6 +6,7 @@ interface QuizQuestionCardProps {
     selectedOptionId: string | null;
     isFirstQuestion: boolean;
     isLastQuestion: boolean;
+    isSubmitting?: boolean;
     onSelectOption: (optionId: string) => void;
     onNext: () => void;
     onBack: () => void;
@@ -16,6 +17,7 @@ export default function QuizQuestionCard({
     selectedOptionId,
     isFirstQuestion,
     isLastQuestion,
+    isSubmitting = false,
     onSelectOption,
     onNext,
     onBack,
@@ -77,16 +79,24 @@ export default function QuizQuestionCard({
                 {/* Next / Submit Button */}
                 <button
                     type="button"
-                    disabled={!canProceed}
+                    disabled={!canProceed || isSubmitting}
                     onClick={onNext}
                     className={`inline-flex items-center justify-center gap-2 rounded-full border-2 font-sans text-sm sm:text-base font-bold transition-all px-7 sm:px-8 py-3 select-none ${
-                        canProceed
+                        canProceed && !isSubmitting
                             ? 'border-charcoal bg-purple text-white shadow-[3.5px_3.5px_0px_#29243A] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4.5px_4.5px_0px_#29243A] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer'
                             : 'border-charcoal/30 bg-purple/40 text-white/80 cursor-not-allowed shadow-none'
                     }`}
                 >
-                    <span>{isLastQuestion ? 'See Results' : 'Next'}</span>
-                    <span className="text-base sm:text-lg">→</span>
+                    <span>
+                        {isSubmitting
+                            ? 'Finding your matches...'
+                            : isLastQuestion
+                              ? 'See Results'
+                              : 'Next'}
+                    </span>
+                    <span className="text-base sm:text-lg">
+                        {isSubmitting ? '✦' : '→'}
+                    </span>
                 </button>
             </div>
         </div>
