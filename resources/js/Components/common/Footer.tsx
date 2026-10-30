@@ -57,6 +57,14 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link
+                                    href={route('compare')}
+                                    className="transition-colors hover:text-purple"
+                                >
+                                    Compare Careers
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
                                     href={route('how-it-works')}
                                     className="transition-colors hover:text-purple"
                                 >

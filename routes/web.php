@@ -21,6 +21,13 @@ Route::get('/how-it-works', function () {
     return Inertia::render('HowItWorks');
 })->name('how-it-works');
 
+Route::get('/compare', function () {
+    return Inertia::render('CompareCareers', [
+        'initialCareer1' => request()->query('c1', 'software-development'),
+        'initialCareer2' => request()->query('c2', 'ui-ux-design'),
+    ]);
+})->name('compare');
+
 Route::get('/quiz', function () {
     return Inertia::render('Quiz');
 })->name('quiz');

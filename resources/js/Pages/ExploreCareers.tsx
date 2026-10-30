@@ -36,6 +36,45 @@ export default function ExploreCareers() {
                             <CareerCard key={career.id} career={career} />
                         ))}
                     </div>
+
+                    {/* Compare Banner */}
+                    <div className="mt-14 sm:mt-16 rounded-3xl border-2 border-charcoal bg-lavender/40 p-6 sm:p-8 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="flex items-center gap-4">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white shadow-[2px_2px_0px_#29243A]">
+                                <svg
+                                    className="h-6 w-6 text-charcoal"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3v17" />
+                                    <path d="M5 21h14" />
+                                    <path d="M6 7l6-3 6 3" />
+                                    <path d="M6 7l-3 7h6l-3-7z" />
+                                    <path d="M18 7l-3 7h6l-3-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-charcoal">
+                                    Can't decide between two paths?
+                                </h3>
+                                <p className="font-sans text-xs sm:text-sm text-charcoal/80">
+                                    Put them side-by-side to compare daily tasks, coding intensity, and tools.
+                                </p>
+                            </div>
+                        </div>
+                        <Link
+                            href={route('compare')}
+                            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-charcoal bg-white px-5 py-2.5 font-heading text-xs sm:text-sm font-bold text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] cursor-pointer"
+                        >
+                            <span>Compare Careers</span>
+                            <span className="text-purple">↗</span>
+                        </Link>
+                    </div>
                 </div>
             </section>
         </AppLayout>

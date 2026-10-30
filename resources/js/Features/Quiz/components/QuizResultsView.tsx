@@ -71,6 +71,47 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
                 })}
             </div>
 
+            {/* Compare Top 2 Matches Callout */}
+            {result.topCareers.length >= 2 && (
+                <div className="mt-8 rounded-3xl border-2 border-charcoal bg-butter/40 p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white shadow-[2px_2px_0px_#29243A]">
+                            <svg
+                                className="h-5 w-5 text-charcoal"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v17" />
+                                <path d="M5 21h14" />
+                                <path d="M6 7l6-3 6 3" />
+                                <path d="M6 7l-3 7h6l-3-7z" />
+                                <path d="M18 7l-3 7h6l-3-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p className="font-heading text-sm sm:text-base font-bold text-charcoal">
+                                Torn between your top results?
+                            </p>
+                            <p className="font-sans text-xs sm:text-sm text-charcoal/80">
+                                Compare your #1 and #2 matches side-by-side to see the day-to-day difference.
+                            </p>
+                        </div>
+                    </div>
+                    <Link
+                        href={`/compare?c1=${result.topCareers[0]}&c2=${result.topCareers[1]}`}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-charcoal bg-purple px-5 py-2.5 font-heading text-xs sm:text-sm font-bold text-white shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] cursor-pointer"
+                    >
+                        <span>Compare Top 2 Matches</span>
+                        <span>↗</span>
+                    </Link>
+                </div>
+            )}
+
             {/* Navigation & Action Controls below cards */}
             <div className="mt-10 sm:mt-12">
                 <div className="flex flex-wrap items-center gap-5">
@@ -127,6 +168,9 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
                         </Link>
                         <Link href={route('careers')} className="hover:text-charcoal transition-colors">
                             Explore Careers
+                        </Link>
+                        <Link href={route('compare')} className="hover:text-charcoal transition-colors">
+                            Compare
                         </Link>
                         <Link href={route('how-it-works')} className="hover:text-charcoal transition-colors">
                             How It Works

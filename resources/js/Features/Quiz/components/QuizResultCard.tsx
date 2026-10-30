@@ -25,7 +25,7 @@ export default function QuizResultCard({
     const tiltClass = TILT_ROTATIONS[rankIndex % TILT_ROTATIONS.length];
 
     return (
-        <div className="group relative rounded-[2rem] sm:rounded-[2.25rem] border-2 border-charcoal bg-white p-6 sm:p-8 shadow-[4px_4px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#29243A]">
+        <div className="group relative rounded-[2rem] sm:rounded-[2.25rem] border-2 border-charcoal bg-white p-6 sm:p-8 shadow-[4px_4px_0px_#29243A] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#29243A]">
             {/* Top-Left Sparkle on the First Card */}
             {isTopMatch && (
                 <span
@@ -43,7 +43,7 @@ export default function QuizResultCard({
                         <div className="flex items-start gap-4 sm:gap-5">
                             {/* Tilted Squircle Icon */}
                             <div
-                                className={`flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-[1.25rem] sm:rounded-2xl border-2 border-charcoal text-charcoal shadow-[1.5px_1.5px_0px_#29243A] transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105 ${tiltClass} ${colorBg}`}
+                                className={`flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-[1.25rem] sm:rounded-2xl border-2 border-charcoal text-charcoal shadow-[1.5px_1.5px_0px_#29243A] transition-transform duration-300 group-hover:rotate-0 group-hover:scale-110 ${tiltClass} ${colorBg}`}
                             >
                                 {career.icon}
                             </div>

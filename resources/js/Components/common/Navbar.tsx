@@ -11,6 +11,7 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
     { label: 'Home', href: '/', routeName: 'welcome' },
     { label: 'Explore Careers', href: '/careers', routeName: 'careers' },
+    { label: 'Compare', href: '/compare', routeName: 'compare' },
     { label: 'How It Works', href: '/how-it-works', routeName: 'how-it-works' },
 ];
 
