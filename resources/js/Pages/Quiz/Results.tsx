@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import AppLayout from '@/Layouts/AppLayout';
 import { QuizResult } from '@/Features/Quiz/types';
 import QuizResultsView from '@/Features/Quiz/components/QuizResultsView';
@@ -6,24 +6,21 @@ import { router } from '@inertiajs/react';
 import Button from '@/Components/ui/Button';
 
 export default function QuizResults() {
-    const [result, setResult] = useState<QuizResult | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
+    const [result] = useState<QuizResult | null>(() => {
+        if (typeof window === 'undefined') return null;
         try {
             const saved = localStorage.getItem('pathly_quiz_results');
             if (saved) {
                 const parsed = JSON.parse(saved);
                 if (parsed.topCareers && parsed.topCareers.length > 0) {
-                    setResult(parsed);
+                    return parsed;
                 }
             }
         } catch (e) {
             // Ignore
-        } finally {
-            setIsLoading(false);
         }
-    }, []);
+        return null;
+    });
 
     function handleRetake() {
         try {
@@ -33,18 +30,6 @@ export default function QuizResults() {
             // Ignore
         }
         router.visit(route('quiz'));
-    }
-
-    if (isLoading) {
-        return (
-            <AppLayout title="Career Matches" showFooter={false}>
-                <div className="mx-auto max-w-5xl px-4 py-16 text-center">
-                    <p className="font-heading text-lg text-muted animate-pulse">
-                        Loading your matches...
-                    </p>
-                </div>
-            </AppLayout>
-        );
     }
 
     if (!result) {
