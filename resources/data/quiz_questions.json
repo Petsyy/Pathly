@@ -1,0 +1,45 @@
+
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which activity would you enjoy most?",
+      "description": "Choose the activity that interests you the most.",
+      "options": [
+        {
+          "id": "q1_a",
+          "text": "Building websites and applications",
+          "scores": {
+            "software-development": 3,
+            "mobile-development": 2
+          }
+        },
+        {
+          "id": "q1_b",
+          "text": "Investigating security problems",
+          "scores": {
+            "cybersecurity": 3,
+            "cloud-networking": 1
+          }
+        },
+        {
+          "id": "q1_c",
+          "text": "Analyzing information and finding patterns",
+          "scores": {
+            "data-ai": 3,
+            "quality-assurance": 1
+          }
+        },
+        {
+          "id": "q1_d",
+          "text": "Designing easy-to-use interfaces",
+          "scores": {
+            "ui-ux-design": 3,
+            "software-development": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.{js,jsx,ts,tsx}';
+
+@theme {
+    --font-heading: 'Fredoka', ui-rounded, sans-serif;
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    /* Pathly Theme Palette */
+    --color-cream: #FFFCF7;
+    --color-lavender: #E9DDFB;
+    --color-purple: #8B5CF6;
+    --color-mint: #D7F5E8;
+    --color-butter: #FFF0AE;
+    --color-peach: #FFDCCB;
+    --color-charcoal: #29243A;
+    --color-muted: #756E82;
+}
