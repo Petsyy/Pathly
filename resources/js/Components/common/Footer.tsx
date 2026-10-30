@@ -65,7 +65,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href={route('welcome')}
+                                    href={route('quiz')}
                                     className="transition-colors hover:text-purple"
                                 >
                                     Take the Career Quiz

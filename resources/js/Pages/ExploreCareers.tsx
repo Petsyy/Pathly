@@ -21,7 +21,7 @@ export default function ExploreCareers() {
                             to learn first, and a small project to try. Not sure
                             where to start?{" "}
                             <Link
-                                href={route("welcome")}
+                                href={route("quiz")}
                                 className="font-bold text-charcoal underline underline-offset-4 transition-colors hover:text-purple"
                             >
                                 Take the quiz

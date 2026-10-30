@@ -90,7 +90,7 @@ export default function HowItWorks() {
                             </p>
 
                             <div className="mt-6 sm:mt-8">
-                                <Button href={route('welcome')} size="lg" className="w-full sm:w-auto text-center justify-center">
+                                <Button href={route('quiz')} size="lg" className="w-full sm:w-auto text-center justify-center">
                                     <span>Take the Career Quiz</span>
                                     <span className="text-lg">↗</span>
                                 </Button>

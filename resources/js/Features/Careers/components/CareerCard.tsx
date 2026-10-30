@@ -40,7 +40,7 @@ export default function CareerCard({ career }: CareerCardProps) {
             {/* Action Link */}
             <div className="mt-6 sm:mt-7">
                 <Link
-                    href={route('careers')}
+                    href={route('careers.show', career.slug)}
                     className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-purple transition-all group-hover:translate-x-0.5 hover:underline underline-offset-4"
                 >
                     <span>Peek inside</span>

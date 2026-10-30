@@ -47,7 +47,7 @@ export default function CtaBanner() {
 
                     {/* Action Button */}
                     <div className="mt-6 flex justify-center sm:mt-8">
-                        <Button href={route('welcome')} size="lg" className="w-full sm:w-auto">
+                        <Button href={route('quiz')} size="lg" className="w-full sm:w-auto">
                             <span>Find My Path</span>
                             <span className="text-lg">↗</span>
                         </Button>

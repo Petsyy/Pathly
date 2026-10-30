@@ -96,7 +96,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3">
                     {/* Primary Button on Desktop and Tablet */}
                     <div className="hidden sm:block">
-                        <Button href={route('welcome')} size="sm">
+                        <Button href={route('quiz')} size="sm">
                             Find My Path
                         </Button>
                     </div>
@@ -171,7 +171,7 @@ export default function Navbar() {
                         {/* Mobile Find My Path CTA */}
                         <div className="mt-3 pt-3 border-t border-charcoal/10">
                             <Button
-                                href={route('welcome')}
+                                href={route('quiz')}
                                 size="md"
                                 className="w-full justify-center"
                                 onClick={() => setIsMobileMenuOpen(false)}

@@ -24,3 +24,11 @@ export interface CareerPath {
     icon: ReactNode;
 }
 
+export interface CareerDetail extends CareerPath {
+    whatYouDo: string[];
+    skillsToStart: string[];
+    tools: string[];
+    beginnerProjects: string[];
+    firstSteps: string[];
+}
+

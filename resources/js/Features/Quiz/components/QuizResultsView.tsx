@@ -1,0 +1,147 @@
+import { QuizResult } from '../types';
+import { getCareerById } from '@/Features/Careers/data/careers';
+import QuizResultCard from './QuizResultCard';
+import { Link } from '@inertiajs/react';
+
+interface QuizResultsViewProps {
+    result: QuizResult;
+    onRetake: () => void;
+}
+
+export default function QuizResultsView({ result, onRetake }: QuizResultsViewProps) {
+    // Map top 3 careers with their respective scores
+    const topCareerItems = result.topCareers.slice(0, 3).map((careerId, index) => {
+        const career = getCareerById(careerId);
+        const score = result.scores.find((s) => s.careerId === careerId) || {
+            careerId,
+            score: 0,
+            percentage: Math.max(90 - index * 15, 60),
+        };
+        return { career, score, index };
+    });
+
+    return (
+        <div className="w-full">
+            {/* Header / Headline */}
+            <div className="pt-2 sm:pt-4 pb-8 sm:pb-12">
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-charcoal leading-[1.15]">
+                    Look what we{' '}
+                    <span className="relative inline-block text-purple">
+                        discovered!
+                        {/* Purple Squiggle Underline */}
+                        <svg
+                            className="absolute -bottom-2.5 left-0 w-full text-purple sm:-bottom-3"
+                            height="14"
+                            viewBox="0 0 160 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M2 7C24 3 50 3 75 7C100 11 130 11 158 6"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                    </span>{' '}
+                    <span className="inline-flex items-center gap-1 select-none align-middle ml-1.5">
+                        <span className="text-butter text-3xl sm:text-4xl lg:text-5xl">✦</span>
+                        <span className="text-peach text-xl sm:text-2xl lg:text-3xl -mt-3 sm:-mt-4">✦</span>
+                    </span>
+                </h1>
+
+                <p className="mt-4 max-w-xl font-sans text-base sm:text-lg text-muted leading-relaxed">
+                    Your answers give us a starting point for exploring careers that may suit you.
+                </p>
+            </div>
+
+            {/* 3 Stacked Wide Career Cards */}
+            <div className="space-y-6 sm:space-y-8">
+                {topCareerItems.map(({ career, score, index }) => {
+                    if (!career) return null;
+                    return (
+                        <QuizResultCard
+                            key={career.id}
+                            career={career}
+                            score={score}
+                            rankIndex={index}
+                        />
+                    );
+                })}
+            </div>
+
+            {/* Navigation & Action Controls below cards */}
+            <div className="mt-10 sm:mt-12">
+                <div className="flex flex-wrap items-center gap-5">
+                    {/* Retake Quiz Button */}
+                    <button
+                        type="button"
+                        onClick={onRetake}
+                        className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-white px-5 py-2.5 font-heading text-sm font-bold text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                    >
+                        <span className="text-base leading-none">↺</span>
+                        <span>Retake Quiz</span>
+                    </button>
+
+                    {/* Explore All Careers Link */}
+                    <Link
+                        href={route('careers')}
+                        className="font-heading text-sm font-bold text-charcoal underline underline-offset-4 hover:text-purple transition-colors"
+                    >
+                        Explore All Careers
+                    </Link>
+                </div>
+
+                {/* Disclaimer Note */}
+                <p className="mt-6 text-xs sm:text-sm text-muted font-sans leading-relaxed">
+                    These are suggestions, not a verdict. Your interests will grow — come back anytime.
+                </p>
+            </div>
+
+            {/* Dashed Separator Line */}
+            <div className="border-t-2 border-dashed border-charcoal/20 my-12 sm:my-16" />
+
+            {/* Minimal Footer from attached design */}
+            <footer className="pb-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-sans text-sm">
+                    {/* Brand */}
+                    <div>
+                        <Link
+                            href={route('welcome')}
+                            className="inline-flex items-center gap-1 font-heading text-xl font-bold tracking-tight text-charcoal transition-opacity hover:opacity-90"
+                        >
+                            <span className="text-purple text-base leading-none">✦</span>
+                            <span className="leading-none">pathly</span>
+                            <span className="text-purple leading-none">.</span>
+                        </Link>
+                        <p className="text-xs text-muted font-sans mt-0.5">
+                            Discover your path in tech.
+                        </p>
+                    </div>
+
+                    {/* Navigation Links */}
+                    <div className="flex flex-wrap items-center gap-6 font-semibold text-muted text-xs sm:text-sm">
+                        <Link href={route('welcome')} className="hover:text-charcoal transition-colors">
+                            Home
+                        </Link>
+                        <Link href={route('careers')} className="hover:text-charcoal transition-colors">
+                            Explore Careers
+                        </Link>
+                        <Link href={route('how-it-works')} className="hover:text-charcoal transition-colors">
+                            How It Works
+                        </Link>
+                        <Link href={route('quiz')} className="hover:text-charcoal transition-colors font-bold text-charcoal">
+                            Career Quiz
+                        </Link>
+                    </div>
+
+                    {/* Copyright */}
+                    <p className="text-xs text-muted font-medium">
+                        © {new Date().getFullYear()} Pathly
+                    </p>
+                </div>
+            </footer>
+        </div>
+    );
+}
