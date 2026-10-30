@@ -4,9 +4,13 @@ export interface User {
     id: number;
     name: string;
     email: string;
+    total_xp?: number;
+    completed_quiz?: boolean;
+    explored_careers?: string[];
+    completed_activities?: string[];
     email_verified_at?: string | null;
-    created_at: string;
-    updated_at: string;
+    created_at?: string;
+    updated_at?: string;
     [key: string]: unknown;
 }
 

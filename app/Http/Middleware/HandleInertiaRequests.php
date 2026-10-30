@@ -35,11 +35,23 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user ? [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'total_xp' => (int) ($user->getAttribute('total_xp') ?? 0),
+                    'completed_quiz' => (bool) ($user->getAttribute('completed_quiz') ?? false),
+                    'explored_careers' => $user->getAttribute('explored_careers') ?? [],
+                    'completed_activities' => $user->relationLoaded('activities')
+                        ? $user->activities->pluck('activity_id')->all()
+                        : $user->activities()->pluck('activity_id')->all(),
+                ] : null,
             ],
         ];
     }

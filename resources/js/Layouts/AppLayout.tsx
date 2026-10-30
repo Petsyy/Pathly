@@ -2,6 +2,7 @@ import { PropsWithChildren, ReactNode } from 'react';
 import { Head, usePage } from '@inertiajs/react';
 import Navbar from '@/Components/common/Navbar';
 import Footer from '@/Components/common/Footer';
+import XpToast from '@/Features/Gamification/components/XpToast';
 import { PageProps } from '@/types';
 
 interface Props {
@@ -25,6 +26,9 @@ export default function AppLayout({
             {/* Pathly Header & Navigation */}
             <Navbar />
 
+            {/* Global XP Rewards Toast */}
+            <XpToast />
+
             {/* Flash Messages */}
             {flash?.success && (
                 <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8">
@@ -41,7 +45,6 @@ export default function AppLayout({
                 </div>
             )}
 
-            {/* Optional Page Header */}
             {header && (
                 <header className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
                     {header}

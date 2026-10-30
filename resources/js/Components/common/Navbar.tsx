@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import Button from '@/Components/ui/Button';
+import XpPill from '@/Features/Gamification/components/XpPill';
+import UserMenu from './UserMenu';
 
 interface NavLink {
     label: string;
@@ -95,6 +97,12 @@ export default function Navbar() {
 
                 {/* Actions & Mobile Menu Toggle */}
                 <div className="flex items-center gap-3">
+                    {/* XP & Level Widget */}
+                    <XpPill />
+
+                    {/* Auth Status & Profile Menu */}
+                    <UserMenu />
+
                     {/* Primary Button on Desktop and Tablet */}
                     <div className="hidden sm:block">
                         <Button href={route('quiz')} size="sm">
