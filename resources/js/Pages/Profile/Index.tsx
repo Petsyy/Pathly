@@ -28,16 +28,24 @@ export default function Profile({ profileUser, latestQuizResult }: ProfileProps)
 
             <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 space-y-6">
                 {/* 1. Account & Identity (Profile Concern) */}
-                <ProfileIdentityCard user={profileUser} />
+                <div className="animate-fade-up">
+                    <ProfileIdentityCard user={profileUser} />
+                </div>
 
                 {/* 2. Rank, XP & Milestones (Gamification Concern) */}
-                <LevelProgressCard />
+                <div className="animate-fade-up delay-100">
+                    <LevelProgressCard />
+                </div>
 
                 {/* 3. Top Career Matches (Career Guidance Concern) */}
-                <ProfileCareerMatchesCard latestQuizResult={latestQuizResult} />
+                <div className="animate-fade-up delay-200">
+                    <ProfileCareerMatchesCard latestQuizResult={latestQuizResult} />
+                </div>
 
                 {/* 4. Active In-Progress Roadmaps (Roadmap Concern) */}
-                <ActiveRoadmapsCard />
+                <div className="animate-fade-up delay-300">
+                    <ActiveRoadmapsCard />
+                </div>
             </div>
         </AppLayout>
     );

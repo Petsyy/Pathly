@@ -10,6 +10,7 @@ export interface FloatingCareerCardProps {
     icon: ReactNode;
     rotationClass?: string;
     className?: string;
+    floatAnimation?: 'float' | 'float-reverse' | 'none';
 }
 
 export default function FloatingCareerCard({
@@ -20,14 +21,23 @@ export default function FloatingCareerCard({
     icon,
     rotationClass = '',
     className = '',
+    floatAnimation = 'none',
 }: FloatingCareerCardProps) {
     const colorBg = CAREER_COLOR_CLASSES[color] || 'bg-lavender';
+    const floatClass =
+        floatAnimation === 'float'
+            ? 'animate-float'
+            : floatAnimation === 'float-reverse'
+              ? 'animate-float-reverse'
+              : '';
 
     return (
         <div
             className={`transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-30 ${rotationClass} ${className}`}
         >
-            <div className="flex h-[128px] w-[270px] flex-col justify-between rounded-2xl border-2 border-charcoal bg-white p-4 shadow-[4px_4px_0px_#29243A] sm:w-[285px]">
+            <div
+                className={`flex h-[128px] w-[270px] flex-col justify-between rounded-2xl border-2 border-charcoal bg-white p-4 shadow-[4px_4px_0px_#29243A] sm:w-[285px] ${floatClass}`}
+            >
                 <div className="flex items-center justify-between">
                     <div
                         className={`flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-charcoal text-charcoal shadow-[1px_1px_0px_#29243A] ${colorBg}`}

@@ -18,7 +18,7 @@
     @inertiaHead
 </head>
 
-<body class="font-sans antialiased">
+<body class="bg-[#FFFCF7] font-sans text-[#29243A] antialiased">
     @inertia
 </body>
 

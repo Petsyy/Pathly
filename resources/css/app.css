@@ -18,3 +18,125 @@
     --color-charcoal: #29243A;
     --color-muted: #756E82;
 }
+
+/* Fix browser autofill light-blue background overriding neo-brutalist theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #FFFCF7 inset !important;
+    -webkit-text-fill-color: #29243A !important;
+    caret-color: #29243A !important;
+    border-color: #29243A !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* App Entrance Fade-in Animation */
+@keyframes appFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Component Micro-Animations */
+@keyframes componentFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes componentPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    60% {
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatGentle {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(1deg);
+    }
+}
+
+@keyframes floatGentleReverse {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(5px) rotate(-1deg);
+    }
+}
+
+@keyframes sparkleWobble {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        transform: rotate(-12deg) scale(1.12);
+    }
+    75% {
+        transform: rotate(12deg) scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #app {
+        animation: appFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-fade-up {
+        animation: componentFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-pop {
+        animation: componentPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-float {
+        animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+        animation: floatGentleReverse 5s ease-in-out infinite;
+    }
+
+    .animate-sparkle {
+        animation: sparkleWobble 2.8s ease-in-out infinite;
+    }
+
+    .delay-100 {
+        animation-delay: 100ms;
+    }
+    .delay-150 {
+        animation-delay: 150ms;
+    }
+    .delay-200 {
+        animation-delay: 200ms;
+    }
+    .delay-300 {
+        animation-delay: 300ms;
+    }
+    .delay-400 {
+        animation-delay: 400ms;
+    }
+}

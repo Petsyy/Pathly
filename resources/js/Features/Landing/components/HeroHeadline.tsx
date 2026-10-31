@@ -6,14 +6,14 @@ export default function HeroHeadline() {
     return (
         <div className="flex flex-col items-start lg:col-span-7">
             {/* Sticker Badge */}
-            <div className="-rotate-2 transition-transform hover:rotate-0">
+            <div className="-rotate-2 transition-transform hover:rotate-0 animate-pop">
                 <Badge color="butter" size="lg">
                     Your Future, Your Way ✦
                 </Badge>
             </div>
 
             {/* Main Headline */}
-            <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-charcoal sm:mt-5 sm:text-6xl lg:text-7xl lg:leading-[1.08]">
+            <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-charcoal sm:mt-5 sm:text-6xl lg:text-7xl lg:leading-[1.08] animate-fade-up">
                 Your future
                 <br />
                 <span className="relative inline-block text-purple">
@@ -40,12 +40,12 @@ export default function HeroHeadline() {
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-muted sm:mt-6 sm:text-xl">
+            <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-muted sm:mt-6 sm:text-xl animate-fade-up delay-150">
                 Not sure which IT career fits you? Answer a few fun questions and discover the tech paths that match your interests.
             </p>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full sm:w-auto">
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full sm:w-auto animate-fade-up delay-300">
                 <Button href={route('quiz')} size="lg" className="w-full sm:w-auto text-center justify-center">
                     <span>Take the Career Quiz</span>
                     <span className="text-lg">↗</span>

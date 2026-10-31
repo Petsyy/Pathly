@@ -12,8 +12,8 @@ export default function ExploreCareersSection() {
                             A whole world of tech <br />
                             to explore{' '}
                             <span className="inline-flex items-center gap-1 select-none">
-                                <span className="text-butter text-3xl sm:text-4xl">✦</span>
-                                <span className="text-peach text-xl sm:text-2xl -mt-3">✦</span>
+                                <span className="text-butter text-3xl sm:text-4xl animate-sparkle">✦</span>
+                                <span className="text-peach text-xl sm:text-2xl -mt-3 animate-sparkle delay-200">✦</span>
                             </span>
                         </h2>
                     </div>

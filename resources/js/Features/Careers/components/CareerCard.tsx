@@ -16,7 +16,7 @@ export default function CareerCard({ career }: CareerCardProps) {
             <div>
                 {/* Icon Squircle */}
                 <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-charcoal text-charcoal shadow-[1px_1px_0px_#29243A] transition-transform duration-200 group-hover:scale-105 ${colorBg}`}
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-charcoal text-charcoal shadow-[1px_1px_0px_#29243A] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6 ${colorBg}`}
                 >
                     {career.icon}
                 </div>

@@ -48,8 +48,8 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
                         </svg>
                     </span>{' '}
                     <span className="inline-flex items-center gap-1 select-none align-middle ml-1.5">
-                        <span className="text-butter text-3xl sm:text-4xl lg:text-5xl">✦</span>
-                        <span className="text-peach text-xl sm:text-2xl lg:text-3xl -mt-3 sm:-mt-4">✦</span>
+                        <span className="text-butter text-3xl sm:text-4xl lg:text-5xl animate-sparkle">✦</span>
+                        <span className="text-peach text-xl sm:text-2xl lg:text-3xl -mt-3 sm:-mt-4 animate-sparkle delay-200">✦</span>
                     </span>
                 </h1>
 
@@ -62,13 +62,15 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
             <div className="space-y-6 sm:space-y-8">
                 {topCareerItems.map(({ career, score, index }) => {
                     if (!career) return null;
+                    const delayClass = index === 0 ? '' : index === 1 ? 'delay-100' : 'delay-200';
                     return (
-                        <QuizResultCard
-                            key={career.id}
-                            career={career}
-                            score={score}
-                            rankIndex={index}
-                        />
+                        <div key={career.id} className={`animate-fade-up ${delayClass}`}>
+                            <QuizResultCard
+                                career={career}
+                                score={score}
+                                rankIndex={index}
+                            />
+                        </div>
                     );
                 })}
             </div>

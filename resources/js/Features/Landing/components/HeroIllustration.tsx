@@ -9,7 +9,7 @@ export default function HeroIllustration() {
     return (
         <div className="relative flex justify-center lg:col-span-5 max-w-full overflow-hidden sm:overflow-visible pt-8 pb-6 sm:pt-8 sm:pb-0">
             {/* Top sparkle */}
-            <span className="absolute top-2 left-4 z-30 select-none text-2xl text-purple sm:-top-5 sm:left-1">
+            <span className="absolute top-2 left-4 z-30 select-none text-2xl text-purple sm:-top-5 sm:left-1 animate-sparkle">
                 ✦
             </span>
 
@@ -37,6 +37,7 @@ export default function HeroIllustration() {
                         rotationClass="-rotate-3 sm:-rotate-6"
                         className="absolute top-4 -left-4 z-10 sm:top-6 sm:-left-9 scale-90 sm:scale-100 origin-left"
                         icon={codeCareer.icon}
+                        floatAnimation="float"
                     />
                 )}
 
@@ -50,6 +51,7 @@ export default function HeroIllustration() {
                         rotationClass="rotate-[1deg] sm:rotate-[1.5deg]"
                         className="absolute top-[108px] -right-4 z-20 sm:top-[120px] sm:-right-8 scale-90 sm:scale-100 origin-right"
                         icon={designCareer.icon}
+                        floatAnimation="float-reverse"
                     />
                 )}
 
@@ -63,6 +65,7 @@ export default function HeroIllustration() {
                         rotationClass="-rotate-[1deg] sm:-rotate-[1.5deg]"
                         className="absolute top-[205px] -left-3 z-10 sm:top-[228px] sm:-left-7 scale-90 sm:scale-100 origin-left"
                         icon={dataCareer.icon}
+                        floatAnimation="float"
                     />
                 )}
 
@@ -82,7 +85,7 @@ export default function HeroIllustration() {
                 </svg>
 
                 {/* Bottom-right sparkle */}
-                <span className="absolute bottom-5 right-0 select-none text-sm text-charcoal sm:bottom-7 sm:-right-4">
+                <span className="absolute bottom-5 right-0 select-none text-sm text-charcoal sm:bottom-7 sm:-right-4 animate-sparkle delay-200">
                     ✦
                 </span>
             </div>

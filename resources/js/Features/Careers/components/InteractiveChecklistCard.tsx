@@ -104,7 +104,7 @@ export default function InteractiveChecklistCard({
                                 >
                                     {isDone && (
                                         <svg
-                                            className="h-3.5 w-3.5 animate-in zoom-in-75 duration-150"
+                                            className="h-3.5 w-3.5 animate-pop"
                                             viewBox="0 0 24 24"
                                             fill="none"
                                             stroke="currentColor"

@@ -29,7 +29,7 @@ export default function QuizResultCard({
             {/* Top-Left Sparkle on the First Card */}
             {isTopMatch && (
                 <span
-                    className="absolute -top-3.5 -left-3 text-2xl sm:text-3xl text-purple select-none pointer-events-none"
+                    className="absolute -top-3.5 -left-3 text-2xl sm:text-3xl text-purple select-none pointer-events-none animate-sparkle"
                     aria-hidden="true"
                 >
                     ✦
