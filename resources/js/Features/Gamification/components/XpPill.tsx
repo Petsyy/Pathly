@@ -52,9 +52,17 @@ export default function XpPill() {
 
             {/* Popover Dropdown Card */}
             {isOpen && (
-                <div className="absolute right-0 mt-2.5 w-80 sm:w-96 rounded-3xl border-2 border-charcoal bg-white p-5 shadow-[5px_5px_0px_#29243A] z-50 animate-in fade-in-50 zoom-in-95 duration-150">
-                    {/* Header */}
-                    <div className="flex items-start justify-between gap-3">
+                <>
+                    {/* Mobile Backdrop */}
+                    <div
+                        className="fixed inset-0 z-40 bg-charcoal/20 backdrop-blur-[1px] sm:hidden"
+                        onClick={() => setIsOpen(false)}
+                        aria-hidden="true"
+                    />
+
+                    <div className="fixed inset-x-4 top-16 z-50 max-h-[85vh] overflow-y-auto rounded-3xl border-2 border-charcoal bg-white p-5 shadow-[5px_5px_0px_#29243A] animate-in fade-in-50 zoom-in-95 duration-150 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:max-h-none sm:w-96">
+                        {/* Header */}
+                        <div className="flex items-start justify-between gap-3">
                         <div>
                             <div className="flex items-center gap-2">
                                 <span
@@ -132,8 +140,9 @@ export default function XpPill() {
                         </div>
                     </div>
                 </div>
-            )}
-        </div>
-    );
+            </>
+        )}
+    </div>
+);
 }
 

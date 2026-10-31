@@ -66,7 +66,7 @@ export default function UserMenu() {
 
             {/* Dropdown Menu */}
             {isOpen && (
-                <div className="absolute right-0 mt-2.5 w-64 rounded-3xl border-2 border-charcoal bg-white p-4 shadow-[5px_5px_0px_#29243A] z-50 animate-in fade-in-50 zoom-in-95 duration-150">
+                <div className="absolute right-0 mt-2.5 w-64 max-w-[calc(100vw-32px)] rounded-3xl border-2 border-charcoal bg-white p-4 shadow-[5px_5px_0px_#29243A] z-50 animate-in fade-in-50 zoom-in-95 duration-150">
                     <div className="pb-3 border-b-2 border-dashed border-charcoal/15">
                         <p className="font-heading text-sm font-bold text-charcoal truncate">
                             {user.name}
