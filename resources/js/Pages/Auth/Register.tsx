@@ -269,7 +269,7 @@ export default function Register() {
                                             name="name"
                                             value={data.name}
                                             autoComplete="name"
-                                            placeholder="e.g. Alex Morgan"
+                                            placeholder="John Doe"
                                             onChange={(e) => setData('name', e.target.value)}
                                             className="w-full rounded-2xl border-2 border-charcoal bg-cream pl-10 pr-4 py-2.5 font-sans text-sm text-charcoal shadow-[2px_2px_0px_#29243A] focus:outline-none focus:ring-2 focus:ring-purple focus:bg-white transition-all"
                                             required
