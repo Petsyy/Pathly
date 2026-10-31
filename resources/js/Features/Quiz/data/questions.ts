@@ -1,62 +1,21 @@
 import { QuizQuestion } from '../types';
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
+    // =========================================================================
+    // DIMENSION 1: Problem Solving (Questions 1 - 3)
+    // Explores natural instincts when faced with challenges, puzzles, and bugs
+    // =========================================================================
     {
         id: 'q1',
         number: 1,
-        question: 'What kind of activity sounds most interesting to you?',
+        dimension: 'Problem Solving',
+        question: 'When an app or game suddenly freezes, what do you think first?',
+        description: 'Think about what catches your attention first when tech misbehaves.',
         options: [
             {
                 id: 'q1_a',
                 letter: 'A',
-                text: 'Building something with code',
-                badgeColor: 'lavender',
-                scores: {
-                    'software-development': 3,
-                    'mobile-development': 2,
-                },
-            },
-            {
-                id: 'q1_b',
-                letter: 'B',
-                text: 'Designing beautiful interfaces',
-                badgeColor: 'mint',
-                scores: {
-                    'ui-ux-design': 3,
-                    'software-development': 1,
-                },
-            },
-            {
-                id: 'q1_c',
-                letter: 'C',
-                text: 'Solving puzzles and security problems',
-                badgeColor: 'butter',
-                scores: {
-                    cybersecurity: 3,
-                    'cloud-and-networking': 1,
-                },
-            },
-            {
-                id: 'q1_d',
-                letter: 'D',
-                text: 'Finding patterns in data',
-                badgeColor: 'peach',
-                scores: {
-                    'data-and-ai': 3,
-                    'quality-assurance': 1,
-                },
-            },
-        ],
-    },
-    {
-        id: 'q2',
-        number: 2,
-        question: 'When you use an app or website that has a bug, what do you think?',
-        options: [
-            {
-                id: 'q2_a',
-                letter: 'A',
-                text: 'I want to figure out why it broke and fix the code',
+                text: 'Dig into what broke and fix the code',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -64,19 +23,19 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
                 },
             },
             {
-                id: 'q2_b',
+                id: 'q1_b',
                 letter: 'B',
-                text: 'The layout and buttons are confusing — I would redesign this',
+                text: 'Redesign the screen to make it clean and simple',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
-                    'mobile-development': 1,
+                    'mobile-development': 2,
                 },
             },
             {
-                id: 'q2_c',
+                id: 'q1_c',
                 letter: 'C',
-                text: 'Is this vulnerability putting user data at risk?',
+                text: 'Check if passwords or private data got leaked',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -84,13 +43,62 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
                 },
             },
             {
-                id: 'q2_d',
+                id: 'q1_d',
                 letter: 'D',
-                text: 'I want to help the frustrated person figure out what to do',
+                text: 'Help the frustrated user step-by-step get unstuck',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
-                    'quality-assurance': 1,
+                    'quality-assurance': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q2',
+        number: 2,
+        dimension: 'Problem Solving',
+        question: 'What kind of challenge sounds most fun to solve?',
+        description: 'Pick the activity you would enjoy doing just for the satisfaction of it.',
+        options: [
+            {
+                id: 'q2_a',
+                letter: 'A',
+                text: 'Spotting hidden patterns in charts and numbers',
+                badgeColor: 'lavender',
+                scores: {
+                    'data-and-ai': 3,
+                    'quality-assurance': 2,
+                },
+            },
+            {
+                id: 'q2_b',
+                letter: 'B',
+                text: 'Clicking weird buttons on purpose to find bugs',
+                badgeColor: 'mint',
+                scores: {
+                    'quality-assurance': 3,
+                    cybersecurity: 2,
+                },
+            },
+            {
+                id: 'q2_c',
+                letter: 'C',
+                text: 'Fixing slow Wi-Fi to make connections super fast',
+                badgeColor: 'butter',
+                scores: {
+                    'cloud-and-networking': 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q2_d',
+                letter: 'D',
+                text: 'Making phone swipes and taps feel silky-smooth',
+                badgeColor: 'peach',
+                scores: {
+                    'mobile-development': 3,
+                    'ui-ux-design': 2,
                 },
             },
         ],
@@ -98,257 +106,78 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     {
         id: 'q3',
         number: 3,
-        question: 'Which creation would you feel proudest showing your friends?',
+        dimension: 'Problem Solving',
+        question: 'When starting a big project, what is your first instinct?',
+        description: 'Choose the starting point that feels most natural to you.',
         options: [
             {
                 id: 'q3_a',
                 letter: 'A',
-                text: 'An app on their smartphone they use every single day',
+                text: 'Breaking the goal into neat, connectable blocks',
                 badgeColor: 'lavender',
                 scores: {
-                    'mobile-development': 3,
-                    'software-development': 2,
+                    'software-development': 3,
+                    'cloud-and-networking': 2,
                 },
             },
             {
                 id: 'q3_b',
                 letter: 'B',
-                text: 'A sleek, intuitive design for a new product',
+                text: 'Sketching how the final design should look',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
-                    'mobile-development': 1,
+                    'mobile-development': 2,
                 },
             },
             {
                 id: 'q3_c',
                 letter: 'C',
-                text: 'An AI assistant or predictive model that learns over time',
+                text: 'Spotting security risks before anyone starts',
                 badgeColor: 'butter',
                 scores: {
-                    'data-and-ai': 3,
-                    'software-development': 1,
+                    cybersecurity: 3,
+                    'quality-assurance': 2,
                 },
             },
             {
                 id: 'q3_d',
                 letter: 'D',
-                text: 'A secure cloud server infrastructure that never goes down',
+                text: 'Making sure everyone’s equipment and setup works',
                 badgeColor: 'peach',
                 scores: {
-                    'cloud-and-networking': 3,
-                    cybersecurity: 2,
+                    'it-support': 3,
+                    'cloud-and-networking': 2,
                 },
             },
         ],
     },
+
+    // =========================================================================
+    // DIMENSION 2: Tangible Creation (Questions 4 - 6)
+    // Explores what students feel proudest creating and experimenting with
+    // =========================================================================
     {
         id: 'q4',
         number: 4,
-        question: 'How do you like to solve problems?',
+        dimension: 'Tangible Creation',
+        question: 'At a weekend tech event, what would you love to build?',
+        description: 'Think about what you would be proudest to show on your phone or laptop.',
         options: [
             {
                 id: 'q4_a',
                 letter: 'A',
-                text: 'Breaking a complex system into clean, logical building blocks',
+                text: 'A social website where students post and chat',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
-                    'cloud-and-networking': 2,
+                    'data-and-ai': 2,
                 },
             },
             {
                 id: 'q4_b',
                 letter: 'B',
-                text: 'Empathizing with users to make their lives simpler and happier',
-                badgeColor: 'mint',
-                scores: {
-                    'ui-ux-design': 3,
-                    'it-support': 2,
-                },
-            },
-            {
-                id: 'q4_c',
-                letter: 'C',
-                text: 'Hunting down subtle flaws, edge cases, and hidden errors',
-                badgeColor: 'butter',
-                scores: {
-                    'quality-assurance': 3,
-                    cybersecurity: 2,
-                },
-            },
-            {
-                id: 'q4_d',
-                letter: 'D',
-                text: 'Analyzing charts and numbers to uncover surprising trends',
-                badgeColor: 'peach',
-                scores: {
-                    'data-and-ai': 3,
-                    'quality-assurance': 1,
-                },
-            },
-        ],
-    },
-    {
-        id: 'q5',
-        number: 5,
-        question: 'Which tech superpower sounds most exciting to have?',
-        options: [
-            {
-                id: 'q5_a',
-                letter: 'A',
-                text: 'Ethical hacker: penetrating systems to safeguard digital privacy',
-                badgeColor: 'lavender',
-                scores: {
-                    cybersecurity: 3,
-                    'cloud-and-networking': 1,
-                },
-            },
-            {
-                id: 'q5_b',
-                letter: 'B',
-                text: 'Mobile architect: crafting silky-smooth mobile experiences',
-                badgeColor: 'mint',
-                scores: {
-                    'mobile-development': 3,
-                    'ui-ux-design': 1,
-                },
-            },
-            {
-                id: 'q5_c',
-                letter: 'C',
-                text: 'Invisible backbone: powering global cloud networks and servers',
-                badgeColor: 'butter',
-                scores: {
-                    'cloud-and-networking': 3,
-                    'it-support': 1,
-                },
-            },
-            {
-                id: 'q5_d',
-                letter: 'D',
-                text: 'Go-to troubleshooter: diagnosing any device or system on the fly',
-                badgeColor: 'peach',
-                scores: {
-                    'it-support': 3,
-                    'cloud-and-networking': 1,
-                },
-            },
-        ],
-    },
-    {
-        id: 'q6',
-        number: 6,
-        question: 'What kind of work environment feels most appealing?',
-        options: [
-            {
-                id: 'q6_a',
-                letter: 'A',
-                text: 'Hands-on coding: building features and seeing results instantly',
-                badgeColor: 'lavender',
-                scores: {
-                    'software-development': 3,
-                    'mobile-development': 2,
-                },
-            },
-            {
-                id: 'q6_b',
-                letter: 'B',
-                text: 'Visual & collaborative: sketching wireframes and talking to users',
-                badgeColor: 'mint',
-                scores: {
-                    'ui-ux-design': 3,
-                    'quality-assurance': 1,
-                },
-            },
-            {
-                id: 'q6_c',
-                letter: 'C',
-                text: 'High-stakes defense: staying ahead of cyber threats and breaches',
-                badgeColor: 'butter',
-                scores: {
-                    cybersecurity: 3,
-                    'cloud-and-networking': 2,
-                },
-            },
-            {
-                id: 'q6_d',
-                letter: 'D',
-                text: 'People & hardware: helping real teammates get back to work smoothly',
-                badgeColor: 'peach',
-                scores: {
-                    'it-support': 3,
-                    'quality-assurance': 1,
-                },
-            },
-        ],
-    },
-    {
-        id: 'q7',
-        number: 7,
-        question: 'Which statement resonates with you most?',
-        options: [
-            {
-                id: 'q7_a',
-                letter: 'A',
-                text: '“Quality matters — I want to test everything before anyone sees it”',
-                badgeColor: 'lavender',
-                scores: {
-                    'quality-assurance': 3,
-                    'software-development': 1,
-                },
-            },
-            {
-                id: 'q7_b',
-                letter: 'B',
-                text: '“Data is knowledge — I want to train intelligent models from it”',
-                badgeColor: 'mint',
-                scores: {
-                    'data-and-ai': 3,
-                    'software-development': 1,
-                },
-            },
-            {
-                id: 'q7_c',
-                letter: 'C',
-                text: '“Connectivity is king — I want servers and clouds talking flawlessly”',
-                badgeColor: 'butter',
-                scores: {
-                    'cloud-and-networking': 3,
-                    cybersecurity: 1,
-                },
-            },
-            {
-                id: 'q7_d',
-                letter: 'D',
-                text: '“People need guidance — I enjoy demystifying tech for others”',
-                badgeColor: 'peach',
-                scores: {
-                    'it-support': 3,
-                    'ui-ux-design': 1,
-                },
-            },
-        ],
-    },
-    {
-        id: 'q8',
-        number: 8,
-        question: 'If you had one free weekend to experiment with tech, you would...',
-        options: [
-            {
-                id: 'q8_a',
-                letter: 'A',
-                text: 'Code a web app or automate a personal routine',
-                badgeColor: 'lavender',
-                scores: {
-                    'software-development': 3,
-                    'mobile-development': 2,
-                },
-            },
-            {
-                id: 'q8_b',
-                letter: 'B',
-                text: 'Build an interactive iOS or Android prototype',
+                text: 'A smartphone app with camera filters and alerts',
                 badgeColor: 'mint',
                 scores: {
                     'mobile-development': 3,
@@ -356,9 +185,362 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
                 },
             },
             {
+                id: 'q4_c',
+                letter: 'C',
+                text: 'A smart bot that recommends movies or music',
+                badgeColor: 'butter',
+                scores: {
+                    'data-and-ai': 3,
+                    'software-development': 2,
+                },
+            },
+            {
+                id: 'q4_d',
+                letter: 'D',
+                text: 'A server setup so a school portal never crashes',
+                badgeColor: 'peach',
+                scores: {
+                    'cloud-and-networking': 3,
+                    cybersecurity: 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q5',
+        number: 5,
+        dimension: 'Tangible Creation',
+        question: 'Which project would feel coolest to show your friends?',
+        description: 'Imagine pointing to something and saying, "Look at what I made!"',
+        options: [
+            {
+                id: 'q5_a',
+                letter: 'A',
+                text: 'A gorgeous app design that looks like Spotify',
+                badgeColor: 'lavender',
+                scores: {
+                    'ui-ux-design': 3,
+                    'mobile-development': 2,
+                },
+            },
+            {
+                id: 'q5_b',
+                letter: 'B',
+                text: 'A private home server streaming movies and photos',
+                badgeColor: 'mint',
+                scores: {
+                    'cloud-and-networking': 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q5_c',
+                letter: 'C',
+                text: 'Catching a sneaky scam before anyone got tricked',
+                badgeColor: 'butter',
+                scores: {
+                    cybersecurity: 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q5_d',
+                letter: 'D',
+                text: 'Catching a game-crashing bug before launch',
+                badgeColor: 'peach',
+                scores: {
+                    'quality-assurance': 3,
+                    'software-development': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q6',
+        number: 6,
+        dimension: 'Tangible Creation',
+        question: 'With a table full of gadgets and tools, what do you try first?',
+        description: 'Pick the hands-on project that sounds most exciting right now.',
+        options: [
+            {
+                id: 'q6_a',
+                letter: 'A',
+                text: 'Testing a mini game you coded on a real phone',
+                badgeColor: 'lavender',
+                scores: {
+                    'mobile-development': 3,
+                    'software-development': 2,
+                },
+            },
+            {
+                id: 'q6_b',
+                letter: 'B',
+                text: 'Opening up a slow laptop to upgrade parts',
+                badgeColor: 'mint',
+                scores: {
+                    'it-support': 3,
+                    'cloud-and-networking': 2,
+                },
+            },
+            {
+                id: 'q6_c',
+                letter: 'C',
+                text: 'Prompting smart AI tools to analyze cool data',
+                badgeColor: 'butter',
+                scores: {
+                    'data-and-ai': 3,
+                    'software-development': 2,
+                },
+            },
+            {
+                id: 'q6_d',
+                letter: 'D',
+                text: 'Picking colors, fonts, and icons for an app theme',
+                badgeColor: 'peach',
+                scores: {
+                    'ui-ux-design': 3,
+                    'mobile-development': 2,
+                },
+            },
+        ],
+    },
+
+    // =========================================================================
+    // DIMENSION 3: Work Style (Questions 7 - 9)
+    // Explores flow state, collaboration preference, and daily rhythm
+    // =========================================================================
+    {
+        id: 'q7',
+        number: 7,
+        dimension: 'Work Style',
+        question: 'What daily work rhythm sounds most satisfying?',
+        description: 'Consider the atmosphere where time flies by without you noticing.',
+        options: [
+            {
+                id: 'q7_a',
+                letter: 'A',
+                text: 'Headphones on, writing code, and building features',
+                badgeColor: 'lavender',
+                scores: {
+                    'software-development': 3,
+                    'mobile-development': 2,
+                },
+            },
+            {
+                id: 'q7_b',
+                letter: 'B',
+                text: 'Brainstorming ideas and sketching screens with users',
+                badgeColor: 'mint',
+                scores: {
+                    'ui-ux-design': 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q7_c',
+                letter: 'C',
+                text: 'Clicking through apps like a detective hunting bugs',
+                badgeColor: 'butter',
+                scores: {
+                    'quality-assurance': 3,
+                    'data-and-ai': 2,
+                },
+            },
+            {
+                id: 'q7_d',
+                letter: 'D',
+                text: 'Saving the day when someone’s tech breaks down',
+                badgeColor: 'peach',
+                scores: {
+                    'it-support': 3,
+                    'ui-ux-design': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q8',
+        number: 8,
+        dimension: 'Work Style',
+        question: 'If you had a big responsibility on a team, which role fits you?',
+        description: 'Every team needs people handling different important tasks.',
+        options: [
+            {
+                id: 'q8_a',
+                letter: 'A',
+                text: 'Guarding private accounts and keeping hackers out',
+                badgeColor: 'lavender',
+                scores: {
+                    cybersecurity: 3,
+                    'cloud-and-networking': 2,
+                },
+            },
+            {
+                id: 'q8_b',
+                letter: 'B',
+                text: 'Keeping servers and internet online 24/7',
+                badgeColor: 'mint',
+                scores: {
+                    'cloud-and-networking': 3,
+                    cybersecurity: 2,
+                },
+            },
+            {
                 id: 'q8_c',
                 letter: 'C',
-                text: 'Set up home lab servers or experiment with network firewalls',
+                text: 'Fact-checking data so the team makes smart choices',
+                badgeColor: 'butter',
+                scores: {
+                    'data-and-ai': 3,
+                    'quality-assurance': 2,
+                },
+            },
+            {
+                id: 'q8_d',
+                letter: 'D',
+                text: 'Keeping phone apps fast so battery lasts longer',
+                badgeColor: 'peach',
+                scores: {
+                    'mobile-development': 3,
+                    'ui-ux-design': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q9',
+        number: 9,
+        dimension: 'Work Style',
+        question: 'The day before a major app release, where do you jump in?',
+        description: 'The launch countdown is ticking — where does your energy go?',
+        options: [
+            {
+                id: 'q9_a',
+                letter: 'A',
+                text: 'Prepping servers so heavy traffic won’t crash the site',
+                badgeColor: 'lavender',
+                scores: {
+                    'cloud-and-networking': 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q9_b',
+                letter: 'B',
+                text: 'Polishing code so every button loads instantly',
+                badgeColor: 'mint',
+                scores: {
+                    'software-development': 3,
+                    'data-and-ai': 2,
+                },
+            },
+            {
+                id: 'q9_c',
+                letter: 'C',
+                text: 'Running a checklist to make sure nothing crashes',
+                badgeColor: 'butter',
+                scores: {
+                    'quality-assurance': 3,
+                    cybersecurity: 2,
+                },
+            },
+            {
+                id: 'q9_d',
+                letter: 'D',
+                text: 'Checking with real users that instructions are clear',
+                badgeColor: 'peach',
+                scores: {
+                    'ui-ux-design': 3,
+                    'quality-assurance': 2,
+                },
+            },
+        ],
+    },
+
+    // =========================================================================
+    // DIMENSION 4: Real-World Impact (Questions 10 - 12)
+    // Explores what impact, headlines, and future superpowers feel most fulfilling
+    // =========================================================================
+    {
+        id: 'q10',
+        number: 10,
+        dimension: 'Real-World Impact',
+        question: 'Which tech headline would you be proudest to be behind?',
+        description: 'Picture a post highlighting something you helped create.',
+        options: [
+            {
+                id: 'q10_a',
+                letter: 'A',
+                text: '"New Student App Hits #1 with 1M Downloads"',
+                badgeColor: 'lavender',
+                scores: {
+                    'mobile-development': 3,
+                    'software-development': 2,
+                },
+            },
+            {
+                id: 'q10_b',
+                letter: 'B',
+                text: '"Smart AI Model Spots Medical Illness Early"',
+                badgeColor: 'mint',
+                scores: {
+                    'data-and-ai': 3,
+                    'mobile-development': 2,
+                },
+            },
+            {
+                id: 'q10_c',
+                letter: 'C',
+                text: '"Security Team Blocks Cyberattack on Accounts"',
+                badgeColor: 'butter',
+                scores: {
+                    cybersecurity: 3,
+                    'cloud-and-networking': 2,
+                },
+            },
+            {
+                id: 'q10_d',
+                letter: 'D',
+                text: '"App Praised for Being 100% Crash-Free & Simple"',
+                badgeColor: 'peach',
+                scores: {
+                    'quality-assurance': 3,
+                    'ui-ux-design': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q11',
+        number: 11,
+        dimension: 'Real-World Impact',
+        question: 'At the end of the day, what accomplishment makes you smile?',
+        description: 'Think about what gives you that warm feeling of achievement.',
+        options: [
+            {
+                id: 'q11_a',
+                letter: 'A',
+                text: 'Fixing someone’s broken laptop and relieving their stress',
+                badgeColor: 'lavender',
+                scores: {
+                    'it-support': 3,
+                    'ui-ux-design': 2,
+                },
+            },
+            {
+                id: 'q11_b',
+                letter: 'B',
+                text: 'Catching a tiny flaw that saved thousands from headaches',
+                badgeColor: 'mint',
+                scores: {
+                    'quality-assurance': 3,
+                    'software-development': 2,
+                },
+            },
+            {
+                id: 'q11_c',
+                letter: 'C',
+                text: 'Keeping systems running all day without a single outage',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -366,16 +548,64 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
                 },
             },
             {
-                id: 'q8_d',
+                id: 'q11_d',
                 letter: 'D',
-                text: 'Play with AI prompts, image generators, and data visualizations',
+                text: 'Automating a boring 3-hour chore into one click',
                 badgeColor: 'peach',
                 scores: {
+                    'software-development': 3,
+                    'data-and-ai': 2,
+                },
+            },
+        ],
+    },
+    {
+        id: 'q12',
+        number: 12,
+        dimension: 'Real-World Impact',
+        question: 'What tech superpower would you love to master?',
+        description: 'Fast-forward a few years — what skill would make you feel unstoppable?',
+        options: [
+            {
+                id: 'q12_a',
+                letter: 'A',
+                text: 'The Digital Guardian: Finding weaknesses and protecting privacy',
+                badgeColor: 'lavender',
+                scores: {
+                    cybersecurity: 3,
+                    'it-support': 2,
+                },
+            },
+            {
+                id: 'q12_b',
+                letter: 'B',
+                text: 'The Insight Finder: Turning messy data into smart forecasts',
+                badgeColor: 'mint',
+                scores: {
                     'data-and-ai': 3,
-                    'ui-ux-design': 1,
+                    cybersecurity: 2,
+                },
+            },
+            {
+                id: 'q12_c',
+                letter: 'C',
+                text: 'The App Creator: Building smooth apps millions use daily',
+                badgeColor: 'butter',
+                scores: {
+                    'mobile-development': 3,
+                    'data-and-ai': 2,
+                },
+            },
+            {
+                id: 'q12_d',
+                letter: 'D',
+                text: 'The Master Fixer: Knowing hardware and networks inside out',
+                badgeColor: 'peach',
+                scores: {
+                    'it-support': 3,
+                    'data-and-ai': 2,
                 },
             },
         ],
     },
 ];
-

@@ -25,19 +25,37 @@ export default function QuizQuestionCard({
     const canProceed = Boolean(selectedOptionId);
 
     return (
-        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] border-2 border-charcoal bg-white p-6 sm:p-10 md:p-12 shadow-[5px_5px_0px_#29243A] sm:shadow-[7px_7px_0px_#29243A]">
+        <div className="relative animate-fade-up rounded-[2rem] sm:rounded-[2.5rem] border-2 border-charcoal bg-white p-6 sm:p-10 md:p-12 shadow-[5px_5px_0px_#29243A] sm:shadow-[7px_7px_0px_#29243A]">
             {/* Top Right Decorative Sparkle */}
             <span
-                className="absolute -top-3.5 -right-3 text-2xl sm:text-3xl text-purple select-none pointer-events-none"
+                className="absolute -top-3.5 -right-3 text-2xl sm:text-3xl text-purple select-none pointer-events-none animate-sparkle"
                 aria-hidden="true"
             >
                 ✦
             </span>
 
+            {/* Thematic Dimension Pill Badge */}
+            <div className="flex items-center gap-2 mb-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-lavender px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-charcoal shadow-[1px_1px_0px_#29243A]">
+                    <span className="text-purple">✦</span>
+                    <span>{question.dimension}</span>
+                </span>
+                <span className="font-heading text-xs font-semibold text-muted">
+                    Dimension {Math.ceil(question.number / 3)} of 4
+                </span>
+            </div>
+
             {/* Question Text */}
             <h2 className="max-w-2xl font-heading text-2xl font-bold tracking-tight text-charcoal sm:text-3xl md:text-4xl md:leading-[1.2]">
                 {question.question}
             </h2>
+
+            {/* Beginner-friendly Guidance Context */}
+            {question.description && (
+                <p className="mt-2.5 max-w-2xl font-sans text-sm sm:text-base text-muted leading-relaxed">
+                    {question.description}
+                </p>
+            )}
 
             {/* 2x2 Options Grid */}
             <div

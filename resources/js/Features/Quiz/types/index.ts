@@ -1,5 +1,11 @@
 import { CareerId } from '@/Features/Careers/types';
 
+export type QuizDimension =
+    | 'Problem Solving'
+    | 'Tangible Creation'
+    | 'Work Style'
+    | 'Real-World Impact';
+
 export interface QuizOption {
     id: string;
     letter: 'A' | 'B' | 'C' | 'D';
@@ -11,8 +17,9 @@ export interface QuizOption {
 export interface QuizQuestion {
     id: string;
     number: number;
+    dimension: QuizDimension;
     question: string;
-    description?: string;
+    description: string;
     options: QuizOption[];
 }
 

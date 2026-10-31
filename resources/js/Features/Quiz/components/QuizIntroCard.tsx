@@ -88,7 +88,7 @@ export default function QuizIntroCard({
                         </svg>
                     </div>
                     <div>
-                        <h4 className="font-heading text-sm font-bold text-charcoal">~2 Minutes</h4>
+                        <h4 className="font-heading text-sm font-bold text-charcoal">~3 Minutes</h4>
                         <p className="font-sans text-xs text-muted">Quick & easy to finish</p>
                     </div>
                 </div>

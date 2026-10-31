@@ -90,6 +90,7 @@ export default function Quiz() {
                                 currentQuestionNumber={currentQuestion.number}
                                 totalQuestions={totalQuestions}
                                 percentage={progressPercentage}
+                                dimension={currentQuestion.dimension}
                             />
 
                             {/* Interactive Question Card */}

@@ -2,21 +2,30 @@ interface QuizProgressBarProps {
     currentQuestionNumber: number;
     totalQuestions: number;
     percentage: number;
+    dimension?: string;
 }
 
 export default function QuizProgressBar({
     currentQuestionNumber,
     totalQuestions,
     percentage,
+    dimension,
 }: QuizProgressBarProps) {
     return (
         <div className="w-full">
             {/* Header info */}
-            <div className="flex items-center justify-between mb-2.5 font-heading text-sm sm:text-base font-bold">
-                <span className="text-charcoal tracking-tight">
-                    Question {currentQuestionNumber} of {totalQuestions}
-                </span>
-                <span className="text-muted tracking-tight">
+            <div className="flex flex-wrap items-center justify-between gap-1 mb-2.5 font-heading text-sm sm:text-base font-bold">
+                <div className="flex items-center gap-2">
+                    <span className="text-charcoal tracking-tight">
+                        Question {currentQuestionNumber} of {totalQuestions}
+                    </span>
+                    {dimension && (
+                        <span className="hidden sm:inline-block text-xs font-semibold text-muted">
+                            • {dimension}
+                        </span>
+                    )}
+                </div>
+                <span className="text-muted tracking-tight text-xs sm:text-sm">
                     {percentage}% done
                 </span>
             </div>
