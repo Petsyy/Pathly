@@ -11,6 +11,10 @@ export default function Login() {
         guest_progress: null as any,
     });
 
+    const isRateLimited = Boolean(
+        errors.email && errors.email.toLowerCase().includes('too many')
+    );
+
     // Pick up local guest progress to optionally merge on login
     useEffect(() => {
         try {
@@ -206,6 +210,42 @@ export default function Login() {
                             </div>
 
                             <form onSubmit={submit} className="space-y-4">
+                                {/* Rate Limiting Alert Banner */}
+                                {isRateLimited && (
+                                    <div
+                                        role="alert"
+                                        aria-live="polite"
+                                        className="rounded-2xl border-2 border-charcoal bg-peach p-4 shadow-[3px_3px_0px_#29243A] animate-fade-up"
+                                    >
+                                        <div className="flex items-start gap-3">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                                <svg
+                                                    className="h-5 w-5 text-purple"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2.3"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    aria-hidden="true"
+                                                >
+                                                    <circle cx="12" cy="12" r="10" />
+                                                    <polyline points="12 6 12 12 16 14" />
+                                                </svg>
+                                            </div>
+
+                                            <div className="flex-1">
+                                                <h3 className="font-heading text-sm font-bold text-charcoal">
+                                                    Too Many Login Attempts
+                                                </h3>
+                                                <p className="mt-0.5 font-sans text-xs text-charcoal/80 leading-relaxed">
+                                                    Too many login attempts. Please wait a moment before trying again.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
                                 {/* Email Field */}
                                 <div>
                                     <label
@@ -233,7 +273,7 @@ export default function Login() {
                                             required
                                         />
                                     </div>
-                                    {errors.email && (
+                                    {errors.email && !isRateLimited && (
                                         <p className="mt-1 font-sans text-xs font-bold text-red-600">
                                             {errors.email}
                                         </p>

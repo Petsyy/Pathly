@@ -13,6 +13,10 @@ export default function Register() {
         guest_progress: null as any,
     });
 
+    const isRateLimited = Boolean(
+        errors.email && errors.email.toLowerCase().includes('too many')
+    );
+
     // Detect and package guest progress to migrate
     useEffect(() => {
         try {
@@ -208,6 +212,42 @@ export default function Register() {
                             </div>
 
                             <form onSubmit={submit} className="space-y-4">
+                                {/* Rate Limiting Alert Banner */}
+                                {isRateLimited && (
+                                    <div
+                                        role="alert"
+                                        aria-live="polite"
+                                        className="rounded-2xl border-2 border-charcoal bg-peach p-4 shadow-[3px_3px_0px_#29243A] animate-fade-up"
+                                    >
+                                        <div className="flex items-start gap-3">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                                <svg
+                                                    className="h-5 w-5 text-purple"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2.3"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    aria-hidden="true"
+                                                >
+                                                    <circle cx="12" cy="12" r="10" />
+                                                    <polyline points="12 6 12 12 16 14" />
+                                                </svg>
+                                            </div>
+
+                                            <div className="flex-1">
+                                                <h3 className="font-heading text-sm font-bold text-charcoal">
+                                                    Too Many Registration Attempts
+                                                </h3>
+                                                <p className="mt-0.5 font-sans text-xs text-charcoal/80 leading-relaxed">
+                                                    Too many registration attempts. Please wait a moment before trying again.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
                                 {/* Name */}
                                 <div>
                                     <label
@@ -229,7 +269,7 @@ export default function Register() {
                                             name="name"
                                             value={data.name}
                                             autoComplete="name"
-                                            placeholder="John Doe"
+                                            placeholder="e.g. Alex Morgan"
                                             onChange={(e) => setData('name', e.target.value)}
                                             className="w-full rounded-2xl border-2 border-charcoal bg-cream pl-10 pr-4 py-2.5 font-sans text-sm text-charcoal shadow-[2px_2px_0px_#29243A] focus:outline-none focus:ring-2 focus:ring-purple focus:bg-white transition-all"
                                             required
@@ -269,7 +309,7 @@ export default function Register() {
                                             required
                                         />
                                     </div>
-                                    {errors.email && (
+                                    {errors.email && !isRateLimited && (
                                         <p className="mt-1 font-sans text-xs font-bold text-red-600">
                                             {errors.email}
                                         </p>

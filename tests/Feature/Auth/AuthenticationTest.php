@@ -45,3 +45,23 @@ test('users can log out', function () {
     $response->assertRedirect('/');
 });
 
+test('users are rate limited after 5 failed login attempts', function () {
+    $user = User::factory()->create();
+
+    for ($i = 0; $i < 5; $i++) {
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ]);
+    }
+
+    $response = $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ]);
+
+    $response->assertSessionHasErrors('email');
+    $errors = session('errors')->get('email');
+    expect($errors[0])->toContain('Too many login attempts');
+});
+
