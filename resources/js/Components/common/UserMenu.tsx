@@ -52,7 +52,7 @@ export default function UserMenu() {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-white px-2.5 sm:px-3 py-1.5 font-heading text-xs font-bold text-charcoal shadow-[2px_2px_0px_#29243A] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border-2 border-charcoal bg-white px-2.5 sm:px-3 py-1.5 font-heading text-xs font-bold text-charcoal shadow-[2px_2px_0px_#29243A] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none transition-all cursor-pointer shrink-0"
                 aria-expanded={isOpen}
             >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-charcoal bg-mint text-charcoal font-bold text-xs shrink-0">

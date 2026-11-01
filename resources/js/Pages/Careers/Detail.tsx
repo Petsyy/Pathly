@@ -5,6 +5,7 @@ import CareerHeroBanner from '@/Features/Careers/components/CareerHeroBanner';
 import CareerChecklistCard from '@/Features/Careers/components/CareerChecklistCard';
 import CareerToolsSection from '@/Features/Careers/components/CareerToolsSection';
 import InteractiveChecklistCard from '@/Features/Careers/components/InteractiveChecklistCard';
+import CareerTracksSection from '@/Features/Careers/components/CareerTracksSection';
 import { useGamification } from '@/Features/Gamification/context/GamificationContext';
 import { Link } from '@inertiajs/react';
 
@@ -25,7 +26,7 @@ export default function CareerDetail({ slug }: CareerDetailProps) {
         <AppLayout title={`${career.title} - Career Guide`}>
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
                 {/* Top Link: ← All careers */}
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex items-center justify-between animate-fade-up">
                     <Link
                         href={route('careers')}
                         className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-charcoal/80 transition-colors hover:text-purple"
@@ -40,10 +41,23 @@ export default function CareerDetail({ slug }: CareerDetailProps) {
                 </div>
 
                 {/* Hero Banner */}
-                <CareerHeroBanner career={career} />
+                <div className="animate-fade-up delay-100">
+                    <CareerHeroBanner career={career} />
+                </div>
+
+                {/* Sub-Tracks & Specializations Breakdown */}
+                {career.tracks && career.tracks.length > 0 && (
+                    <div className="animate-fade-up delay-150">
+                        <CareerTracksSection
+                            tracks={career.tracks}
+                            entryRoles={career.entryRoles}
+                            careerTitle={career.title}
+                        />
+                    </div>
+                )}
 
                 {/* Row 1: What you'd do & Skills to start with */}
-                <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-up delay-150">
                     <CareerChecklistCard
                         title="What you'd do"
                         items={career.whatYouDo}
@@ -55,12 +69,12 @@ export default function CareerDetail({ slug }: CareerDetailProps) {
                 </div>
 
                 {/* Row 2: Tools you'll meet */}
-                <div className="mt-6 sm:mt-8">
+                <div className="mt-6 sm:mt-8 animate-fade-up delay-200">
                     <CareerToolsSection tools={career.tools} />
                 </div>
 
                 {/* Row 3: Interactive Learning Roadmap & Beginner Projects */}
-                <div className="mt-8 sm:mt-12">
+                <div className="mt-8 sm:mt-12 animate-fade-up delay-250">
                     <div className="mb-4">
                         <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-purple">
                             hands-on learning tracker
@@ -94,7 +108,7 @@ export default function CareerDetail({ slug }: CareerDetailProps) {
                 </div>
 
                 {/* Bottom Action Controls */}
-                <div className="mt-10 sm:mt-14 flex flex-wrap items-center gap-4">
+                <div className="mt-10 sm:mt-14 flex flex-wrap items-center gap-4 animate-fade-up delay-300">
                     <Link
                         href={route('careers')}
                         className="inline-flex items-center justify-center rounded-full border-2 border-charcoal bg-white px-6 py-2.5 font-heading text-sm font-bold text-charcoal shadow-[2.5px_2.5px_0px_#29243A] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3.5px_3.5px_0px_#29243A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"

@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { POPULAR_COMPARISONS } from '@/Features/Compare/data/comparisonData';
 import { CAREER_COMPARISON_PROFILES } from '@/Features/Compare/data/comparisonData';
 import { CAREER_PATHS } from '@/Features/Careers/data/careers';
+import RevealOnScroll from '@/Components/common/RevealOnScroll';
 
 export default function CompareSection() {
     const profile1 = CAREER_COMPARISON_PROFILES['software-development'];
@@ -14,7 +15,8 @@ export default function CompareSection() {
         <section id="compare-preview" className="relative scroll-mt-10 py-10 sm:py-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-8">
                 {/* Main Feature Container */}
-                <div className="relative overflow-hidden rounded-[2rem] border-2 border-charcoal bg-white p-6 shadow-[5px_5px_0px_#29243A] sm:rounded-[2.5rem] sm:p-12 lg:p-14">
+                <RevealOnScroll>
+                    <div className="relative overflow-hidden rounded-[2rem] border-2 border-charcoal bg-white p-6 shadow-[5px_5px_0px_#29243A] sm:rounded-[2.5rem] sm:p-12 lg:p-14">
                     {/* Decorative Sparkles */}
                     <span className="absolute top-5 right-6 select-none text-purple text-2xl font-bold">
                         ✦
@@ -165,8 +167,9 @@ export default function CompareSection() {
                         </Link>
                     </div>
                 </div>
-            </div>
-        </section>
+            </RevealOnScroll>
+        </div>
+    </section>
     );
 }
 

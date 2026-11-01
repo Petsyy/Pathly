@@ -59,7 +59,7 @@ export default function Quiz() {
 
     return (
         <div
-            className="min-h-screen bg-cream font-sans text-charcoal antialiased selection:bg-lavender selection:text-charcoal"
+            className="min-h-screen bg-cream font-sans text-charcoal antialiased selection:bg-lavender selection:text-charcoal animate-page-entrance"
             style={{
                 backgroundImage:
                     'radial-gradient(rgba(139, 92, 246, 0.18) 1.5px, transparent 1.5px)',

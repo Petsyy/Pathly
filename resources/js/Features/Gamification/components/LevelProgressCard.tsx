@@ -51,7 +51,7 @@ export default function LevelProgressCard({ className = '' }: LevelProgressCardP
                     <span className="text-muted">
                         {nextLevel
                             ? `${nextLevel.minXp - state.totalXp} XP needed for ${nextLevel.title}`
-                            : 'Maximum Rank achieved! 🏆'}
+                            : 'Maximum Rank achieved! ✦'}
                     </span>
                 </div>
 

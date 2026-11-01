@@ -54,7 +54,7 @@ export default function Register() {
 
     return (
         <div
-            className="min-h-screen bg-cream font-sans text-charcoal selection:bg-lavender flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8"
+            className="min-h-screen bg-cream font-sans text-charcoal selection:bg-lavender flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8 animate-page-entrance"
             style={{
                 backgroundImage:
                     'radial-gradient(rgba(139, 92, 246, 0.18) 1.5px, transparent 1.5px)',
@@ -83,7 +83,7 @@ export default function Register() {
             </div>
 
             {/* Main 2-Column Grid */}
-            <div className="mx-auto w-full max-w-6xl my-auto py-4 sm:py-8">
+            <div className="mx-auto w-full max-w-6xl my-auto py-4 sm:py-8 animate-fade-up">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                     
                     {/* LEFT COLUMN: Feature Showcase & Value Proposition (Hidden on mobile) */}

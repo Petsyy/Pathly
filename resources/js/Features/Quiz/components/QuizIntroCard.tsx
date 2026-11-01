@@ -20,7 +20,7 @@ export default function QuizIntroCard({
     onReset,
 }: QuizIntroCardProps) {
     return (
-        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] border-2 border-charcoal bg-white p-6 sm:p-10 md:p-14 shadow-[5px_5px_0px_#29243A] sm:shadow-[7px_7px_0px_#29243A]">
+        <div className="relative animate-fade-up rounded-[2rem] sm:rounded-[2.5rem] border-2 border-charcoal bg-white p-6 sm:p-10 md:p-14 shadow-[5px_5px_0px_#29243A] sm:shadow-[7px_7px_0px_#29243A]">
             {/* Top Right Decorative Sparkle */}
             <span
                 className="absolute -top-3.5 -right-3 text-2xl sm:text-3xl text-purple select-none pointer-events-none"

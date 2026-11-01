@@ -9,7 +9,7 @@ export default function HowItWorks() {
             <section className="py-8 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-8">
                     {/* Page Header */}
-                    <div className="max-w-xl">
+                    <div className="max-w-xl animate-fade-up">
                         <p className="font-heading text-sm font-semibold tracking-wide text-purple sm:text-base">
                             the plan, in three tiny steps
                         </p>
@@ -19,7 +19,7 @@ export default function HowItWorks() {
                     </div>
 
                     {/* 3-Step Process Grid */}
-                    <div className="relative mt-10 grid grid-cols-1 gap-10 sm:mt-16 md:grid-cols-3 md:gap-10 lg:gap-16">
+                    <div className="relative mt-10 grid grid-cols-1 gap-10 sm:mt-16 md:grid-cols-3 md:gap-10 lg:gap-16 animate-fade-up delay-100">
                         {/* Doodle Arrow: Step 1 → Step 2 */}
                         <div className="pointer-events-none absolute top-6 left-[28%] hidden w-16 select-none md:block lg:left-[29%] lg:w-20">
                             <svg
@@ -77,7 +77,7 @@ export default function HowItWorks() {
                     </div>
 
                     {/* How We Pick Your Matches — Explainer Card */}
-                    <div className="mx-auto mt-14 max-w-3xl sm:mt-24">
+                    <div className="mx-auto mt-14 max-w-3xl sm:mt-24 animate-fade-up delay-200">
                         <div className="rounded-3xl border-2 border-dashed border-charcoal/40 bg-white p-6 sm:p-10 lg:p-12">
                             <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
                                 How we pick your matches

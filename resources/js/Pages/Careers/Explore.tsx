@@ -9,7 +9,7 @@ export default function ExploreCareers() {
             <section className="py-8 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-8">
                     {/* Page Header */}
-                    <div className="max-w-2xl">
+                    <div className="max-w-2xl animate-fade-up">
                         <p className="font-heading text-sm font-semibold tracking-wide text-purple sm:text-base">
                             the field guide
                         </p>
@@ -31,14 +31,14 @@ export default function ExploreCareers() {
                     </div>
 
                     {/* 8-Card Responsive Grid */}
-                    <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 sm:gap-7">
+                    <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 sm:gap-7 animate-fade-up delay-100">
                         {CAREER_PATHS.map((career) => (
                             <CareerCard key={career.id} career={career} />
                         ))}
                     </div>
 
                     {/* Compare Banner */}
-                    <div className="mt-14 sm:mt-16 rounded-3xl border-2 border-charcoal bg-lavender/40 p-6 sm:p-8 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div className="mt-14 sm:mt-16 rounded-3xl border-2 border-charcoal bg-lavender/40 p-6 sm:p-8 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-5 animate-fade-up delay-200">
                         <div className="flex items-center gap-4">
                             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white shadow-[2px_2px_0px_#29243A]">
                                 <svg

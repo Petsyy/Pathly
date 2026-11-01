@@ -25,7 +25,7 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
     return (
         <div className="w-full">
             {/* Header / Headline */}
-            <div className="pt-2 sm:pt-4 pb-8 sm:pb-12">
+            <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 animate-fade-up">
                 <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-charcoal leading-[1.15]">
                     Look what we{' '}
                     <span className="relative inline-block text-purple">
@@ -77,7 +77,7 @@ export default function QuizResultsView({ result, onRetake }: QuizResultsViewPro
 
             {/* Compare Top 2 Matches Callout */}
             {result.topCareers.length >= 2 && (
-                <div className="mt-8 rounded-3xl border-2 border-charcoal bg-butter/40 p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="mt-8 rounded-3xl border-2 border-charcoal bg-butter/40 p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-up delay-250">
                     <div className="flex items-center gap-3.5">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white shadow-[2px_2px_0px_#29243A]">
                             <svg

@@ -98,7 +98,7 @@ export default function CompareCareers({
             <div className="py-8 sm:py-16">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                     {/* Header */}
-                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 animate-fade-up">
                         <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-purple">
                             Decision helper
                         </p>
@@ -129,7 +129,7 @@ export default function CompareCareers({
                     </div>
 
                     {/* Interactive Career Selector */}
-                    <div className="mb-10 sm:mb-12">
+                    <div className="mb-10 sm:mb-12 animate-fade-up delay-100">
                         <CompareSelector
                             careerId1={careerId1}
                             careerId2={careerId2}
@@ -140,18 +140,18 @@ export default function CompareCareers({
                     </div>
 
                     {/* Two Career Hero Cards Side by Side */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-8 sm:mb-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-8 sm:mb-10 animate-fade-up delay-150">
                         <CompareHeroCard profile={profile1} label="Path 1" />
                         <CompareHeroCard profile={profile2} label="Path 2" />
                     </div>
 
                     {/* Comprehensive Comparison Matrix */}
-                    <div className="mb-14 sm:mb-16">
+                    <div className="mb-14 sm:mb-16 animate-fade-up delay-200">
                         <CompareMatrix profile1={profile1} profile2={profile2} />
                     </div>
 
                     {/* Bottom Encouragement CTA Banner */}
-                    <div className="rounded-3xl border-2 border-charcoal bg-white p-6 sm:p-10 shadow-[4px_4px_0px_#29243A] text-center max-w-2xl mx-auto">
+                    <div className="rounded-3xl border-2 border-charcoal bg-white p-6 sm:p-10 shadow-[4px_4px_0px_#29243A] text-center max-w-2xl mx-auto animate-fade-up delay-250">
                         <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-charcoal bg-butter text-charcoal font-bold text-lg mb-3 shadow-[2px_2px_0px_#29243A]">
                             ✦
                         </span>

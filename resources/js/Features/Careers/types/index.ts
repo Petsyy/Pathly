@@ -24,11 +24,23 @@ export interface CareerPath {
     icon: ReactNode;
 }
 
+export interface CareerTrack {
+    title: string;
+    roleName: string;
+    badge: string;
+    tagline: string;
+    focus: string;
+    sampleStack: string[];
+    color: 'lavender' | 'mint' | 'butter' | 'peach';
+}
+
 export interface CareerDetail extends CareerPath {
     whatYouDo: string[];
     skillsToStart: string[];
     tools: string[];
     beginnerProjects: string[];
     firstSteps: string[];
+    tracks?: CareerTrack[];
+    entryRoles?: string[];
 }
 

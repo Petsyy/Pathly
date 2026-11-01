@@ -69,7 +69,7 @@ export default function Navbar() {
                 {/* Brand Logo */}
                 <Link
                     href={route('welcome')}
-                    className="flex items-center gap-1 font-heading text-2xl font-bold tracking-tight text-charcoal transition-opacity hover:opacity-95"
+                    className="flex items-center gap-1 font-heading text-2xl font-bold tracking-tight text-charcoal shrink-0 mr-4 sm:mr-6 lg:mr-8 transition-opacity hover:opacity-95"
                 >
                     <span className="text-purple text-lg leading-none">✦</span>
                     <span className="leading-none">pathly</span>
@@ -77,16 +77,16 @@ export default function Navbar() {
                 </Link>
 
                 {/* Desktop Navigation Links */}
-                <div className="hidden md:flex items-center gap-8 font-sans text-[15px] font-semibold text-muted">
+                <div className="hidden lg:flex items-center gap-6 xl:gap-8 font-sans text-[15px] font-semibold text-muted shrink-0">
                     {NAV_LINKS.map((link) => (
                         <div key={link.routeName} className="relative">
                             <Link
                                 href={link.href}
-                                className={
+                                className={`whitespace-nowrap transition-colors ${
                                     isActive(link)
                                         ? 'font-bold text-charcoal'
-                                        : 'transition-colors hover:text-charcoal'
-                                }
+                                        : 'hover:text-charcoal'
+                                }`}
                             >
                                 {link.label}
                             </Link>
@@ -96,15 +96,15 @@ export default function Navbar() {
                 </div>
 
                 {/* Actions & Mobile Menu Toggle */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
                     {/* XP & Level Widget */}
                     <XpPill />
 
                     {/* Auth Status & Profile Menu */}
                     <UserMenu />
 
-                    {/* Primary Button on Desktop and Tablet */}
-                    <div className="hidden sm:block">
+                    {/* Primary Button on Large Desktop */}
+                    <div className="hidden xl:block shrink-0">
                         <Button href={route('quiz')} size="sm">
                             Find My Path
                         </Button>
@@ -114,7 +114,7 @@ export default function Navbar() {
                     <button
                         type="button"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="inline-flex md:hidden items-center justify-center h-10 w-10 rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:bg-lavender active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+                        className="inline-flex lg:hidden items-center justify-center h-10 w-10 rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:bg-lavender active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
                         aria-expanded={isMobileMenuOpen}
                         aria-label="Toggle navigation menu"
                     >
@@ -150,9 +150,9 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            {/* Mobile Navigation Dropdown Menu */}
+            {/* Mobile & Tablet Navigation Dropdown Menu */}
             {isMobileMenuOpen && (
-                <div className="md:hidden border-t-2 border-charcoal/10 bg-cream px-5 pt-3 pb-6 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="lg:hidden border-t-2 border-charcoal/10 bg-cream px-5 pt-3 pb-6 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="flex flex-col gap-2">
                         {NAV_LINKS.map((link) => {
                             const active = isActive(link);

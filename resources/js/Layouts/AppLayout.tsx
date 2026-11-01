@@ -17,7 +17,9 @@ export default function AppLayout({
     showFooter = true,
     children,
 }: PropsWithChildren<Props>) {
-    const { flash } = usePage<PageProps>().props;
+    const { url, props } = usePage<PageProps>();
+    const { flash } = props;
+    const currentPath = url.split('#')[0].split('?')[0];
 
     return (
         <div className="flex min-h-screen flex-col bg-cream font-sans text-charcoal antialiased selection:bg-lavender selection:text-charcoal">
@@ -51,8 +53,10 @@ export default function AppLayout({
                 </header>
             )}
 
-            {/* Page Content */}
-            <main className="flex-1">{children}</main>
+            {/* Page Content with Smooth Entrance Transition */}
+            <main key={currentPath} className="flex-1 animate-page-entrance">
+                {children}
+            </main>
 
             {/* Pathly Footer */}
             {showFooter && <Footer />}

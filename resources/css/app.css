@@ -31,11 +31,22 @@ input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
 }
 
-/* App Entrance Fade-in Animation */
+/* App & Page Entrance Animations */
 @keyframes appFadeIn {
     0% {
         opacity: 0;
         transform: translateY(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
     }
     100% {
         opacity: 1;
@@ -104,6 +115,10 @@ input:-webkit-autofill:active {
         animation: appFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    .animate-page-entrance {
+        animation: pageEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
     .animate-fade-up {
         animation: componentFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
@@ -133,10 +148,24 @@ input:-webkit-autofill:active {
     .delay-200 {
         animation-delay: 200ms;
     }
+    .delay-250 {
+        animation-delay: 250ms;
+    }
     .delay-300 {
         animation-delay: 300ms;
     }
     .delay-400 {
         animation-delay: 400ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

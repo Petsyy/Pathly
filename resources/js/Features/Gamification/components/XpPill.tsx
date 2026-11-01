@@ -43,8 +43,8 @@ export default function XpPill() {
                 <span className="font-bold text-charcoal">
                     {state.totalXp} XP
                 </span>
-                <span className="hidden sm:inline text-charcoal/40 font-normal">|</span>
-                <span className="hidden sm:inline font-bold text-purple truncate max-w-[120px]">
+                <span className="hidden xl:inline text-charcoal/40 font-normal">|</span>
+                <span className="hidden xl:inline font-bold text-purple truncate max-w-[120px]">
                     {currentLevel.title}
                 </span>
                 <span className="text-[10px] text-charcoal/60">▼</span>
