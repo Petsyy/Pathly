@@ -6,6 +6,7 @@ import CareerChecklistCard from '@/Features/Careers/components/CareerChecklistCa
 import CareerToolsSection from '@/Features/Careers/components/CareerToolsSection';
 import InteractiveChecklistCard from '@/Features/Careers/components/InteractiveChecklistCard';
 import CareerTracksSection from '@/Features/Careers/components/CareerTracksSection';
+import FreeLearningLaunchpad from '@/Features/Careers/components/FreeLearningLaunchpad';
 import { useGamification } from '@/Features/Gamification/context/GamificationContext';
 import { Link } from '@inertiajs/react';
 
@@ -72,6 +73,16 @@ export default function CareerDetail({ slug }: CareerDetailProps) {
                 <div className="mt-6 sm:mt-8 animate-fade-up delay-200">
                     <CareerToolsSection tools={career.tools} />
                 </div>
+
+                {/* Free Learning Launchpad */}
+                {career.freeResources && career.freeResources.length > 0 && (
+                    <div className="animate-fade-up delay-200">
+                        <FreeLearningLaunchpad
+                            resources={career.freeResources}
+                            careerTitle={career.title}
+                        />
+                    </div>
+                )}
 
                 {/* Row 3: Interactive Learning Roadmap & Beginner Projects */}
                 <div className="mt-8 sm:mt-12 animate-fade-up delay-250">

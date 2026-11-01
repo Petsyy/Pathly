@@ -34,6 +34,17 @@ export interface CareerTrack {
     color: 'lavender' | 'mint' | 'butter' | 'peach';
 }
 
+export interface FreeLearningResource {
+    title: string;
+    provider: string;
+    url: string;
+    type: 'Course' | 'Interactive' | 'Hands-on Lab' | 'Documentation' | 'Wargame';
+    timeEstimate: string;
+    description: string;
+    tag: string;
+    color?: 'butter' | 'mint' | 'lavender' | 'peach';
+}
+
 export interface CareerDetail extends CareerPath {
     whatYouDo: string[];
     skillsToStart: string[];
@@ -42,5 +53,6 @@ export interface CareerDetail extends CareerPath {
     firstSteps: string[];
     tracks?: CareerTrack[];
     entryRoles?: string[];
+    freeResources?: FreeLearningResource[];
 }
 
