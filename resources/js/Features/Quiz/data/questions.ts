@@ -162,7 +162,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_a',
                 letter: 'A',
-                text: 'Trace IP routes, reset DNS, and reboot routers to restore connectivity',
+                text: 'Reboot routers and reset IP/DNS routes',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -172,7 +172,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_b',
                 letter: 'B',
-                text: 'Hotspot your phone and guide panicked classmates step-by-step',
+                text: 'Hotspot your phone to help classmates',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -182,7 +182,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_c',
                 letter: 'C',
-                text: 'Investigate if it was a deliberate network overload or security attack',
+                text: 'Check if it’s a network cyberattack',
                 badgeColor: 'lavender',
                 scores: {
                     cybersecurity: 3,
@@ -192,7 +192,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_d',
                 letter: 'D',
-                text: 'Check the exam site’s error logs to see if submissions got saved',
+                text: 'Check server logs to save exam data',
                 badgeColor: 'mint',
                 scores: {
                     'software-development': 3,
@@ -211,7 +211,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_a',
                 letter: 'A',
-                text: 'Redesign the layout, menus, and labels so it’s effortless to navigate',
+                text: 'Redesign the layout and navigation',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -221,7 +221,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_b',
                 letter: 'B',
-                text: 'Write automated scripts to clean, format, and organize raw records',
+                text: 'Write a script to clean and sort data',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -231,7 +231,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_c',
                 letter: 'C',
-                text: 'Click through every link and button to document exactly what’s broken',
+                text: 'Test all links to log what’s broken',
                 badgeColor: 'butter',
                 scores: {
                     'quality-assurance': 3,
@@ -241,7 +241,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_d',
                 letter: 'D',
-                text: 'Refactor components and optimize code so it loads twice as fast',
+                text: 'Refactor code so it loads faster',
                 badgeColor: 'peach',
                 scores: {
                     'software-development': 3,
@@ -260,7 +260,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_a',
                 letter: 'A',
-                text: 'Check running background permissions to see if an app is snooping on data',
+                text: 'Check permissions for snooping apps',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -270,7 +270,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_b',
                 letter: 'B',
-                text: 'Connect the phone to developer logs to inspect app background threads',
+                text: 'Inspect developer logs on your phone',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -280,7 +280,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_c',
                 letter: 'C',
-                text: 'Systematically toggle settings and reproduce test steps to pinpoint it',
+                text: 'Test settings step-by-step to isolate it',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -290,7 +290,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_d',
                 letter: 'D',
-                text: 'Clean cache, verify system update packages, and reinstall cleanly',
+                text: 'Reinstall cleanly and update software',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -461,7 +461,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_a',
                 letter: 'A',
-                text: 'Building the core backend API and database schemas',
+                text: 'Building the backend and database',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -471,7 +471,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_b',
                 letter: 'B',
-                text: 'Designing clickable mobile wireframes with beautiful animations',
+                text: 'Designing clickable mobile screens',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -481,7 +481,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_c',
                 letter: 'C',
-                text: 'Training an AI model to detect patterns in student survey data',
+                text: 'Training an AI model to spot trends',
                 badgeColor: 'butter',
                 scores: {
                     'data-and-ai': 3,
@@ -491,7 +491,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_d',
                 letter: 'D',
-                text: 'Automating cloud hosting and CI/CD so judges test a live domain',
+                text: 'Deploying cloud servers for live testing',
                 badgeColor: 'peach',
                 scores: {
                     'cloud-and-networking': 3,
@@ -510,7 +510,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_a',
                 letter: 'A',
-                text: 'A dual-boot powerhouse rig with custom Linux partitions and diagnostics',
+                text: 'A custom Linux rig with diagnostics',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -520,7 +520,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_b',
                 letter: 'B',
-                text: 'Color-calibrated high-res displays optimized for Figma and prototyping',
+                text: 'High-res calibrated design monitors',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -530,7 +530,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_c',
                 letter: 'C',
-                text: 'A quiet rack server running Docker containers and private cloud backups',
+                text: 'A home server running cloud backups',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -540,7 +540,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_d',
                 letter: 'D',
-                text: 'A mobile test bench with multiple phones to test gestures and camera feeds',
+                text: 'A multi-device mobile test bench',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -559,7 +559,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_a',
                 letter: 'A',
-                text: 'Setting up an isolated virtual machine to see how malware behaves safely',
+                text: 'Running safe malware tests in a VM',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -569,7 +569,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_b',
                 letter: 'B',
-                text: 'Feeding public transport data into Python to find the fastest travel routes',
+                text: 'Analyzing transit data in Python',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -579,7 +579,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_c',
                 letter: 'C',
-                text: 'Stress-testing a game server with 1,000 simulated bots to see where it breaks',
+                text: 'Stress-testing a game server with bots',
                 badgeColor: 'peach',
                 scores: {
                     'quality-assurance': 3,
@@ -589,7 +589,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_d',
                 letter: 'D',
-                text: 'Crafting a custom weather widget that updates seamlessly on your phone',
+                text: 'Coding a personal phone home-widget',
                 badgeColor: 'mint',
                 scores: {
                     'mobile-development': 3,
@@ -760,7 +760,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_a',
                 letter: 'A',
-                text: 'Tuning backend endpoints and logic to shave milliseconds off response times',
+                text: 'Optimizing backend logic and queries',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -770,7 +770,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_b',
                 letter: 'B',
-                text: 'Watching recorded screen sessions to understand where users get confused',
+                text: 'Watching user test sessions for friction',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -780,7 +780,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_c',
                 letter: 'C',
-                text: 'Auditing server authentication records to spot unusual login patterns',
+                text: 'Auditing server logs for breach attempts',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -790,7 +790,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_d',
                 letter: 'D',
-                text: 'Cleaning raw datasets and plotting correlation charts in Jupyter notebooks',
+                text: 'Plotting data correlations in notebooks',
                 badgeColor: 'peach',
                 scores: {
                     'data-and-ai': 3,
@@ -809,7 +809,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_a',
                 letter: 'A',
-                text: 'Quickly testing presentation inputs, cables, and audio drivers to get it working',
+                text: 'Troubleshooting presentation AV and drivers',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -819,7 +819,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_b',
                 letter: 'B',
-                text: 'Hot-fixing the registration script that’s failing to accept new student names',
+                text: 'Hot-fixing the broken registration code',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -829,7 +829,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_c',
                 letter: 'C',
-                text: 'Rerouting domain traffic to a backup server so the live stream stays online',
+                text: 'Rerouting traffic to backup servers',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -839,7 +839,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_d',
                 letter: 'D',
-                text: 'Testing edge cases on mobile forms to make sure check-in records aren’t lost',
+                text: 'Testing check-in forms to protect data',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -858,7 +858,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_a',
                 letter: 'A',
-                text: '“The app feels so natural and intuitive, our grandma used it with zero help!”',
+                text: '“The app is so simple anyone can use it!”',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -868,7 +868,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_b',
                 letter: 'B',
-                text: '“You caught a massive security flaw that would have exposed student records!”',
+                text: '“You prevented a major security breach!”',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -878,7 +878,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_c',
                 letter: 'C',
-                text: '“Your bug report was so precise and reproducible, we patched it in 20 minutes!”',
+                text: '“Your bug report helped us fix it instantly!”',
                 badgeColor: 'peach',
                 scores: {
                     'quality-assurance': 3,
@@ -888,7 +888,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_d',
                 letter: 'D',
-                text: '“Your predictive chart gave the committee the exact numbers to win the grant!”',
+                text: '“Your data charts convinced the team!”',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -1059,7 +1059,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_a',
                 letter: 'A',
-                text: 'Protecting everyday people from identity theft, scams, and digital fraud',
+                text: 'Protecting families from identity theft',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -1069,7 +1069,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_b',
                 letter: 'B',
-                text: 'Building accessible software so people with visual or physical challenges can use any app',
+                text: 'Making apps accessible for all disabilities',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -1079,7 +1079,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_c',
                 letter: 'C',
-                text: 'Predicting natural disasters and disease patterns using intelligent data models',
+                text: 'Predicting natural disasters with AI',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -1089,7 +1089,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_d',
                 letter: 'D',
-                text: 'Connecting remote communities with fast, affordable, and unbreakable internet infrastructure',
+                text: 'Bringing fast internet to remote areas',
                 badgeColor: 'peach',
                 scores: {
                     'cloud-and-networking': 3,
@@ -1108,7 +1108,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_a',
                 letter: 'A',
-                text: 'Shipping a core mobile feature that thousands of people tap every morning on their commute',
+                text: 'Shipping an app feature thousands tap daily',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -1118,7 +1118,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_b',
                 letter: 'B',
-                text: 'Becoming the calm, trusted troubleshooter everyone turns to when complex devices fail',
+                text: 'Being the trusted troubleshooter on call',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -1128,7 +1128,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_c',
                 letter: 'C',
-                text: 'Designing automated end-to-end test suites that catch 99% of bugs before release',
+                text: 'Building automated tests that stop bugs',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -1138,7 +1138,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_d',
                 letter: 'D',
-                text: 'Architecting cloud servers that effortlessly absorbed a viral traffic explosion without a hiccup',
+                text: 'Architecting cloud systems with zero downtime',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -1157,7 +1157,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_a',
                 letter: 'A',
-                text: 'Building robust, elegant digital software engines that other engineers love building on',
+                text: 'Building robust software engineers love',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -1167,7 +1167,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_b',
                 letter: 'B',
-                text: 'Designing apps that made technology feel genuinely warm, human, and joyful to use',
+                text: 'Designing products that feel joyful to use',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -1177,7 +1177,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_c',
                 letter: 'C',
-                text: 'Keeping critical digital infrastructure, hospitals, and bank savings shielded from attackers',
+                text: 'Shielding hospitals and banks from cybercrime',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -1187,7 +1187,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_d',
                 letter: 'D',
-                text: 'Powering scientific discoveries and smarter medical diagnosis with ethical AI algorithms',
+                text: 'Unlocking scientific breakthroughs with AI',
                 badgeColor: 'peach',
                 scores: {
                     'data-and-ai': 3,
