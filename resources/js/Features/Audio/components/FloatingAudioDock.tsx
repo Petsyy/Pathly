@@ -45,144 +45,165 @@ export default function FloatingAudioDock() {
     };
 
     return (
-        <aside
-            aria-label="Background music and audio controls"
-            className="fixed bottom-4 sm:bottom-5 right-4 sm:right-5 z-50 inline-flex items-center"
-            ref={popoverRef}
-        >
-            {/* Audio Settings Popover (Opens Upward Aligned Right) */}
+        <>
+            {/* Mobile Touch Backdrop Overlay */}
             {isMenuOpen && (
-                <div className="absolute bottom-full right-0 mb-3 w-64 sm:w-72 rounded-3xl border-2 border-charcoal bg-white p-4 sm:p-5 shadow-[5px_5px_0px_#29243A] animate-in fade-in zoom-in-95 duration-150 z-50">
-                    {/* Header */}
-                    <div className="flex items-center justify-between pb-3 border-b-2 border-dashed border-charcoal/15 mb-3">
-                        <div className="flex items-center gap-1.5">
-                            <span className="text-purple font-bold text-sm">✦</span>
-                            <span className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
-                                Study Audio
-                            </span>
-                        </div>
-                        <span className="text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
-                            Lo-Fi Chill
-                        </span>
-                    </div>
-
-                    {/* Big Primary Play/Pause Button */}
-                    <button
-                        type="button"
-                        onClick={handleTogglePlayback}
-                        className={`w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-charcoal py-2.5 px-4 font-heading text-xs sm:text-sm font-bold transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer mb-3.5 ${
-                            isBgmPlaying
-                                ? 'bg-mint text-charcoal'
-                                : 'bg-purple text-white'
-                        }`}
-                    >
-                        {isBgmPlaying ? (
-                            <>
-                                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                                </svg>
-                                <span>Pause Lo-Fi Music</span>
-                            </>
-                        ) : (
-                            <>
-                                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                                    <polygon points="5 3 19 12 5 21 5 3" />
-                                </svg>
-                                <span>Play Lo-Fi Music</span>
-                            </>
-                        )}
-                    </button>
-
-                    {/* Volume Slider */}
-                    <div className="py-1 mb-2">
-                        <div className="flex items-center justify-between text-[11px] font-sans text-muted mb-1.5">
-                            <span className="font-bold text-charcoal">Music Volume</span>
-                            <span className="font-bold text-purple">{Math.round(bgmVolume * 100)}%</span>
-                        </div>
-                        <input
-                            type="range"
-                            min="0"
-                            max="1"
-                            step="0.05"
-                            value={bgmVolume}
-                            onChange={(e) => setBgmVolume(parseFloat(e.target.value))}
-                            className="w-full accent-purple h-2 bg-cream border border-charcoal rounded-lg cursor-pointer"
-                        />
-                    </div>
-
-                    {/* Sound Effects (SFX) Toggle */}
-                    <div className="flex items-center justify-between pt-2.5 border-t border-charcoal/10">
-                        <div>
-                            <span className="font-sans text-xs font-bold text-charcoal block">
-                                Sound Effects
-                            </span>
-                            <span className="font-sans text-[10px] text-muted block">
-                                Clicks & Celebrations
-                            </span>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                playClick();
-                                toggleSfx();
-                            }}
-                            className={`rounded-full border border-charcoal px-2.5 py-0.5 font-heading text-[11px] font-bold transition-all shadow-[1px_1px_0px_#29243A] cursor-pointer ${
-                                isSfxEnabled
-                                    ? 'bg-butter text-charcoal'
-                                    : 'bg-white text-muted hover:bg-cream'
-                            }`}
-                        >
-                            {isSfxEnabled ? 'Enabled' : 'Muted'}
-                        </button>
-                    </div>
-                </div>
+                <div
+                    className="fixed inset-0 z-40 bg-charcoal/20 backdrop-blur-[1px] sm:hidden"
+                    onClick={() => setIsMenuOpen(false)}
+                    aria-hidden="true"
+                />
             )}
 
-            {/* Floating Circular Audio Icon Button */}
-            <button
-                type="button"
-                onClick={handleIconClick}
-                className={`group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl sm:rounded-[1.25rem] border-2 border-charcoal transition-all duration-200 cursor-pointer ${
-                    isBgmPlaying
-                        ? 'bg-mint text-charcoal shadow-[3.5px_3.5px_0px_#29243A] -translate-y-0.5'
-                        : 'bg-white text-charcoal shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_#29243A]'
-                }`}
-                title={isBgmPlaying ? 'Lo-Fi Music Playing (Tap for controls)' : 'Study Audio (Tap to open)'}
-                aria-label="Open study audio controls"
-                aria-expanded={isMenuOpen}
+            <aside
+                aria-label="Background music and audio controls"
+                className="fixed bottom-4 sm:bottom-5 right-4 sm:right-5 z-50 inline-flex items-center"
+                ref={popoverRef}
             >
-                {/* When Playing: Animated Equalizer Bars */}
-                {isBgmPlaying ? (
-                    <span className="flex items-end gap-1 h-5 w-5 pb-0.5" aria-hidden="true">
-                        <span className="w-1 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
-                        <span className="w-1 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
-                        <span className="w-1 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
-                    </span>
-                ) : (
-                    /* When Paused: Headphones Icon */
-                    <svg
-                        className="h-5 w-5 sm:h-6 sm:w-6 text-charcoal transition-transform group-hover:scale-110"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                    </svg>
+                {/* Audio Settings Popover (Mobile Responsive Upward Card) */}
+                {isMenuOpen && (
+                    <div className="absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-[280px] sm:w-72 sm:max-w-none rounded-3xl border-2 border-charcoal bg-white p-4 sm:p-5 shadow-[5px_5px_0px_#29243A] animate-in fade-in zoom-in-95 duration-150 z-50">
+                        {/* Header */}
+                        <div className="flex items-center justify-between pb-3 border-b-2 border-dashed border-charcoal/15 mb-3">
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-purple font-bold text-sm">✦</span>
+                                <span className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
+                                    Study Audio
+                                </span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                    Lo-Fi Chill
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="sm:hidden flex h-6 w-6 items-center justify-center rounded-lg border border-charcoal/30 bg-cream text-charcoal text-xs font-bold hover:bg-peach transition-colors"
+                                    aria-label="Close audio controls"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Big Primary Play/Pause Button */}
+                        <button
+                            type="button"
+                            onClick={handleTogglePlayback}
+                            className={`w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-charcoal py-2.5 px-4 font-heading text-xs sm:text-sm font-bold transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer mb-3.5 ${
+                                isBgmPlaying
+                                    ? 'bg-mint text-charcoal'
+                                    : 'bg-purple text-white'
+                            }`}
+                        >
+                            {isBgmPlaying ? (
+                                <>
+                                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                                    </svg>
+                                    <span>Pause Lo-Fi Music</span>
+                                </>
+                            ) : (
+                                <>
+                                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3" />
+                                    </svg>
+                                    <span>Play Lo-Fi Music</span>
+                                </>
+                            )}
+                        </button>
+
+                        {/* Volume Slider */}
+                        <div className="py-1 mb-2">
+                            <div className="flex items-center justify-between text-[11px] font-sans text-muted mb-1.5">
+                                <span className="font-bold text-charcoal">Music Volume</span>
+                                <span className="font-bold text-purple">{Math.round(bgmVolume * 100)}%</span>
+                            </div>
+                            <input
+                                type="range"
+                                min="0"
+                                max="1"
+                                step="0.05"
+                                value={bgmVolume}
+                                onChange={(e) => setBgmVolume(parseFloat(e.target.value))}
+                                className="w-full accent-purple h-2.5 bg-cream border border-charcoal rounded-lg cursor-pointer"
+                            />
+                        </div>
+
+                        {/* Sound Effects (SFX) Toggle */}
+                        <div className="flex items-center justify-between pt-2.5 border-t border-charcoal/10">
+                            <div>
+                                <span className="font-sans text-xs font-bold text-charcoal block">
+                                    Sound Effects
+                                </span>
+                                <span className="font-sans text-[10px] text-muted block">
+                                    Clicks & Celebrations
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    playClick();
+                                    toggleSfx();
+                                }}
+                                className={`rounded-full border border-charcoal px-2.5 py-0.5 font-heading text-[11px] font-bold transition-all shadow-[1px_1px_0px_#29243A] cursor-pointer ${
+                                    isSfxEnabled
+                                        ? 'bg-butter text-charcoal'
+                                        : 'bg-white text-muted hover:bg-cream'
+                                }`}
+                            >
+                                {isSfxEnabled ? 'Enabled' : 'Muted'}
+                            </button>
+                        </div>
+                    </div>
                 )}
 
-                {/* Sparkle badge when playing */}
-                {isBgmPlaying && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-charcoal bg-purple text-[9px] font-bold text-white shadow-[1px_1px_0px_#29243A]">
-                        ✦
-                    </span>
-                )}
-            </button>
-        </aside>
+                {/* Floating Circular Audio Icon Button */}
+                <button
+                    type="button"
+                    onClick={handleIconClick}
+                    className={`group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl sm:rounded-[1.25rem] border-2 border-charcoal transition-all duration-200 cursor-pointer active:scale-95 ${
+                        isBgmPlaying
+                            ? 'bg-mint text-charcoal shadow-[3.5px_3.5px_0px_#29243A] -translate-y-0.5'
+                            : 'bg-white text-charcoal shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_#29243A]'
+                    }`}
+                    title={isBgmPlaying ? 'Lo-Fi Music Playing (Tap for controls)' : 'Study Audio (Tap to open)'}
+                    aria-label="Open study audio controls"
+                    aria-expanded={isMenuOpen}
+                >
+                    {/* When Playing: Animated Equalizer Bars */}
+                    {isBgmPlaying ? (
+                        <span className="flex items-end gap-1 h-5 w-5 pb-0.5" aria-hidden="true">
+                            <span className="w-1 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
+                            <span className="w-1 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
+                            <span className="w-1 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
+                        </span>
+                    ) : (
+                        /* When Paused: Headphones Icon */
+                        <svg
+                            className="h-5 w-5 sm:h-6 sm:w-6 text-charcoal transition-transform group-hover:scale-110"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                        </svg>
+                    )}
+
+                    {/* Sparkle badge when playing */}
+                    {isBgmPlaying && (
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-charcoal bg-purple text-[9px] font-bold text-white shadow-[1px_1px_0px_#29243A]">
+                            ✦
+                        </span>
+                    )}
+                </button>
+            </aside>
+        </>
     );
 }
