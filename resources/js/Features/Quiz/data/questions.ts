@@ -156,13 +156,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q4_wifi_crisis',
         number: 4,
         dimension: 'Problem Solving',
-        question: 'The campus Wi-Fi drops 15 minutes before an online exam deadline. What’s your first move?',
-        description: 'When sudden connectivity emergencies strike, where do your reflexes go?',
+        question: 'The school portal crashes during course enrollment week. What do you wonder first?',
+        description: 'Think about what your natural instinct is when important technology stops working.',
         options: [
             {
                 id: 'q4_wifi_a',
                 letter: 'A',
-                text: 'Reboot routers and reset IP/DNS routes',
+                text: 'Did too many students overload the servers?',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -172,7 +172,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_b',
                 letter: 'B',
-                text: 'Hotspot your phone to help classmates',
+                text: 'How can we help classmates submit forms?',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -182,7 +182,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_c',
                 letter: 'C',
-                text: 'Check if it’s a network cyberattack',
+                text: 'Did someone try to cheat or hack it?',
                 badgeColor: 'lavender',
                 scores: {
                     cybersecurity: 3,
@@ -192,7 +192,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_d',
                 letter: 'D',
-                text: 'Check server logs to save exam data',
+                text: 'What bug in the website code broke it?',
                 badgeColor: 'mint',
                 scores: {
                     'software-development': 3,
@@ -205,13 +205,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q5_messy_files',
         number: 5,
         dimension: 'Problem Solving',
-        question: 'Your team’s shared project file is messy, slow, and confusing. How do you tackle it?',
-        description: 'Think about how you prefer bringing order to chaotic digital projects.',
+        question: 'Your group is building an online project for class. What catches your eye to fix?',
+        description: 'Consider which part of a digital project you naturally want to improve first.',
         options: [
             {
                 id: 'q5_messy_a',
                 letter: 'A',
-                text: 'Redesign the layout and navigation',
+                text: 'Making the layout clean, readable, and pretty',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -221,7 +221,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_b',
                 letter: 'B',
-                text: 'Write a script to clean and sort data',
+                text: 'Organizing facts, charts, and survey numbers',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -231,7 +231,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_c',
                 letter: 'C',
-                text: 'Test all links to log what’s broken',
+                text: 'Clicking through to catch any typos or errors',
                 badgeColor: 'butter',
                 scores: {
                     'quality-assurance': 3,
@@ -241,7 +241,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q5_messy_d',
                 letter: 'D',
-                text: 'Refactor code so it loads faster',
+                text: 'Fixing slow loading buttons and features',
                 badgeColor: 'peach',
                 scores: {
                     'software-development': 3,
@@ -254,13 +254,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q6_phantom_alert',
         number: 6,
         dimension: 'Problem Solving',
-        question: 'A mysterious error notification pops up on your phone every night at 2:00 AM. What do you do?',
-        description: 'Picture yourself playing digital detective with strange tech glitches.',
+        question: 'A new app you downloaded keeps lagging and draining battery quickly. What’s your first move?',
+        description: 'Think about how you troubleshoot annoying tech hiccups on your personal gadgets.',
         options: [
             {
                 id: 'q6_phantom_a',
                 letter: 'A',
-                text: 'Check permissions for snooping apps',
+                text: 'Check app permissions for suspicious access',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -270,7 +270,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_b',
                 letter: 'B',
-                text: 'Inspect developer logs on your phone',
+                text: 'See which app features run in background',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -280,7 +280,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_c',
                 letter: 'C',
-                text: 'Test settings step-by-step to isolate it',
+                text: 'Test closing apps one-by-one to isolate it',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -290,7 +290,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q6_phantom_d',
                 letter: 'D',
-                text: 'Reinstall cleanly and update software',
+                text: 'Clear cache and restart the device cleanly',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -455,13 +455,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q10_hackathon_role',
         number: 10,
         dimension: 'Tangible Creation',
-        question: 'At a 24-hour campus hackathon, which part of the prototype do you eagerly own?',
-        description: 'Imagine the team huddled around whiteboards at 3:00 AM.',
+        question: 'If your school asked students to create a new campus tool, what would you love to build?',
+        description: 'Imagine working with fellow students on a fun new school project.',
         options: [
             {
                 id: 'q10_hack_a',
                 letter: 'A',
-                text: 'Building the backend and database',
+                text: 'The core system that saves student accounts',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -471,7 +471,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_b',
                 letter: 'B',
-                text: 'Designing clickable mobile screens',
+                text: 'The colorful, easy-to-use screen layout',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -481,7 +481,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_c',
                 letter: 'C',
-                text: 'Training an AI model to spot trends',
+                text: 'A smart feature recommending campus events',
                 badgeColor: 'butter',
                 scores: {
                     'data-and-ai': 3,
@@ -491,7 +491,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q10_hack_d',
                 letter: 'D',
-                text: 'Deploying cloud servers for live testing',
+                text: 'The online connection keeping it always active',
                 badgeColor: 'peach',
                 scores: {
                     'cloud-and-networking': 3,
@@ -504,13 +504,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q11_workspace_build',
         number: 11,
         dimension: 'Tangible Creation',
-        question: 'You get a creative budget to upgrade your ultimate tech workstation. What’s your center piece?',
+        question: 'You win a contest to upgrade your study setup with dream tech gear. What do you pick?',
         description: 'What gear reflects the kind of creator you dream of becoming?',
         options: [
             {
                 id: 'q11_work_a',
                 letter: 'A',
-                text: 'A custom Linux rig with diagnostics',
+                text: 'A custom computer rig you assemble yourself',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -520,7 +520,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_b',
                 letter: 'B',
-                text: 'High-res calibrated design monitors',
+                text: 'A giant high-resolution screen for designing',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -530,7 +530,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_c',
                 letter: 'C',
-                text: 'A home server running cloud backups',
+                text: 'A fast home storage unit for safe backups',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -540,7 +540,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q11_work_d',
                 letter: 'D',
-                text: 'A multi-device mobile test bench',
+                text: 'Multiple phones and tablets for trying apps',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -553,13 +553,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q12_weekend_tinker',
         number: 12,
         dimension: 'Tangible Creation',
-        question: 'You have a free afternoon to tinker with any tech experiment. What sounds most exciting?',
+        question: 'You have a free weekend afternoon to play around with tech. What sounds most fun?',
         description: 'No grades, no deadlines — just pure curiosity and hands-on fun.',
         options: [
             {
                 id: 'q12_tinker_a',
                 letter: 'A',
-                text: 'Running safe malware tests in a VM',
+                text: 'Finding secret safety tricks and digital locks',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -569,7 +569,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_b',
                 letter: 'B',
-                text: 'Analyzing transit data in Python',
+                text: 'Teaching a computer to predict game winners',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -579,7 +579,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_c',
                 letter: 'C',
-                text: 'Stress-testing a game server with bots',
+                text: 'Finding hilarious glitches in your favorite game',
                 badgeColor: 'peach',
                 scores: {
                     'quality-assurance': 3,
@@ -589,7 +589,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q12_tinker_d',
                 letter: 'D',
-                text: 'Coding a personal phone home-widget',
+                text: 'Customizing a cute home screen widget',
                 badgeColor: 'mint',
                 scores: {
                     'mobile-development': 3,
@@ -754,13 +754,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q16_quiet_focus',
         number: 16,
         dimension: 'Work Style',
-        question: 'It’s a quiet rainy afternoon with zero meetings. Where does your focus go?',
-        description: 'Think of an unhurried session where you get completely absorbed in flow.',
+        question: 'When you’re in the zone working on a personal project, what keeps you hooked for hours?',
+        description: 'Think of an activity where time flies by without you noticing.',
         options: [
             {
                 id: 'q16_focus_a',
                 letter: 'A',
-                text: 'Optimizing backend logic and queries',
+                text: 'Making all the buttons and logic work smoothly',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -770,7 +770,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_b',
                 letter: 'B',
-                text: 'Watching user test sessions for friction',
+                text: 'Tweaking colors, spacing, and font sizes',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -780,7 +780,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_c',
                 letter: 'C',
-                text: 'Auditing server logs for breach attempts',
+                text: 'Setting up passwords and strong privacy settings',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -790,7 +790,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q16_focus_d',
                 letter: 'D',
-                text: 'Plotting data correlations in notebooks',
+                text: 'Exploring facts and creating colorful charts',
                 badgeColor: 'peach',
                 scores: {
                     'data-and-ai': 3,
@@ -803,13 +803,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q17_urgent_issue',
         number: 17,
         dimension: 'Work Style',
-        question: 'An unexpected tech malfunction strikes during a live student organization event. Where are you most helpful?',
-        description: 'Adrenaline is pumping and hundreds of eyes are on the stage.',
+        question: 'During a school festival, the club registration desk has a tech issue. Where do you help?',
+        description: 'Imagine stepping in to help your classmates during a busy event.',
         options: [
             {
                 id: 'q17_urg_a',
                 letter: 'A',
-                text: 'Troubleshooting presentation AV and drivers',
+                text: 'Checking cables, plugs, and audio devices',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -819,7 +819,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_b',
                 letter: 'B',
-                text: 'Hot-fixing the broken registration code',
+                text: 'Fixing the sign-up form so it submits',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -829,7 +829,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_c',
                 letter: 'C',
-                text: 'Rerouting traffic to backup servers',
+                text: 'Setting up a fast Wi-Fi hotspot for everyone',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -839,7 +839,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q17_urg_d',
                 letter: 'D',
-                text: 'Testing check-in forms to protect data',
+                text: 'Verifying attendee names were saved correctly',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -852,13 +852,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q18_praise_boost',
         number: 18,
         dimension: 'Work Style',
-        question: 'Which kind of feedback from a teammate gives you the biggest energy boost?',
-        description: 'Notice what words make you feel genuinely valued for your unique craft.',
+        question: 'Which compliment on a group project would make you smile the most?',
+        description: 'Notice what words make you feel genuinely valued for your unique strengths.',
         options: [
             {
                 id: 'q18_praise_a',
                 letter: 'A',
-                text: '“The app is so simple anyone can use it!”',
+                text: '“Your design looks so clean and friendly!”',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -868,7 +868,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_b',
                 letter: 'B',
-                text: '“You prevented a major security breach!”',
+                text: '“Our files are safe thanks to your setup!”',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -878,7 +878,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_c',
                 letter: 'C',
-                text: '“Your bug report helped us fix it instantly!”',
+                text: '“You caught the mistake before the teacher saw it!”',
                 badgeColor: 'peach',
                 scores: {
                     'quality-assurance': 3,
@@ -888,7 +888,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q18_praise_d',
                 letter: 'D',
-                text: '“Your data charts convinced the team!”',
+                text: '“Your charts made our report look so smart!”',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -1053,13 +1053,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q22_society_problem',
         number: 22,
         dimension: 'Real-World Impact',
-        question: 'If you could solve one big real-world problem with technology, which one calls to you?',
+        question: 'If you could use technology to help your community, which project would you choose?',
         description: 'What kind of difference would you want your daily work to make in the world?',
         options: [
             {
                 id: 'q22_soc_a',
                 letter: 'A',
-                text: 'Protecting families from identity theft',
+                text: 'Protecting elderly neighbors from online scams',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -1069,7 +1069,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_b',
                 letter: 'B',
-                text: 'Making apps accessible for all disabilities',
+                text: 'Making apps easy for people with disabilities',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -1079,7 +1079,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_c',
                 letter: 'C',
-                text: 'Predicting natural disasters with AI',
+                text: 'Using weather data to warn about floods',
                 badgeColor: 'lavender',
                 scores: {
                     'data-and-ai': 3,
@@ -1089,7 +1089,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q22_soc_d',
                 letter: 'D',
-                text: 'Bringing fast internet to remote areas',
+                text: 'Bringing free Wi-Fi to remote community centers',
                 badgeColor: 'peach',
                 scores: {
                     'cloud-and-networking': 3,
@@ -1102,13 +1102,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q23_one_year_in',
         number: 23,
         dimension: 'Real-World Impact',
-        question: 'One year into your career, what milestone would prove you picked the right tech path?',
-        description: 'Picture yourself celebrating your one-year anniversary in the industry.',
+        question: 'After graduating and starting in tech, what first achievement would make you proud?',
+        description: 'Picture yourself celebrating your first big career milestone.',
         options: [
             {
                 id: 'q23_yr_a',
                 letter: 'A',
-                text: 'Shipping an app feature thousands tap daily',
+                text: 'Seeing strangers happily use your phone app',
                 badgeColor: 'lavender',
                 scores: {
                     'mobile-development': 3,
@@ -1118,7 +1118,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_b',
                 letter: 'B',
-                text: 'Being the trusted troubleshooter on call',
+                text: 'Being the go-to person who saves the day',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -1128,7 +1128,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_c',
                 letter: 'C',
-                text: 'Building automated tests that stop bugs',
+                text: 'Making sure an app launches with zero flaws',
                 badgeColor: 'mint',
                 scores: {
                     'quality-assurance': 3,
@@ -1138,7 +1138,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q23_yr_d',
                 letter: 'D',
-                text: 'Architecting cloud systems with zero downtime',
+                text: 'Keeping websites running smoothly without stopping',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -1151,13 +1151,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q24_tech_legacy',
         number: 24,
         dimension: 'Real-World Impact',
-        question: 'Looking back on your journey in technology, what legacy would feel most fulfilling?',
+        question: 'Years from now, what would you be happiest to be known for?',
         description: 'Think about what you want your life’s work in tech to stand for.',
         options: [
             {
                 id: 'q24_leg_a',
                 letter: 'A',
-                text: 'Building robust software engineers love',
+                text: 'Building apps that millions use every day',
                 badgeColor: 'lavender',
                 scores: {
                     'software-development': 3,
@@ -1167,7 +1167,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_b',
                 letter: 'B',
-                text: 'Designing products that feel joyful to use',
+                text: 'Designing digital tools that bring people joy',
                 badgeColor: 'mint',
                 scores: {
                     'ui-ux-design': 3,
@@ -1177,7 +1177,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_c',
                 letter: 'C',
-                text: 'Shielding hospitals and banks from cybercrime',
+                text: 'Defending important systems and private records',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -1187,7 +1187,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q24_leg_d',
                 letter: 'D',
-                text: 'Unlocking scientific breakthroughs with AI',
+                text: 'Helping doctors or scientists with smart data',
                 badgeColor: 'peach',
                 scores: {
                     'data-and-ai': 3,
