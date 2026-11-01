@@ -110,7 +110,7 @@ export default function FloatingAudioDock() {
                             </div>
                         </div>
 
-                        {/* Row 2: 3-Pill Horizontal Track Selector */}
+                        {/* Row 2: 3-Pill Horizontal Track Selector (Single-line with animated bars beside label) */}
                         <div className="mb-2.5">
                             <div className="grid grid-cols-3 gap-1.5">
                                 {tracks.map((track, idx) => {
@@ -120,102 +120,118 @@ export default function FloatingAudioDock() {
                                             key={track.id}
                                             type="button"
                                             onClick={() => handleSelectTrack(idx)}
-                                            className={`flex flex-col items-center justify-center rounded-xl py-1.5 px-1 font-heading text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer ${
+                                            className={`flex items-center justify-center gap-1.5 rounded-xl py-1.5 px-1 font-heading text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer ${
                                                 isSelected
                                                     ? 'border-2 border-charcoal bg-butter text-charcoal shadow-[1.5px_1.5px_0px_#29243A] -translate-y-0.5'
                                                     : 'border border-charcoal/20 bg-cream/40 text-charcoal/75 hover:bg-butter/40 hover:border-charcoal'
                                             }`}
                                             title={track.title}
                                         >
-                                            <span className="flex items-center gap-1">
-                                                <span>{idx + 1}.</span>
-                                                <span className="truncate">{track.title.split(' ')[0]}</span>
-                                            </span>
-                                            {isSelected && (
-                                                <span className="text-purple font-black text-[8px] leading-tight mt-0.5">
-                                                    {isBgmPlaying ? '✦ playing' : '✦ active'}
+                                            <span className="truncate">{idx + 1}. {track.title.split(' ')[0]}</span>
+                                            {isSelected && isBgmPlaying ? (
+                                                <span className="flex items-end gap-0.5 h-2.5 w-2.5 shrink-0 pb-0.5" aria-hidden="true">
+                                                    <span className="w-0.5 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
+                                                    <span className="w-0.5 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
+                                                    <span className="w-0.5 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
                                                 </span>
-                                            )}
+                                            ) : isSelected ? (
+                                                <span className="text-purple text-[8px] font-black shrink-0">✦</span>
+                                            ) : null}
                                         </button>
                                     );
                                 })}
                             </div>
                         </div>
 
-                        {/* Row 3: Playback Controls (Compact & Scaled Down Trio) */}
-                        <div className="flex items-center justify-center gap-2 sm:gap-2.5 mb-2.5 py-0.5">
-                            {/* Previous Track */}
-                            <button
-                                type="button"
-                                onClick={handlePrevTrack}
-                                className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
-                                title="Previous Track"
-                                aria-label="Previous track"
-                            >
-                                <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                                    <polygon points="19 20 9 12 19 4 19 20" />
-                                    <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2.5" />
-                                </svg>
-                            </button>
-
-                            {/* Primary Play/Pause Button (Scaled-down compact size) */}
-                            <button
-                                type="button"
-                                onClick={handleTogglePlayback}
-                                className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-charcoal transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer ${
-                                    isBgmPlaying
-                                        ? 'bg-mint text-charcoal'
-                                        : 'bg-purple text-white'
-                                }`}
-                                title={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
-                                aria-label={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
-                            >
-                                {isBgmPlaying ? (
-                                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="currentColor">
-                                        <rect x="6" y="4" width="4" height="16" rx="1" />
-                                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                        {/* Row 3: Unified Audio Strip (Playback Controls + Volume Slider in 1 Row) */}
+                        <div className="flex items-center gap-2 mb-2.5">
+                            {/* Playback Trio (Prev, Play/Pause, Next) */}
+                            <div className="flex items-center gap-1 shrink-0">
+                                {/* Previous Track */}
+                                <button
+                                    type="button"
+                                    onClick={handlePrevTrack}
+                                    className="flex h-7 w-7 sm:h-7.5 sm:w-7.5 items-center justify-center rounded-lg sm:rounded-xl border border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                    title="Previous Track"
+                                    aria-label="Previous track"
+                                >
+                                    <svg className="h-2.5 w-2.5 sm:h-3 sm:w-3" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="19 20 9 12 19 4 19 20" />
+                                        <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2.5" />
                                     </svg>
-                                ) : (
-                                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
-                                        <polygon points="5 3 19 12 5 21 5 3" />
+                                </button>
+
+                                {/* Primary Play/Pause Hero Button */}
+                                <button
+                                    type="button"
+                                    onClick={handleTogglePlayback}
+                                    className={`flex h-8 w-8 sm:h-8.5 sm:w-8.5 items-center justify-center rounded-xl border-2 border-charcoal transition-all shadow-[1.5px_1.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer ${
+                                        isBgmPlaying
+                                            ? 'bg-mint text-charcoal'
+                                            : 'bg-purple text-white'
+                                    }`}
+                                    title={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
+                                    aria-label={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
+                                >
+                                    {isBgmPlaying ? (
+                                        <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                                            <rect x="6" y="4" width="4" height="16" rx="1" />
+                                            <rect x="14" y="4" width="4" height="16" rx="1" />
+                                        </svg>
+                                    ) : (
+                                        <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                                            <polygon points="5 3 19 12 5 21 5 3" />
+                                        </svg>
+                                    )}
+                                </button>
+
+                                {/* Next Track */}
+                                <button
+                                    type="button"
+                                    onClick={handleNextTrack}
+                                    className="flex h-7 w-7 sm:h-7.5 sm:w-7.5 items-center justify-center rounded-lg sm:rounded-xl border border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                    title="Next Track"
+                                    aria-label="Next track"
+                                >
+                                    <svg className="h-2.5 w-2.5 sm:h-3 sm:w-3" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5 4 15 12 5 20 5 4" />
+                                        <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.5" />
                                     </svg>
-                                )}
-                            </button>
+                                </button>
+                            </div>
 
-                            {/* Next Track */}
-                            <button
-                                type="button"
-                                onClick={handleNextTrack}
-                                className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
-                                title="Next Track"
-                                aria-label="Next track"
-                            >
-                                <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                                    <polygon points="5 4 15 12 5 20 5 4" />
-                                    <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.5" />
+                            {/* Divider Line */}
+                            <div className="h-5 w-[1.5px] bg-charcoal/15 shrink-0" aria-hidden="true" />
+
+                            {/* Volume Slider Section */}
+                            <div className="flex-1 flex items-center gap-1.5 min-w-0">
+                                <svg
+                                    className="h-3.5 w-3.5 shrink-0 text-charcoal/70"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                                 </svg>
-                            </button>
-                        </div>
-
-                        {/* Row 4: Inline Volume Slider */}
-                        <div className="flex items-center gap-2 py-1 mb-2.5">
-                            <svg className="h-3.5 w-3.5 shrink-0 text-charcoal/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                            </svg>
-                            <input
-                                type="range"
-                                min="0"
-                                max="1"
-                                step="0.05"
-                                value={bgmVolume}
-                                onChange={(e) => setBgmVolume(parseFloat(e.target.value))}
-                                className="flex-1 accent-purple h-1.5 bg-cream border border-charcoal rounded-md cursor-pointer"
-                                aria-label="Volume slider"
-                            />
-                            <span className="font-heading text-[10px] font-bold text-purple w-7 text-right">
-                                {Math.round(bgmVolume * 100)}%
-                            </span>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                    value={bgmVolume}
+                                    onChange={(e) => setBgmVolume(parseFloat(e.target.value))}
+                                    className="w-full accent-purple h-1.5 bg-cream border border-charcoal rounded-md cursor-pointer"
+                                    aria-label="Volume slider"
+                                />
+                                <span className="font-heading text-[10px] font-bold text-purple w-6 shrink-0 text-right">
+                                    {Math.round(bgmVolume * 100)}%
+                                </span>
+                            </div>
                         </div>
 
                         {/* Row 5: Settings Toggles Side-by-Side in 1 Row */}
