@@ -47,8 +47,8 @@ export default function CareerTracksSection({
                 </p>
             </div>
 
-            {/* 3-Track Responsive Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Responsive Track Grid (2-col or 3-col based on track count) */}
+            <div className={`grid grid-cols-1 gap-5 ${tracks.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
                 {tracks.map((track, idx) => {
                     const isSelected = selectedTrackIndex === idx;
                     const bgClass = TRACK_BG_COLORS[track.color] || 'bg-white';
@@ -116,36 +116,38 @@ export default function CareerTracksSection({
 
             {/* Entry-Level Job Roles Banner */}
             {entryRoles.length > 0 && (
-                <div className="mt-6 rounded-2xl sm:rounded-3xl border-2 border-charcoal bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col gap-3.5">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <div className="mt-6 rounded-2xl sm:rounded-3xl border-2 border-charcoal bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col gap-4">
+                    <div>
                         <div className="flex items-center gap-2">
-                            <svg
-                                className="h-4 w-4 text-purple shrink-0"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                            >
-                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                            </svg>
-                            <span className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-purple whitespace-nowrap">
-                                Entry-Level Job Titles to Search For
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                <svg
+                                    className="h-3.5 w-3.5"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                </svg>
                             </span>
+                            <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
+                                Entry-Level Job Titles to Search For
+                            </h4>
                         </div>
-                        <p className="font-sans text-xs sm:text-sm text-muted">
-                            When looking for internships or first jobs in this field, search for:
+                        <p className="mt-1 font-sans text-xs sm:text-sm text-muted">
+                            When looking for internships or first jobs in this field, search for these keywords on job boards:
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-1 border-t border-charcoal/10 sm:border-none sm:pt-0">
+                    <div className="flex flex-wrap gap-2 pt-3 border-t border-charcoal/10">
                         {entryRoles.map((role) => (
                             <span
                                 key={role}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:bg-butter"
                             >
                                 <span className="text-purple">✦</span>
                                 <span>{role}</span>
