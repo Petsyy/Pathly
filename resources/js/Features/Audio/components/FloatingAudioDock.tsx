@@ -131,7 +131,7 @@ export default function FloatingAudioDock() {
                             />
                         </div>
 
-                        {/* Sound Effects (SFX) Toggle */}
+                        {/* Sound Effects (SFX) Toggle Switch */}
                         <div className="flex items-center justify-between pt-2.5 border-t border-charcoal/10">
                             <div>
                                 <span className="font-sans text-xs font-bold text-charcoal block">
@@ -141,19 +141,26 @@ export default function FloatingAudioDock() {
                                     Clicks & Celebrations
                                 </span>
                             </div>
+
+                            {/* Interactive Toggle Switch */}
                             <button
                                 type="button"
+                                role="switch"
+                                aria-checked={isSfxEnabled}
                                 onClick={() => {
                                     playClick();
                                     toggleSfx();
                                 }}
-                                className={`rounded-full border border-charcoal px-2.5 py-0.5 font-heading text-[11px] font-bold transition-all shadow-[1px_1px_0px_#29243A] cursor-pointer ${
-                                    isSfxEnabled
-                                        ? 'bg-butter text-charcoal'
-                                        : 'bg-white text-muted hover:bg-cream'
+                                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[1.5px_1.5px_0px_#29243A] ${
+                                    isSfxEnabled ? 'bg-purple' : 'bg-charcoal/15'
                                 }`}
+                                aria-label="Toggle sound effects"
                             >
-                                {isSfxEnabled ? 'Enabled' : 'Muted'}
+                                <span
+                                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full border border-charcoal bg-white shadow-[1px_1px_0px_#29243A] transition-transform duration-200 ease-in-out mt-0.5 ${
+                                        isSfxEnabled ? 'translate-x-5' : 'translate-x-0.5'
+                                    }`}
+                                />
                             </button>
                         </div>
                     </div>
