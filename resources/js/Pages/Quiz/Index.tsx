@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
-import { QUIZ_QUESTIONS } from '@/Features/Quiz/data/questions';
 import { useQuiz } from '@/Features/Quiz/hooks/useQuiz';
 import { useGamification } from '@/Features/Gamification/context/GamificationContext';
 import QuizTopBar from '@/Features/Quiz/components/QuizTopBar';
@@ -29,7 +28,6 @@ export default function Quiz() {
         prevQuestion,
         resetQuiz,
     } = useQuiz({
-        questions: QUIZ_QUESTIONS,
         onComplete: () => {
             setIsSubmitting(true);
             awardQuizCompletion();
