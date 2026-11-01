@@ -81,9 +81,9 @@ export default function FloatingAudioDock() {
                 className="fixed bottom-4 sm:bottom-5 right-4 sm:right-5 z-50 inline-flex items-center"
                 ref={popoverRef}
             >
-                {/* Audio Settings Popover (Mobile Responsive Upward Card) */}
+                {/* Audio Settings Popover (Fixed Compact Size: 288px - 320px) */}
                 {isMenuOpen && (
-                    <div className="absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-[300px] sm:w-80 sm:max-w-none rounded-3xl border-2 border-charcoal bg-white p-4 sm:p-5 shadow-[5px_5px_0px_#29243A] animate-in fade-in zoom-in-95 duration-150 z-50">
+                    <div className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-3xl border-2 border-charcoal bg-white p-4 sm:p-5 shadow-[5px_5px_0px_#29243A] animate-in fade-in zoom-in-95 duration-150 z-50">
                         {/* Header */}
                         <div className="flex items-center justify-between pb-2.5 border-b-2 border-dashed border-charcoal/15 mb-3">
                             <div className="flex items-center gap-1.5">
@@ -107,44 +107,51 @@ export default function FloatingAudioDock() {
                             </div>
                         </div>
 
-                        {/* Track Selection Pills (3 Tracks) */}
-                        <div className="mb-3">
-                            <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-muted block mb-1.5">
-                                Select Music Track:
+                        {/* Playlist Track Selection List */}
+                        <div className="mb-3 space-y-1.5">
+                            <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-muted block mb-1">
+                                Select Study Beat:
                             </span>
-                            <div className="grid grid-cols-3 gap-1.5">
-                                {tracks.map((track, idx) => {
-                                    const isSelected = currentTrackIndex === idx;
-                                    return (
-                                        <button
-                                            key={track.id}
-                                            type="button"
-                                            onClick={() => handleSelectTrack(idx)}
-                                            className={`rounded-xl border py-1.5 px-1 font-heading text-[11px] text-center transition-all cursor-pointer truncate ${
-                                                isSelected
-                                                    ? 'border-2 border-charcoal bg-butter font-bold text-charcoal shadow-[1.5px_1.5px_0px_#29243A] -translate-y-0.5'
-                                                    : 'border-charcoal/20 bg-cream font-medium text-charcoal/80 hover:bg-butter/50 hover:border-charcoal'
-                                            }`}
-                                            title={track.title}
-                                        >
-                                            {track.title}
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                            {tracks.map((track, idx) => {
+                                const isSelected = currentTrackIndex === idx;
+                                return (
+                                    <button
+                                        key={track.id}
+                                        type="button"
+                                        onClick={() => handleSelectTrack(idx)}
+                                        className={`w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 font-heading text-xs transition-all cursor-pointer ${
+                                            isSelected
+                                                ? 'border-2 border-charcoal bg-butter font-bold text-charcoal shadow-[1.5px_1.5px_0px_#29243A]'
+                                                : 'border border-charcoal/20 bg-cream/40 text-charcoal/80 hover:bg-butter/40 hover:border-charcoal'
+                                        }`}
+                                    >
+                                        <div className="flex items-center gap-2 truncate">
+                                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-charcoal bg-white text-[10px] font-bold">
+                                                {idx + 1}
+                                            </span>
+                                            <span className="truncate">{track.title}</span>
+                                        </div>
+                                        {isSelected && (
+                                            <span className="text-purple font-black text-[10px] shrink-0">
+                                                {isBgmPlaying ? '✦ playing' : '✦ active'}
+                                            </span>
+                                        )}
+                                    </button>
+                                );
+                            })}
                         </div>
 
                         {/* Playback Controls Row (Prev, Play/Pause, Next) */}
-                        <div className="flex items-center gap-2 mb-3.5">
+                        <div className="flex items-center gap-2 mb-3">
                             {/* Previous Track Button */}
                             <button
                                 type="button"
                                 onClick={handlePrevTrack}
-                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white text-charcoal shadow-[2px_2px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1.5px_1.5px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                                 title="Previous Track"
                                 aria-label="Previous track"
                             >
-                                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                                     <polygon points="19 20 9 12 19 4 19 20" />
                                     <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2.5" />
                                 </svg>
@@ -154,7 +161,7 @@ export default function FloatingAudioDock() {
                             <button
                                 type="button"
                                 onClick={handleTogglePlayback}
-                                className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-charcoal py-2.5 px-3 font-heading text-xs sm:text-sm font-bold transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer truncate ${
+                                className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-charcoal py-2 px-3 font-heading text-xs font-bold transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer truncate ${
                                     isBgmPlaying
                                         ? 'bg-mint text-charcoal'
                                         : 'bg-purple text-white'
@@ -162,15 +169,15 @@ export default function FloatingAudioDock() {
                             >
                                 {isBgmPlaying ? (
                                     <>
-                                        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                        <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                             <rect x="6" y="4" width="4" height="16" rx="1" />
                                             <rect x="14" y="4" width="4" height="16" rx="1" />
                                         </svg>
-                                        <span className="truncate">Pause {currentTrack.title}</span>
+                                        <span className="truncate">Pause Music</span>
                                     </>
                                 ) : (
                                     <>
-                                        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                        <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                             <polygon points="5 3 19 12 5 21 5 3" />
                                         </svg>
                                         <span className="truncate">Play {currentTrack.title}</span>
@@ -182,11 +189,11 @@ export default function FloatingAudioDock() {
                             <button
                                 type="button"
                                 onClick={handleNextTrack}
-                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-charcoal bg-white text-charcoal shadow-[2px_2px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1.5px_1.5px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                                 title="Next Track"
                                 aria-label="Next track"
                             >
-                                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                                     <polygon points="5 4 15 12 5 20 5 4" />
                                     <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.5" />
                                 </svg>
@@ -195,7 +202,7 @@ export default function FloatingAudioDock() {
 
                         {/* Volume Slider */}
                         <div className="py-1 mb-2">
-                            <div className="flex items-center justify-between text-[11px] font-sans text-muted mb-1.5">
+                            <div className="flex items-center justify-between text-[11px] font-sans text-muted mb-1">
                                 <span className="font-bold text-charcoal">Music Volume</span>
                                 <span className="font-bold text-purple">{Math.round(bgmVolume * 100)}%</span>
                             </div>
@@ -211,7 +218,7 @@ export default function FloatingAudioDock() {
                         </div>
 
                         {/* Sound Effects (SFX) Toggle Switch */}
-                        <div className="flex items-center justify-between pt-2.5 border-t border-charcoal/10">
+                        <div className="flex items-center justify-between pt-2 border-t border-charcoal/10">
                             <div>
                                 <span className="font-sans text-xs font-bold text-charcoal block">
                                     Sound Effects
