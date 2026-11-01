@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CareerTrack } from '../types';
+import { useAudio } from '@/Features/Audio/context/AudioContext';
 
 interface CareerTracksSectionProps {
     tracks: CareerTrack[];
@@ -26,6 +27,7 @@ export default function CareerTracksSection({
     entryRoles = [],
     careerTitle,
 }: CareerTracksSectionProps) {
+    const { playClick } = useAudio();
     const [selectedTrackIndex, setSelectedTrackIndex] = useState(0);
     const selectedTrack = tracks[selectedTrackIndex] || tracks[0];
 
@@ -58,7 +60,10 @@ export default function CareerTracksSection({
                         <button
                             key={track.title}
                             type="button"
-                            onClick={() => setSelectedTrackIndex(idx)}
+                            onClick={() => {
+                                playClick();
+                                setSelectedTrackIndex(idx);
+                            }}
                             className={`group relative text-left rounded-[1.75rem] border-2 border-charcoal p-5 sm:p-6 transition-all cursor-pointer flex flex-col justify-between ${bgClass} ${
                                 isSelected
                                     ? 'shadow-[5px_5px_0px_#29243A] -translate-y-1 ring-2 ring-purple/50'

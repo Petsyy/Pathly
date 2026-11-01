@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { QuizResult } from '../types';
 import { getCareerById } from '@/Features/Careers/data/careers';
 import QuizResultCard from './QuizResultCard';
 import { Link, usePage } from '@inertiajs/react';
 import { PageProps } from '@/types';
+import { useAudio } from '@/Features/Audio/context/AudioContext';
 
 interface QuizResultsViewProps {
     result: QuizResult;
@@ -11,6 +13,12 @@ interface QuizResultsViewProps {
 
 export default function QuizResultsView({ result, onRetake }: QuizResultsViewProps) {
     const { auth } = usePage<PageProps>().props;
+    const { playSuccess } = useAudio();
+
+    // Play celebratory success chime when results reveal
+    useEffect(() => {
+        playSuccess();
+    }, [playSuccess]);
     // Map top 3 careers with their respective scores
     const topCareerItems = result.topCareers.slice(0, 3).map((careerId, index) => {
         const career = getCareerById(careerId);

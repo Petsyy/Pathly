@@ -5,6 +5,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { GamificationProvider } from '@/Features/Gamification/context/GamificationContext';
+import { AudioProvider } from '@/Features/Audio/context/AudioContext';
 import { ReactNode } from 'react';
 
 const appName =
@@ -28,7 +29,11 @@ createInertiaApp({
     },
     setup({ el, App, props }) {
         const root = createRoot(el);
-        root.render(<App {...props} />);
+        root.render(
+            <AudioProvider>
+                <App {...props} />
+            </AudioProvider>,
+        );
     },
     progress: {
         color: '#8B5CF6',

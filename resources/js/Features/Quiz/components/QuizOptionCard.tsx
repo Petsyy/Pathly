@@ -1,4 +1,5 @@
 import { QuizOption } from '../types';
+import { useAudio } from '@/Features/Audio/context/AudioContext';
 
 interface QuizOptionCardProps {
     option: QuizOption;
@@ -18,14 +19,20 @@ export default function QuizOptionCard({
     isSelected,
     onSelect,
 }: QuizOptionCardProps) {
+    const { playClick } = useAudio();
     const defaultBadgeBg = BADGE_COLOR_MAP[option.badgeColor] || 'bg-lavender';
+
+    const handleClick = () => {
+        playClick();
+        onSelect();
+    };
 
     return (
         <button
             type="button"
             role="radio"
             aria-checked={isSelected}
-            onClick={onSelect}
+            onClick={handleClick}
             className={`group relative flex items-center gap-4 rounded-2xl sm:rounded-3xl border-2 border-charcoal p-4 sm:p-5 text-left transition-all duration-200 outline-none select-none cursor-pointer ${
                 isSelected
                     ? 'bg-lavender shadow-[4px_4px_0px_#29243A] -translate-x-[1px] -translate-y-[1px]'

@@ -1,7 +1,16 @@
+import { useEffect } from 'react';
 import { useGamification } from '../context/GamificationContext';
+import { useAudio } from '@/Features/Audio/context/AudioContext';
 
 export default function XpToast() {
     const { activeToast, clearToast } = useGamification();
+    const { playSuccess } = useAudio();
+
+    useEffect(() => {
+        if (activeToast) {
+            playSuccess();
+        }
+    }, [activeToast, playSuccess]);
 
     if (!activeToast) return null;
 

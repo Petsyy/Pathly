@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import Button from '@/Components/ui/Button';
 import XpPill from '@/Features/Gamification/components/XpPill';
+import AudioPlayerButton from '@/Features/Audio/components/AudioPlayerButton';
 import UserMenu from './UserMenu';
 
 interface NavLink {
@@ -96,7 +97,10 @@ export default function Navbar() {
                 </div>
 
                 {/* Actions & Mobile Menu Toggle */}
-                <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    {/* Audio Player Controller (Lo-Fi Music & SFX) */}
+                    <AudioPlayerButton />
+
                     {/* XP & Level Widget */}
                     <XpPill />
 
