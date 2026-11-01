@@ -86,28 +86,23 @@ export default function FloatingAudioDock() {
                 {/* EXPANDED STATE (Option 1: Smart 5-Row Compact Card) */}
                 {isMenuOpen && (
                     <div className="absolute bottom-full right-0 mb-2.5 w-[280px] sm:w-[310px] max-w-[calc(100vw-2rem)] rounded-2xl sm:rounded-3xl border-2 border-charcoal bg-white p-3.5 sm:p-4 shadow-[4px_4px_0px_#29243A] animate-in fade-in zoom-in-95 duration-150 z-50">
-                        {/* Row 1: Header */}
-                        <div className="flex items-center justify-between pb-2 border-b-2 border-dashed border-charcoal/15 mb-2.5">
+                        {/* Row 1: Clean Compressed Header */}
+                        <div className="flex items-center justify-between pb-1.5 border-b border-charcoal/15 mb-2">
                             <div className="flex items-center gap-1.5">
-                                <span className="text-purple font-bold text-xs sm:text-sm">✦</span>
-                                <span className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
+                                <span className="text-purple font-bold text-xs">✦</span>
+                                <span className="font-heading text-xs font-bold uppercase tracking-wider text-charcoal">
                                     Study Audio
                                 </span>
                             </div>
-                            <div className="flex items-center gap-1.5">
-                                <span className="text-[9px] sm:text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A] max-w-[100px] truncate">
-                                    {currentTrack.title}
-                                </span>
-                                <button
-                                    type="button"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="flex h-5 w-5 items-center justify-center rounded-md border border-charcoal bg-cream text-charcoal text-[10px] font-bold hover:bg-peach transition-colors shadow-[0.5px_0.5px_0px_#29243A] cursor-pointer"
-                                    aria-label="Collapse audio controls"
-                                    title="Collapse"
-                                >
-                                    ✕
-                                </button>
-                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="flex h-5 w-5 items-center justify-center rounded-md border border-charcoal bg-cream text-charcoal text-[10px] font-bold hover:bg-peach transition-colors shadow-[0.5px_0.5px_0px_#29243A] cursor-pointer"
+                                aria-label="Collapse audio controls"
+                                title="Collapse"
+                            >
+                                ✕
+                            </button>
                         </div>
 
                         {/* Row 2: 3-Pill Horizontal Track Selector (Single-line with animated bars beside label) */}
@@ -234,18 +229,13 @@ export default function FloatingAudioDock() {
                             </div>
                         </div>
 
-                        {/* Row 5: Settings Toggles Side-by-Side in 1 Row */}
+                        {/* Row 4: Single-Line Settings Toggles */}
                         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-charcoal/10">
                             {/* Auto-play Switch */}
-                            <div className="flex items-center justify-between rounded-xl border border-charcoal/15 bg-cream/30 p-1.5">
-                                <div className="flex flex-col">
-                                    <span className="font-sans text-[10px] font-bold text-charcoal leading-none">
-                                        Auto-play
-                                    </span>
-                                    <span className="font-sans text-[8px] text-muted leading-tight mt-0.5">
-                                        On reload
-                                    </span>
-                                </div>
+                            <div className="flex items-center justify-between rounded-xl border border-charcoal/15 bg-cream/30 px-2.5 py-1.5">
+                                <span className="font-sans text-[11px] font-bold text-charcoal">
+                                    Auto-play
+                                </span>
                                 <button
                                     type="button"
                                     role="switch"
@@ -268,15 +258,10 @@ export default function FloatingAudioDock() {
                             </div>
 
                             {/* Sound Effects Switch */}
-                            <div className="flex items-center justify-between rounded-xl border border-charcoal/15 bg-cream/30 p-1.5">
-                                <div className="flex flex-col">
-                                    <span className="font-sans text-[10px] font-bold text-charcoal leading-none">
-                                        Sound FX
-                                    </span>
-                                    <span className="font-sans text-[8px] text-muted leading-tight mt-0.5">
-                                        Clicks
-                                    </span>
-                                </div>
+                            <div className="flex items-center justify-between rounded-xl border border-charcoal/15 bg-cream/30 px-2.5 py-1.5">
+                                <span className="font-sans text-[11px] font-bold text-charcoal">
+                                    Sound FX
+                                </span>
                                 <button
                                     type="button"
                                     role="switch"
