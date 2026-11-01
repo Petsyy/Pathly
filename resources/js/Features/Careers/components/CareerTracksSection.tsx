@@ -114,46 +114,86 @@ export default function CareerTracksSection({
                 })}
             </div>
 
-            {/* Entry-Level Job Roles Banner */}
-            {entryRoles.length > 0 && (
+            {/* Entry-Level Job Roles Banner (Philippine Market Focus) */}
+            {(selectedTrack.internshipRoles || selectedTrack.entryJobRoles || entryRoles.length > 0) && (
                 <div className="mt-6 rounded-2xl sm:rounded-3xl border-2 border-charcoal bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col gap-4">
                     <div>
-                        <div className="flex items-center gap-2">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
-                                <svg
-                                    className="h-3.5 w-3.5"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                                </svg>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                    <svg
+                                        className="h-3.5 w-3.5"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                    </svg>
+                                </span>
+                                <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
+                                    Philippine Job Market Search Keywords
+                                </h4>
+                            </div>
+
+                            <span className="rounded-full border border-charcoal bg-[#F4EEFD] px-2.5 py-0.5 font-heading text-[11px] font-bold text-purple shadow-[1px_1px_0px_#29243A]">
+                                Track: {selectedTrack.title}
                             </span>
-                            <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
-                                Entry-Level Job Titles to Search For
-                            </h4>
                         </div>
-                        <p className="mt-1 font-sans text-xs sm:text-sm text-muted">
-                            When looking for internships or first jobs in this field, search for these keywords on job boards:
+                        <p className="mt-1.5 font-sans text-xs sm:text-sm text-muted leading-relaxed">
+                            Search for these exact titles on <strong>JobStreet Philippines</strong>, <strong>Indeed PH</strong>, and <strong>LinkedIn</strong> when applying for OJT or your first tech role:
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-3 border-t border-charcoal/10">
-                        {entryRoles.map((role) => (
-                            <span
-                                key={role}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:bg-butter"
-                            >
-                                <span className="text-purple">✦</span>
-                                <span>{role}</span>
-                            </span>
-                        ))}
-                    </div>
+                    {/* Group 1: Student Internships & OJT */}
+                    {(selectedTrack.internshipRoles && selectedTrack.internshipRoles.length > 0) && (
+                        <div className="pt-3 border-t border-charcoal/10">
+                            <div className="flex items-center gap-1.5 mb-2.5">
+                                <span className="text-xs font-bold font-heading uppercase tracking-wider text-charcoal">
+                                    🎓 Student OJT & Internships
+                                </span>
+                                <span className="text-[11px] font-sans text-muted">(Practicum / College OJT)</span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {selectedTrack.internshipRoles.map((role) => (
+                                    <span
+                                        key={role}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:bg-butter"
+                                    >
+                                        <span className="text-purple">✦</span>
+                                        <span>{role}</span>
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Group 2: Fresh Grad & Entry-Level Positions */}
+                    {((selectedTrack.entryJobRoles && selectedTrack.entryJobRoles.length > 0) || entryRoles.length > 0) && (
+                        <div className="pt-3 border-t border-charcoal/10">
+                            <div className="flex items-center gap-1.5 mb-2.5">
+                                <span className="text-xs font-bold font-heading uppercase tracking-wider text-charcoal">
+                                    💼 Fresh Grad & Entry-Level Roles
+                                </span>
+                                <span className="text-[11px] font-sans text-muted">(First Full-Time Job)</span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {(selectedTrack.entryJobRoles || entryRoles).map((role) => (
+                                    <span
+                                        key={role}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-white px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:bg-mint"
+                                    >
+                                        <span className="text-purple">✦</span>
+                                        <span>{role}</span>
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             )}
         </section>

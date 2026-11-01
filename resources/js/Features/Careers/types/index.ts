@@ -32,6 +32,8 @@ export interface CareerTrack {
     focus: string;
     sampleStack: string[];
     color: 'lavender' | 'mint' | 'butter' | 'peach';
+    internshipRoles?: string[];
+    entryJobRoles?: string[];
 }
 
 export interface FreeLearningResource {
