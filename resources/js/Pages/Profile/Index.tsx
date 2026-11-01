@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import ProfileIdentityCard from '@/Features/Profile/components/ProfileIdentityCard';
 import LevelProgressCard from '@/Features/Gamification/components/LevelProgressCard';
+import BadgesShowcaseCard from '@/Features/Gamification/components/BadgesShowcaseCard';
 import ProfileCareerMatchesCard, {
     LatestQuizResult,
 } from '@/Features/Profile/components/ProfileCareerMatchesCard';
@@ -37,12 +38,17 @@ export default function Profile({ profileUser, latestQuizResult }: ProfileProps)
                     <LevelProgressCard />
                 </div>
 
-                {/* 3. Top Career Matches (Career Guidance Concern) */}
+                {/* 3. Milestone Badges Showcase */}
+                <div className="animate-fade-up delay-150">
+                    <BadgesShowcaseCard />
+                </div>
+
+                {/* 4. Top Career Matches (Career Guidance Concern) */}
                 <div className="animate-fade-up delay-200">
                     <ProfileCareerMatchesCard latestQuizResult={latestQuizResult} />
                 </div>
 
-                {/* 4. Active In-Progress Roadmaps (Roadmap Concern) */}
+                {/* 5. Active In-Progress Roadmaps (Roadmap Concern) */}
                 <div className="animate-fade-up delay-300">
                     <ActiveRoadmapsCard />
                 </div>

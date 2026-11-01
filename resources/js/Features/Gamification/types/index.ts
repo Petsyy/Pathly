@@ -22,3 +22,28 @@ export interface XpAwardEvent {
     reason: string;
     timestamp: number;
 }
+
+export type BadgeCategory = 'all' | 'quiz' | 'exploration' | 'roadmap' | 'rank';
+
+export type BadgeIconType =
+    | 'compass'
+    | 'search'
+    | 'globe'
+    | 'flag'
+    | 'tools'
+    | 'sparkle'
+    | 'shield'
+    | 'medal';
+
+export interface Badge {
+    id: string;
+    title: string;
+    description: string;
+    category: Exclude<BadgeCategory, 'all'>;
+    color: 'lavender' | 'mint' | 'butter' | 'peach';
+    iconType: BadgeIconType;
+    unlocked: boolean;
+    currentValue: number;
+    targetValue: number;
+    progressText: string;
+}
