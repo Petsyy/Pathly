@@ -156,13 +156,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q4_wifi_crisis',
         number: 4,
         dimension: 'Problem Solving',
-        question: 'The school portal crashes during course enrollment week. What do you wonder first?',
-        description: 'Think about what your natural instinct is when important technology stops working.',
+        question: 'When the school enrollment website suddenly crashes, what catches your interest most?',
+        description: 'Think about what you naturally wonder about when an important service goes down.',
         options: [
             {
                 id: 'q4_wifi_a',
                 letter: 'A',
-                text: 'Did too many students overload the servers?',
+                text: 'Checking if heavy student traffic overloaded the servers',
                 badgeColor: 'butter',
                 scores: {
                     'cloud-and-networking': 3,
@@ -172,7 +172,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_b',
                 letter: 'B',
-                text: 'How can we help classmates submit forms?',
+                text: 'Helping classmates step-by-step to submit their forms',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
@@ -182,7 +182,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_c',
                 letter: 'C',
-                text: 'Did someone try to cheat or hack it?',
+                text: 'Investigating if suspicious activity targeted the portal',
                 badgeColor: 'lavender',
                 scores: {
                     cybersecurity: 3,
@@ -192,7 +192,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q4_wifi_d',
                 letter: 'D',
-                text: 'What bug in the website code broke it?',
+                text: 'Wondering what coding bug broke the submission page',
                 badgeColor: 'mint',
                 scores: {
                     'software-development': 3,
@@ -383,7 +383,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q8_show_c',
                 letter: 'C',
-                text: 'Catching a sneaky scam before anyone got tricked',
+                text: 'A security scanner that catches sneaky scams',
                 badgeColor: 'butter',
                 scores: {
                     cybersecurity: 3,
@@ -393,7 +393,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q8_show_d',
                 letter: 'D',
-                text: 'Catching a game-crashing bug before launch',
+                text: 'A bug-hunting checklist that saves a game from crashing',
                 badgeColor: 'peach',
                 scores: {
                     'quality-assurance': 3,
@@ -656,13 +656,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q14_team_responsibility',
         number: 14,
         dimension: 'Work Style',
-        question: 'If you had a big responsibility on a team, which role fits you?',
-        description: 'Every team needs people handling different important tasks.',
+        question: 'When contributing to a big group project, what responsibility do you naturally prefer to own?',
+        description: 'Every team needs different strengths to make a project succeed.',
         options: [
             {
                 id: 'q14_resp_a',
                 letter: 'A',
-                text: 'Guarding private accounts and keeping hackers out',
+                text: 'Guarding private accounts and keeping files secure',
                 badgeColor: 'lavender',
                 scores: {
                     cybersecurity: 3,
@@ -672,7 +672,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q14_resp_b',
                 letter: 'B',
-                text: 'Keeping servers and internet online 24/7',
+                text: 'Keeping the network, servers, and connections running',
                 badgeColor: 'mint',
                 scores: {
                     'cloud-and-networking': 3,
@@ -682,7 +682,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q14_resp_c',
                 letter: 'C',
-                text: 'Fact-checking data so the team makes smart choices',
+                text: 'Organizing survey data so the team makes smart choices',
                 badgeColor: 'butter',
                 scores: {
                     'data-and-ai': 3,
@@ -692,7 +692,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q14_resp_d',
                 letter: 'D',
-                text: 'Keeping phone apps fast so battery lasts longer',
+                text: 'Optimizing the mobile screens for speed and battery',
                 badgeColor: 'peach',
                 scores: {
                     'mobile-development': 3,
@@ -1004,13 +1004,13 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
         id: 'q21_superpower',
         number: 21,
         dimension: 'Real-World Impact',
-        question: 'What tech superpower would you love to master?',
-        description: 'Fast-forward a few years — what skill would make you feel unstoppable?',
+        question: 'What digital superpower would you love to master?',
+        description: 'Fast-forward a few years — what skill would make you feel most proud?',
         options: [
             {
                 id: 'q21_pwr_a',
                 letter: 'A',
-                text: 'The Digital Guardian: Finding weaknesses and protecting privacy',
+                text: 'Finding security weaknesses and protecting user privacy',
                 badgeColor: 'lavender',
                 scores: {
                     cybersecurity: 3,
@@ -1020,7 +1020,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q21_pwr_b',
                 letter: 'B',
-                text: 'The Insight Finder: Turning messy data into smart forecasts',
+                text: 'Turning messy data into smart forecasts and trends',
                 badgeColor: 'mint',
                 scores: {
                     'data-and-ai': 3,
@@ -1030,7 +1030,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q21_pwr_c',
                 letter: 'C',
-                text: 'The App Creator: Building smooth apps millions use daily',
+                text: 'Building smooth phone apps that people use daily',
                 badgeColor: 'butter',
                 scores: {
                     'mobile-development': 3,
@@ -1040,7 +1040,7 @@ export const QUIZ_QUESTION_BANK: QuizQuestion[] = [
             {
                 id: 'q21_pwr_d',
                 letter: 'D',
-                text: 'The Master Fixer: Knowing hardware and networks inside out',
+                text: 'Knowing hardware devices and networks inside out',
                 badgeColor: 'peach',
                 scores: {
                     'it-support': 3,
