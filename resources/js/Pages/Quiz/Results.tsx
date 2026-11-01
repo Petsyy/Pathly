@@ -43,7 +43,7 @@ export default function QuizResults() {
                         No quiz results yet!
                     </h1>
                     <p className="mt-3 font-sans text-base text-muted leading-relaxed">
-                        Take our quick 8-question career quiz to discover which IT paths match your interests.
+                        Take our quick 12-question career quiz to discover which IT paths match your interests.
                     </p>
                     <div className="mt-8">
                         <Button href={route('quiz')} size="lg">
