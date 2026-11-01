@@ -5,12 +5,14 @@ export default function FloatingAudioDock() {
     const {
         isBgmPlaying,
         isSfxEnabled,
+        isAutoplayEnabled,
         bgmVolume,
         currentTrackIndex,
         currentTrack,
         tracks,
         toggleBgm,
         toggleSfx,
+        toggleAutoplay,
         setBgmVolume,
         nextTrack,
         prevTrack,
@@ -217,37 +219,73 @@ export default function FloatingAudioDock() {
                             />
                         </div>
 
-                        {/* Sound Effects (SFX) Toggle Switch */}
-                        <div className="flex items-center justify-between pt-2 border-t border-charcoal/10">
-                            <div>
-                                <span className="font-sans text-xs font-bold text-charcoal block">
-                                    Sound Effects
-                                </span>
-                                <span className="font-sans text-[10px] text-muted block">
-                                    Clicks & Celebrations
-                                </span>
+                        {/* Audio Options: Auto-play & Sound Effects Toggles */}
+                        <div className="pt-2.5 border-t border-charcoal/10 space-y-2">
+                            {/* Auto-play Music Toggle Switch */}
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <span className="font-sans text-xs font-bold text-charcoal block">
+                                        Auto-play Music
+                                    </span>
+                                    <span className="font-sans text-[10px] text-muted block">
+                                        Continue playing on reload
+                                    </span>
+                                </div>
+
+                                {/* Interactive Toggle Switch */}
+                                <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={isAutoplayEnabled}
+                                    onClick={() => {
+                                        playClick();
+                                        toggleAutoplay();
+                                    }}
+                                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[1.5px_1.5px_0px_#29243A] ${
+                                        isAutoplayEnabled ? 'bg-purple' : 'bg-charcoal/15'
+                                    }`}
+                                    aria-label="Toggle auto-play music"
+                                >
+                                    <span
+                                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full border border-charcoal bg-white shadow-[1px_1px_0px_#29243A] transition-transform duration-200 ease-in-out mt-0.5 ${
+                                            isAutoplayEnabled ? 'translate-x-5' : 'translate-x-0.5'
+                                        }`}
+                                    />
+                                </button>
                             </div>
 
-                            {/* Interactive Toggle Switch */}
-                            <button
-                                type="button"
-                                role="switch"
-                                aria-checked={isSfxEnabled}
-                                onClick={() => {
-                                    playClick();
-                                    toggleSfx();
-                                }}
-                                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[1.5px_1.5px_0px_#29243A] ${
-                                    isSfxEnabled ? 'bg-purple' : 'bg-charcoal/15'
-                                }`}
-                                aria-label="Toggle sound effects"
-                            >
-                                <span
-                                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full border border-charcoal bg-white shadow-[1px_1px_0px_#29243A] transition-transform duration-200 ease-in-out mt-0.5 ${
-                                        isSfxEnabled ? 'translate-x-5' : 'translate-x-0.5'
+                            {/* Sound Effects (SFX) Toggle Switch */}
+                            <div className="flex items-center justify-between pt-2 border-t border-charcoal/10">
+                                <div>
+                                    <span className="font-sans text-xs font-bold text-charcoal block">
+                                        Sound Effects
+                                    </span>
+                                    <span className="font-sans text-[10px] text-muted block">
+                                        Clicks & Celebrations
+                                    </span>
+                                </div>
+
+                                {/* Interactive Toggle Switch */}
+                                <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={isSfxEnabled}
+                                    onClick={() => {
+                                        playClick();
+                                        toggleSfx();
+                                    }}
+                                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[1.5px_1.5px_0px_#29243A] ${
+                                        isSfxEnabled ? 'bg-purple' : 'bg-charcoal/15'
                                     }`}
-                                />
-                            </button>
+                                    aria-label="Toggle sound effects"
+                                >
+                                    <span
+                                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full border border-charcoal bg-white shadow-[1px_1px_0px_#29243A] transition-transform duration-200 ease-in-out mt-0.5 ${
+                                            isSfxEnabled ? 'translate-x-5' : 'translate-x-0.5'
+                                        }`}
+                                    />
+                                </button>
+                            </div>
                         </div>
                     </div>
                 )}
