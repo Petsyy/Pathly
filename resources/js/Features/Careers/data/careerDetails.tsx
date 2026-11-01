@@ -37,16 +37,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Turns visual designs into interactive code, manages UI state, and ensures the website feels fast and responsive on every screen size.',
                 sampleStack: ['HTML & CSS', 'JavaScript / TypeScript', 'React / Vue', 'Tailwind CSS'],
                 color: 'lavender',
-                internshipRoles: [
-                    'Frontend Developer Intern (OJT)',
-                    'Web Development Intern',
-                    'UI Web Developer OJT',
-                ],
-                entryJobRoles: [
-                    'Junior Frontend Developer',
-                    'Associate Software Engineer (Frontend)',
-                    'Junior React / Vue Developer',
-                    'Junior Web Developer',
+                roles: [
+                    'Frontend Developer',
+                    'UI Developer',
+                    'Web Developer',
+                    'Associate Software Engineer',
                 ],
             },
             {
@@ -57,16 +52,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Handles data flow, writes business logic, connects databases, secures user authentication, and makes sure the system handles traffic reliably.',
                 sampleStack: ['PHP (Laravel)', 'Node.js', 'Python', 'PostgreSQL / MySQL', 'REST APIs'],
                 color: 'mint',
-                internshipRoles: [
-                    'Backend Developer Intern (OJT)',
-                    'Software Engineering Intern',
-                    'PHP / Laravel Intern',
-                ],
-                entryJobRoles: [
-                    'Associate Software Engineer (ASE)',
-                    'Junior Backend Developer (PHP / Node.js)',
-                    'Junior Application Developer',
-                    'Associate Java / .NET Developer',
+                roles: [
+                    'Backend Developer',
+                    'Software Engineer',
+                    'API Developer',
+                    'Application Developer',
                 ],
             },
             {
@@ -77,24 +67,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Possesses the superpower to build an entire working web application from scratch, understanding both the client experience and server architecture.',
                 sampleStack: ['TypeScript', 'Inertia / Next.js', 'Laravel / Express', 'Database & Git'],
                 color: 'butter',
-                internshipRoles: [
-                    'Full-Stack Developer Intern (OJT)',
-                    'Web Development OJT',
-                    'Graduate Tech Cadet / Trainee',
-                ],
-                entryJobRoles: [
-                    'Associate Software Engineer',
-                    'Junior Full-Stack Developer',
-                    'Junior Web Developer',
-                    'Graduate Developer Trainee',
+                roles: [
+                    'Full-Stack Developer',
+                    'Software Engineer',
+                    'Web Application Developer',
+                    'Associate Developer',
                 ],
             },
         ],
         entryRoles: [
-            'Associate Software Engineer (ASE)',
-            'Junior Web Developer',
-            'Frontend Developer Intern',
-            'Junior Backend Developer',
+            'Software Developer',
+            'Frontend Developer',
+            'Backend Developer',
+            'Full-Stack Developer',
         ],
         freeResources: [
             {
@@ -164,16 +149,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Uses modern reactive frameworks to deliver native-quality mobile experiences on Google Play and Apple App Store simultaneously.',
                 sampleStack: ['React Native', 'Flutter', 'TypeScript / Dart', 'Mobile APIs'],
                 color: 'peach',
-                internshipRoles: [
-                    'Mobile App Developer Intern (OJT)',
-                    'Flutter Developer Intern',
-                    'React Native Intern',
-                ],
-                entryJobRoles: [
-                    'Junior Flutter / Mobile Developer',
+                roles: [
+                    'Mobile App Developer',
+                    'Flutter Developer',
+                    'React Native Developer',
                     'Associate Mobile Engineer',
-                    'Junior React Native Developer',
-                    'Junior Mobile Application Developer',
                 ],
             },
             {
@@ -184,14 +164,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Builds tailored Android applications utilizing native components and modern Material 3 design guidelines.',
                 sampleStack: ['Kotlin', 'Jetpack Compose', 'Android Studio', 'Gradle'],
                 color: 'mint',
-                internshipRoles: [
-                    'Android Developer Intern (OJT)',
-                    'Mobile Software Engineering Intern',
-                ],
-                entryJobRoles: [
-                    'Junior Android Developer (Kotlin)',
-                    'Associate Android Software Engineer',
-                    'Junior Mobile Application Developer',
+                roles: [
+                    'Android Developer',
+                    'Mobile Software Engineer',
+                    'Android App Developer',
                 ],
             },
             {
@@ -202,22 +178,18 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Builds smooth iOS apps adhering to Apple Human Interface Guidelines and memory performance standards.',
                 sampleStack: ['Swift', 'SwiftUI', 'Xcode', 'TestFlight'],
                 color: 'lavender',
-                internshipRoles: [
-                    'iOS Developer Intern (OJT)',
-                    'Mobile Application Testing Intern',
-                ],
-                entryJobRoles: [
-                    'Junior iOS Developer (Swift)',
-                    'Associate iOS Software Engineer',
-                    'Junior Mobile Developer',
+                roles: [
+                    'iOS Developer',
+                    'iOS App Developer',
+                    'Apple Platform Developer',
                 ],
             },
         ],
         entryRoles: [
-            'Junior Mobile Developer',
-            'Mobile App Developer Intern (OJT)',
-            'Associate Mobile Engineer',
-            'Junior Flutter / React Native Developer',
+            'Mobile Developer',
+            'Android Developer',
+            'iOS Developer',
+            'Flutter Developer',
         ],
         freeResources: [
             {
@@ -287,15 +259,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Analyzes security logs, identifies suspicious intrusions, and helps teams quickly isolate and patch compromised systems.',
                 sampleStack: ['SIEM (Splunk)', 'Wireshark', 'Firewalls', 'Incident Response'],
                 color: 'butter',
-                internshipRoles: [
-                    'Cybersecurity Operations Intern (OJT)',
-                    'Information Security Intern',
-                    'SOC Analyst Trainee',
-                ],
-                entryJobRoles: [
-                    'Junior SOC Analyst (Tier 1)',
-                    'Associate Information Security Analyst',
-                    'Junior Incident Response Associate',
+                roles: [
+                    'SOC Analyst',
+                    'Information Security Analyst',
+                    'Incident Response Associate',
                     'Cyber Defense Specialist',
                 ],
             },
@@ -307,15 +274,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Performs authorized vulnerability scans and tests web apps and networks to prove security flaws exist.',
                 sampleStack: ['Burp Suite', 'Kali Linux', 'Metasploit', 'Nmap'],
                 color: 'lavender',
-                internshipRoles: [
-                    'Security Assessment Intern (OJT)',
-                    'Ethical Hacking Intern',
-                ],
-                entryJobRoles: [
-                    'Junior Penetration Tester',
+                roles: [
+                    'Penetration Tester',
                     'Vulnerability Assessment Analyst',
-                    'Associate Security Consultant',
-                    'Junior Application Security Analyst',
+                    'Ethical Hacker',
+                    'Security Consultant',
                 ],
             },
             {
@@ -326,23 +289,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Audits safety policies, creates training against phishing scams, and ensures compliance with data protection laws.',
                 sampleStack: ['ISO 27001', 'NIST Framework', 'Security Auditing', 'Risk Assessment'],
                 color: 'mint',
-                internshipRoles: [
-                    'IT Risk & Compliance Intern (OJT)',
-                    'IT Audit Intern',
-                ],
-                entryJobRoles: [
-                    'Junior IT Auditor',
-                    'Information Security Compliance Associate',
-                    'Junior GRC Analyst',
+                roles: [
+                    'IT Compliance Analyst',
+                    'Information Security Auditor',
+                    'GRC Specialist',
                     'Data Privacy Associate',
                 ],
             },
         ],
         entryRoles: [
-            'Junior SOC Analyst (Tier 1)',
-            'Associate Security Analyst',
-            'Cybersecurity Intern (OJT)',
-            'Junior Penetration Tester',
+            'SOC Analyst',
+            'Security Analyst',
+            'Penetration Tester',
+            'Cybersecurity Specialist',
         ],
         freeResources: [
             {
@@ -412,15 +371,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Writes database queries, cleans data anomalies, and creates interactive dashboards that answer business questions.',
                 sampleStack: ['SQL', 'Tableau / Power BI', 'Excel & Spreadsheets', 'Python'],
                 color: 'mint',
-                internshipRoles: [
-                    'Data Analyst Intern (OJT)',
-                    'Business Intelligence Intern',
-                    'Data Operations OJT',
-                ],
-                entryJobRoles: [
-                    'Junior Data Analyst',
-                    'Associate BI Developer (Power BI / Tableau)',
-                    'Junior Reporting Analyst',
+                roles: [
+                    'Data Analyst',
+                    'Business Intelligence Developer',
+                    'Reporting Analyst',
                     'Data Operations Associate',
                 ],
             },
@@ -432,14 +386,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Designs automated data pipelines (ETL), sets up data warehouses, and ensures clean data reaches analysts without delay.',
                 sampleStack: ['Python', 'PostgreSQL / BigQuery', 'Apache Spark', 'Docker'],
                 color: 'lavender',
-                internshipRoles: [
-                    'Data Engineering Intern (OJT)',
-                    'Database Administration Intern',
-                ],
-                entryJobRoles: [
-                    'Associate Data Engineer',
-                    'Junior SQL / ETL Developer',
-                    'Junior Database Administrator (DBA)',
+                roles: [
+                    'Data Engineer',
+                    'SQL Developer',
+                    'Database Administrator',
                     'Data Integration Associate',
                 ],
             },
@@ -451,23 +401,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Trains machine learning algorithms on datasets, evaluates model accuracy, and deploys intelligent predictions into software.',
                 sampleStack: ['Python', 'PyTorch / TensorFlow', 'Scikit-learn', 'Jupyter Notebooks'],
                 color: 'peach',
-                internshipRoles: [
-                    'AI / Machine Learning Intern (OJT)',
-                    'Python Data Science Intern',
-                ],
-                entryJobRoles: [
-                    'Associate Machine Learning Engineer',
-                    'Junior AI Developer (Python)',
-                    'Data Science Trainee',
-                    'Junior Prompt / NLP Specialist',
+                roles: [
+                    'Machine Learning Engineer',
+                    'AI Developer',
+                    'Data Scientist',
+                    'Prompt / AI Specialist',
                 ],
             },
         ],
         entryRoles: [
-            'Junior Data Analyst',
-            'Data Analyst Intern (OJT)',
-            'Associate Data Engineer',
-            'Junior BI Developer',
+            'Data Analyst',
+            'Data Engineer',
+            'Business Intelligence Developer',
+            'Machine Learning Engineer',
         ],
         freeResources: [
             {
@@ -537,15 +483,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Containerizes applications, configures CI/CD automation pipelines, and ensures web services stay online under heavy traffic spikes.',
                 sampleStack: ['AWS / Cloudflare', 'Docker', 'GitHub Actions', 'Linux & Bash'],
                 color: 'lavender',
-                internshipRoles: [
-                    'Cloud Engineering Intern (OJT)',
-                    'DevOps Engineering Intern',
-                    'Cloud Infrastructure Trainee',
-                ],
-                entryJobRoles: [
-                    'Associate Cloud Engineer (AWS / Azure)',
-                    'Junior DevOps Engineer',
-                    'Junior Cloud Administrator',
+                roles: [
+                    'Cloud Engineer',
+                    'DevOps Engineer',
+                    'Cloud Administrator',
                     'Site Reliability Associate',
                 ],
             },
@@ -557,24 +498,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Configures routers, switches, subnets, and VPNs to keep campuses and offices reliably and securely connected.',
                 sampleStack: ['Cisco iOS / NetAcad', 'Wireshark', 'TCP/IP & DNS', 'Firewall Rules'],
                 color: 'mint',
-                internshipRoles: [
-                    'Network Operations Intern (OJT)',
-                    'Telecommunications Intern',
-                    'NOC Trainee OJT',
-                ],
-                entryJobRoles: [
-                    'Junior Network Engineer (Cisco / CCNA)',
-                    'NOC Engineer (Network Operations Center)',
-                    'Associate Network Administrator',
+                roles: [
+                    'Network Engineer',
+                    'Network Administrator',
+                    'NOC Engineer',
                     'Network Support Specialist',
                 ],
             },
         ],
         entryRoles: [
-            'Associate Cloud Engineer',
-            'NOC Engineer (Tier 1)',
-            'Network Support Specialist',
-            'Cloud Engineering Intern (OJT)',
+            'Cloud Engineer',
+            'Network Engineer',
+            'DevOps Specialist',
+            'Network Administrator',
         ],
         freeResources: [
             {
@@ -644,16 +580,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Creates reusable design systems in Figma, perfects layout spacing, and hands off pixel-perfect specs to developers.',
                 sampleStack: ['Figma Components', 'Design Systems', 'Typography & Color', 'Prototyping'],
                 color: 'peach',
-                internshipRoles: [
-                    'UI Design Intern (OJT)',
-                    'Graphic & Web Design Intern',
-                    'Figma Designer OJT',
-                ],
-                entryJobRoles: [
-                    'Junior UI Designer',
-                    'Associate Visual Designer',
-                    'Web Designer / UI Artist',
-                    'Junior Digital Product Designer',
+                roles: [
+                    'UI Designer',
+                    'Visual Designer',
+                    'Digital Product Designer',
+                    'Web Designer',
                 ],
             },
             {
@@ -664,24 +595,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Conducts user interviews, runs usability tests, maps user journeys, and validates concepts before code gets written.',
                 sampleStack: ['FigJam / Miro', 'User Interviews', 'Wireframing', 'Usability Testing'],
                 color: 'butter',
-                internshipRoles: [
-                    'UX Research Intern (OJT)',
-                    'User Experience Apprentice',
-                    'UX Design Trainee',
-                ],
-                entryJobRoles: [
-                    'Junior UX Designer',
-                    'Associate UX Researcher',
-                    'Interaction Design Associate',
-                    'Junior Usability Analyst',
+                roles: [
+                    'UX Designer',
+                    'UX Researcher',
+                    'Interaction Designer',
+                    'Usability Analyst',
                 ],
             },
         ],
         entryRoles: [
-            'Junior UI/UX Designer',
-            'UI Design Intern (OJT)',
-            'Associate Product Designer',
-            'Junior Web Designer',
+            'UI Designer',
+            'UX Designer',
+            'Product Designer',
+            'Visual Designer',
         ],
         freeResources: [
             {
@@ -751,16 +677,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Writes structured test cases, verifies acceptance criteria, and tests edge cases across different browsers and devices.',
                 sampleStack: ['Test Case Writing', 'Postman API Testing', 'Jira / Trello', 'Chrome DevTools'],
                 color: 'butter',
-                internshipRoles: [
-                    'Software QA Tester Intern (OJT)',
-                    'Software Testing Intern',
-                    'Quality Assurance Trainee OJT',
-                ],
-                entryJobRoles: [
-                    'Junior QA Tester (Manual)',
-                    'Associate QA Engineer',
-                    'Software Test Associate',
-                    'Junior Test Analyst',
+                roles: [
+                    'QA Tester',
+                    'Software Test Engineer',
+                    'Quality Assurance Analyst',
+                    'Manual Tester',
                 ],
             },
             {
@@ -771,22 +692,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Builds end-to-end automated test suites that run automatically whenever new code is pushed to production.',
                 sampleStack: ['Playwright / Cypress', 'Selenium', 'JavaScript / Python', 'CI/CD Pipelines'],
                 color: 'lavender',
-                internshipRoles: [
-                    'QA Automation Intern (OJT)',
-                    'Test Automation Trainee',
-                ],
-                entryJobRoles: [
-                    'Junior QA Automation Engineer',
-                    'Associate Test Automation Specialist (Selenium / Playwright)',
-                    'Associate SDET (Software Development Engineer in Test)',
+                roles: [
+                    'QA Automation Engineer',
+                    'Automation Test Specialist',
+                    'Software Development Engineer in Test (SDET)',
+                    'Associate Test Engineer',
                 ],
             },
         ],
         entryRoles: [
-            'Junior QA Tester',
-            'Associate Software QA Engineer',
-            'QA Intern (OJT)',
-            'Junior Test Automation Engineer',
+            'QA Tester',
+            'Software Test Engineer',
+            'QA Automation Engineer',
+            'Quality Analyst',
         ],
         freeResources: [
             {
@@ -856,16 +774,11 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Diagnoses operating system errors, configures laptops, fixes printing issues, and provides patient technical guidance.',
                 sampleStack: ['Windows & macOS', 'Remote Desktop (TeamViewer)', 'Ticketing Systems', 'Hardware Setup'],
                 color: 'mint',
-                internshipRoles: [
-                    'IT Support Intern (OJT)',
-                    'Helpdesk Technician OJT',
-                    'Technical Support Intern',
-                ],
-                entryJobRoles: [
-                    'IT Helpdesk Technician (Tier 1)',
+                roles: [
+                    'IT Helpdesk Technician',
+                    'Desktop Support Specialist',
+                    'Technical Support Representative',
                     'Service Desk Associate',
-                    'Technical Support Representative (TSR)',
-                    'Junior Desktop Support Specialist',
                 ],
             },
             {
@@ -876,23 +789,19 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 focus: 'Configures Active Directory / Google Workspace accounts, manages security permissions, and automates device rollouts.',
                 sampleStack: ['Active Directory', 'PowerShell', 'Google Workspace Admin', 'MDM Solutions'],
                 color: 'lavender',
-                internshipRoles: [
-                    'IT Operations Intern (OJT)',
-                    'Computer Technician OJT',
-                ],
-                entryJobRoles: [
-                    'Junior IT Administrator',
+                roles: [
+                    'IT Administrator',
                     'IT Operations Associate',
+                    'Systems Support Specialist',
                     'Field Support Technician',
-                    'IT Asset & Hardware Associate',
                 ],
             },
         ],
         entryRoles: [
-            'IT Helpdesk Technician (Tier 1)',
-            'IT Support Intern (OJT)',
-            'Service Desk Associate',
-            'Junior Desktop Support Specialist',
+            'IT Helpdesk Technician',
+            'Desktop Support Specialist',
+            'Technical Support Specialist',
+            'IT Administrator',
         ],
         freeResources: [
             {
