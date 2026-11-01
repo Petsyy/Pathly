@@ -124,10 +124,10 @@ export default function FloatingAudioDock() {
                                         >
                                             <span className="truncate">{idx + 1}. {track.title.split(' ')[0]}</span>
                                             {isSelected && isBgmPlaying ? (
-                                                <span className="flex items-end gap-0.5 h-2.5 w-2.5 shrink-0 pb-0.5" aria-hidden="true">
-                                                    <span className="w-0.5 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
-                                                    <span className="w-0.5 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
-                                                    <span className="w-0.5 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
+                                                <span className="flex items-end gap-[2px] h-3 w-3 shrink-0 pb-0.5" aria-hidden="true">
+                                                    <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce1_0.75s_ease-in-out_infinite]" />
+                                                    <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce2_0.55s_ease-in-out_infinite_0.15s]" />
+                                                    <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce3_0.85s_ease-in-out_infinite_0.35s]" />
                                                 </span>
                                             ) : isSelected ? (
                                                 <span className="text-purple text-[8px] font-black shrink-0">✦</span>
@@ -302,9 +302,9 @@ export default function FloatingAudioDock() {
                     {/* When Playing: Animated Equalizer Bars */}
                     {isBgmPlaying ? (
                         <span className="flex items-end gap-1 h-4 w-4 pb-0.5" aria-hidden="true">
-                            <span className="w-0.5 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
-                            <span className="w-0.5 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
-                            <span className="w-0.5 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce1_0.75s_ease-in-out_infinite]" />
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce2_0.55s_ease-in-out_infinite_0.15s]" />
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce3_0.85s_ease-in-out_infinite_0.35s]" />
                         </span>
                     ) : (
                         /* When Paused: Headphones Icon */
