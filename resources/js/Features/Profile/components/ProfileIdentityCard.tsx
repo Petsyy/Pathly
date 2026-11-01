@@ -47,9 +47,22 @@ export default function ProfileIdentityCard({ user }: ProfileIdentityCardProps) 
                                 <button
                                     type="button"
                                     onClick={() => setIsEditing(true)}
-                                    className="text-xs font-bold text-muted hover:text-purple underline underline-offset-2 transition-colors cursor-pointer select-none"
+                                    className="inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-purple underline underline-offset-2 transition-colors cursor-pointer select-none"
+                                    title="Edit display name"
                                 >
-                                    Edit
+                                    <svg
+                                        className="h-3 w-3"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                                    </svg>
+                                    <span>Edit</span>
                                 </button>
                             </div>
                         ) : (

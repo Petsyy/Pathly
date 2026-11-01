@@ -18,7 +18,34 @@ export default function ActiveRoadmapsCard() {
     }).filter((item) => item.doneItems > 0);
 
     if (activeRoadmaps.length === 0) {
-        return null;
+        return (
+            <div className="rounded-3xl border-2 border-charcoal bg-white p-6 sm:p-8 shadow-[4px_4px_0px_#29243A] space-y-4">
+                <div className="flex items-center gap-2">
+                    <span className="font-heading text-xs font-bold uppercase tracking-wider text-purple">
+                        Learning Roadmaps
+                    </span>
+                    <span className="text-purple text-xs select-none">✦</span>
+                </div>
+
+                <div className="rounded-2xl border-2 border-dashed border-charcoal/20 bg-cream/40 p-6 text-center space-y-3">
+                    <p className="font-heading text-base font-bold text-charcoal">
+                        No in-progress roadmaps yet
+                    </p>
+                    <p className="font-sans text-xs text-muted max-w-md mx-auto">
+                        Explore any career guide and check off your first starter project or milestone. Your progress and +30 XP rewards will appear right here!
+                    </p>
+                    <div className="pt-1">
+                        <Link
+                            href={route('careers')}
+                            className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal bg-white px-4 py-1.5 font-heading text-xs font-bold text-charcoal shadow-[1.5px_1.5px_0px_#29243A] hover:bg-butter transition-all"
+                        >
+                            <span>Explore Career Roadmaps</span>
+                            <span>→</span>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     return (

@@ -112,11 +112,11 @@ export default function ProfileCareerMatchesCard({
                         return (
                             <div
                                 key={info.careerId || idx}
-                                className="flex items-center justify-between rounded-2xl border-2 border-charcoal bg-cream/50 p-4 transition-all hover:bg-cream"
+                                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border-2 border-charcoal bg-cream/50 p-4 transition-all hover:bg-cream"
                             >
                                 <div className="flex items-center gap-3">
                                     <span
-                                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-charcoal ${rankBadge} font-heading text-xs font-bold text-charcoal`}
+                                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-charcoal ${rankBadge} font-heading text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]`}
                                     >
                                         #{idx + 1}
                                     </span>
@@ -130,15 +130,15 @@ export default function ProfileCareerMatchesCard({
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center justify-between sm:justify-end gap-2.5 pt-2 sm:pt-0 border-t border-charcoal/10 sm:border-none">
                                     {info.matchPercentage > 0 && (
-                                        <span className="rounded-full border border-charcoal bg-mint px-2 py-0.5 font-heading text-xs font-bold text-charcoal">
+                                        <span className="rounded-full border border-charcoal bg-mint px-2.5 py-0.5 font-heading text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]">
                                             {info.matchPercentage}% Match
                                         </span>
                                     )}
                                     <Link
                                         href={route('careers.show', { slug: info.slug })}
-                                        className="rounded-full border border-charcoal bg-white px-3 py-1 font-heading text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-lavender transition-colors"
+                                        className="rounded-full border border-charcoal bg-white px-3 py-1 font-heading text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-lavender transition-all"
                                     >
                                         View Guide →
                                     </Link>
