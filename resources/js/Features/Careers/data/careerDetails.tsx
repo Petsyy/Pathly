@@ -38,10 +38,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 sampleStack: ['HTML & CSS', 'JavaScript / TypeScript', 'React / Vue', 'Tailwind CSS'],
                 color: 'lavender',
                 roles: [
-                    'Frontend Developer',
-                    'UI Developer',
+                    'Front-End Developer',
                     'Web Developer',
-                    'Associate Software Engineer',
+                    'Front-End Engineer',
+                    'JavaScript Developer',
                 ],
             },
             {
@@ -53,10 +53,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 sampleStack: ['PHP (Laravel)', 'Node.js', 'Python', 'PostgreSQL / MySQL', 'REST APIs'],
                 color: 'mint',
                 roles: [
-                    'Backend Developer',
-                    'Software Engineer',
+                    'Back-End Developer',
+                    'Software Developer',
+                    'Back-End Engineer',
                     'API Developer',
-                    'Application Developer',
                 ],
             },
             {
@@ -71,14 +71,14 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                     'Full-Stack Developer',
                     'Software Engineer',
                     'Web Application Developer',
-                    'Associate Developer',
+                    'Application Developer',
                 ],
             },
         ],
         entryRoles: [
             'Software Developer',
-            'Frontend Developer',
-            'Backend Developer',
+            'Front-End Developer',
+            'Back-End Developer',
             'Full-Stack Developer',
         ],
         freeResources: [
@@ -150,10 +150,10 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 sampleStack: ['React Native', 'Flutter', 'TypeScript / Dart', 'Mobile APIs'],
                 color: 'peach',
                 roles: [
-                    'Mobile App Developer',
+                    'Mobile Developer',
                     'Flutter Developer',
                     'React Native Developer',
-                    'Associate Mobile Engineer',
+                    'Cross-Platform Engineer',
                 ],
             },
             {
@@ -166,8 +166,9 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'mint',
                 roles: [
                     'Android Developer',
+                    'Android Engineer',
+                    'Kotlin Developer',
                     'Mobile Software Engineer',
-                    'Android App Developer',
                 ],
             },
             {
@@ -180,7 +181,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'lavender',
                 roles: [
                     'iOS Developer',
-                    'iOS App Developer',
+                    'iOS Engineer',
+                    'Swift Developer',
                     'Apple Platform Developer',
                 ],
             },
@@ -189,7 +191,7 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
             'Mobile Developer',
             'Android Developer',
             'iOS Developer',
-            'Flutter Developer',
+            'Cross-Platform Developer',
         ],
         freeResources: [
             {
@@ -262,8 +264,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 roles: [
                     'SOC Analyst',
                     'Information Security Analyst',
-                    'Incident Response Associate',
-                    'Cyber Defense Specialist',
+                    'Cyber Defense Analyst',
+                    'Incident Response Analyst',
                 ],
             },
             {
@@ -276,9 +278,9 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'lavender',
                 roles: [
                     'Penetration Tester',
-                    'Vulnerability Assessment Analyst',
                     'Ethical Hacker',
-                    'Security Consultant',
+                    'Security Assessment Specialist',
+                    'Vulnerability Analyst',
                 ],
             },
             {
@@ -293,15 +295,15 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                     'IT Compliance Analyst',
                     'Information Security Auditor',
                     'GRC Specialist',
-                    'Data Privacy Associate',
+                    'Security Risk Analyst',
                 ],
             },
         ],
         entryRoles: [
+            'Information Security Analyst',
             'SOC Analyst',
-            'Security Analyst',
             'Penetration Tester',
-            'Cybersecurity Specialist',
+            'Security Specialist',
         ],
         freeResources: [
             {
@@ -374,8 +376,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 roles: [
                     'Data Analyst',
                     'Business Intelligence Developer',
+                    'BI Analyst',
                     'Reporting Analyst',
-                    'Data Operations Associate',
                 ],
             },
             {
@@ -388,9 +390,9 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'lavender',
                 roles: [
                     'Data Engineer',
-                    'SQL Developer',
-                    'Database Administrator',
-                    'Data Integration Associate',
+                    'Database Developer',
+                    'ETL Developer',
+                    'Data Pipeline Developer',
                 ],
             },
             {
@@ -405,7 +407,7 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                     'Machine Learning Engineer',
                     'AI Developer',
                     'Data Scientist',
-                    'Prompt / AI Specialist',
+                    'Machine Learning Specialist',
                 ],
             },
         ],
@@ -486,8 +488,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 roles: [
                     'Cloud Engineer',
                     'DevOps Engineer',
-                    'Cloud Administrator',
-                    'Site Reliability Associate',
+                    'Cloud Systems Administrator',
+                    'Site Reliability Engineer (SRE)',
                 ],
             },
             {
@@ -499,8 +501,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 sampleStack: ['Cisco iOS / NetAcad', 'Wireshark', 'TCP/IP & DNS', 'Firewall Rules'],
                 color: 'mint',
                 roles: [
-                    'Network Engineer',
                     'Network Administrator',
+                    'Network Engineer',
                     'NOC Engineer',
                     'Network Support Specialist',
                 ],
@@ -508,9 +510,9 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
         ],
         entryRoles: [
             'Cloud Engineer',
-            'Network Engineer',
-            'DevOps Specialist',
             'Network Administrator',
+            'DevOps Engineer',
+            'Network Engineer',
         ],
         freeResources: [
             {
@@ -583,8 +585,8 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 roles: [
                     'UI Designer',
                     'Visual Designer',
+                    'User Interface Engineer',
                     'Digital Product Designer',
-                    'Web Designer',
                 ],
             },
             {
@@ -599,7 +601,7 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                     'UX Designer',
                     'UX Researcher',
                     'Interaction Designer',
-                    'Usability Analyst',
+                    'Usability Specialist',
                 ],
             },
         ],
@@ -679,9 +681,9 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'butter',
                 roles: [
                     'QA Tester',
-                    'Software Test Engineer',
-                    'Quality Assurance Analyst',
-                    'Manual Tester',
+                    'Software Test Analyst',
+                    'Quality Assurance Specialist',
+                    'Manual Test Engineer',
                 ],
             },
             {
@@ -694,17 +696,17 @@ export const CAREER_DETAILS: Record<CareerId, CareerDetail> = {
                 color: 'lavender',
                 roles: [
                     'QA Automation Engineer',
-                    'Automation Test Specialist',
+                    'Test Automation Specialist',
                     'Software Development Engineer in Test (SDET)',
-                    'Associate Test Engineer',
+                    'Automation Test Developer',
                 ],
             },
         ],
         entryRoles: [
             'QA Tester',
-            'Software Test Engineer',
+            'Software Test Analyst',
             'QA Automation Engineer',
-            'Quality Analyst',
+            'Quality Assurance Specialist',
         ],
         freeResources: [
             {
