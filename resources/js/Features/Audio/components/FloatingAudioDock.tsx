@@ -142,13 +142,13 @@ export default function FloatingAudioDock() {
                             </div>
                         </div>
 
-                        {/* Row 3: Playback Controls (Prev, Big Play/Pause, Next) */}
-                        <div className="flex items-center gap-1.5 mb-2.5">
-                            {/* Prev Track */}
+                        {/* Row 3: Playback Controls (Compact & Scaled Down Trio) */}
+                        <div className="flex items-center justify-center gap-2 sm:gap-2.5 mb-2.5 py-0.5">
+                            {/* Previous Track */}
                             <button
                                 type="button"
                                 onClick={handlePrevTrack}
-                                className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                                 title="Previous Track"
                                 aria-label="Previous track"
                             >
@@ -158,31 +158,27 @@ export default function FloatingAudioDock() {
                                 </svg>
                             </button>
 
-                            {/* Primary Play/Pause Button */}
+                            {/* Primary Play/Pause Button (Scaled-down compact size) */}
                             <button
                                 type="button"
                                 onClick={handleTogglePlayback}
-                                className={`flex-1 flex h-8 sm:h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-charcoal py-1 px-3 font-heading text-xs font-bold transition-all shadow-[1.5px_1.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[2.5px_2.5px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer truncate ${
+                                className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-charcoal transition-all shadow-[2px_2px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#29243A] active:translate-y-0 active:shadow-none cursor-pointer ${
                                     isBgmPlaying
                                         ? 'bg-mint text-charcoal'
                                         : 'bg-purple text-white'
                                 }`}
+                                title={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
+                                aria-label={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
                             >
                                 {isBgmPlaying ? (
-                                    <>
-                                        <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                            <rect x="6" y="4" width="4" height="16" rx="1" />
-                                            <rect x="14" y="4" width="4" height="16" rx="1" />
-                                        </svg>
-                                        <span className="truncate">Pause Music</span>
-                                    </>
+                                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                                    </svg>
                                 ) : (
-                                    <>
-                                        <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="5 3 19 12 5 21 5 3" />
-                                        </svg>
-                                        <span className="truncate">Play {currentTrack.title}</span>
-                                    </>
+                                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3" />
+                                    </svg>
                                 )}
                             </button>
 
@@ -190,7 +186,7 @@ export default function FloatingAudioDock() {
                             <button
                                 type="button"
                                 onClick={handleNextTrack}
-                                className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                                className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 items-center justify-center rounded-xl border-2 border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-cream hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                                 title="Next Track"
                                 aria-label="Next track"
                             >
@@ -289,108 +285,50 @@ export default function FloatingAudioDock() {
                     </div>
                 )}
 
-                {/* DEFAULT DOCKED STATE (Option 2: Floating Mini-Player Pill) */}
-                <div
-                    className={`flex items-center gap-2 rounded-2xl border-2 border-charcoal bg-white py-1.5 pl-2.5 pr-1.5 shadow-[3px_3px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#29243A] transition-all duration-200 ${
-                        isBgmPlaying ? 'bg-mint/20' : 'bg-white'
+                {/* Floating Circular Audio Headset Button */}
+                <button
+                    type="button"
+                    onClick={handleToggleExpanded}
+                    className={`group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-charcoal transition-all duration-200 cursor-pointer active:scale-95 ${
+                        isBgmPlaying
+                            ? 'bg-mint text-charcoal shadow-[3px_3px_0px_#29243A] -translate-y-0.5'
+                            : 'bg-white text-charcoal shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_#29243A]'
                     }`}
+                    title={isBgmPlaying ? `${currentTrack.title} Playing (Tap for controls)` : 'Study Audio (Tap to open)'}
+                    aria-label="Open study audio controls"
+                    aria-expanded={isMenuOpen}
                 >
-                    {/* Track Info (Click expands full controls) */}
-                    <button
-                        type="button"
-                        onClick={handleToggleExpanded}
-                        className="flex items-center gap-2 text-left cursor-pointer group"
-                        title={isMenuOpen ? 'Collapse audio player' : 'Expand full audio controls'}
-                        aria-label="Toggle full audio controls"
-                    >
-                        {/* Animated Equalizer or Headphones Icon */}
-                        <span
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-charcoal transition-colors ${
-                                isBgmPlaying ? 'bg-mint text-charcoal' : 'bg-cream text-charcoal'
-                            }`}
-                        >
-                            {isBgmPlaying ? (
-                                <span className="flex items-end gap-0.5 h-3.5 w-3.5 pb-0.5" aria-hidden="true">
-                                    <span className="w-0.5 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
-                                    <span className="w-0.5 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
-                                    <span className="w-0.5 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
-                                </span>
-                            ) : (
-                                <svg
-                                    className="h-3.5 w-3.5 text-charcoal group-hover:scale-110 transition-transform"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                                </svg>
-                            )}
+                    {/* When Playing: Animated Equalizer Bars */}
+                    {isBgmPlaying ? (
+                        <span className="flex items-end gap-1 h-4 w-4 pb-0.5" aria-hidden="true">
+                            <span className="w-0.5 bg-charcoal rounded-full h-full animate-[pulse_0.75s_ease-in-out_infinite]" />
+                            <span className="w-0.5 bg-charcoal rounded-full h-3/5 animate-[pulse_0.55s_ease-in-out_infinite_0.15s]" />
+                            <span className="w-0.5 bg-charcoal rounded-full h-4/5 animate-[pulse_0.85s_ease-in-out_infinite_0.35s]" />
                         </span>
-
-                        {/* Text Label */}
-                        <div className="flex flex-col max-w-[95px] sm:max-w-[125px] truncate">
-                            <span className="font-heading text-[8px] font-bold uppercase tracking-wider text-muted leading-none">
-                                {isBgmPlaying ? 'Now Playing' : 'Study Audio'}
-                            </span>
-                            <span className="font-heading text-[11px] sm:text-xs font-bold text-charcoal truncate leading-tight">
-                                {currentTrack.title}
-                            </span>
-                        </div>
-                    </button>
-
-                    <div className="h-5 w-[1px] bg-charcoal/20 mx-0.5" aria-hidden="true" />
-
-                    {/* Quick 1-Tap Play/Pause Button */}
-                    <button
-                        type="button"
-                        onClick={handleTogglePlayback}
-                        className={`flex h-7 w-7 items-center justify-center rounded-xl border border-charcoal font-bold transition-all shadow-[1px_1px_0px_#29243A] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
-                            isBgmPlaying ? 'bg-mint text-charcoal' : 'bg-purple text-white'
-                        }`}
-                        title={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
-                        aria-label={isBgmPlaying ? 'Pause Music' : `Play ${currentTrack.title}`}
-                    >
-                        {isBgmPlaying ? (
-                            <svg className="h-2.5 w-2.5" viewBox="0 0 24 24" fill="currentColor">
-                                <rect x="6" y="4" width="4" height="16" rx="1" />
-                                <rect x="14" y="4" width="4" height="16" rx="1" />
-                            </svg>
-                        ) : (
-                            <svg className="h-2.5 w-2.5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
-                                <polygon points="5 3 19 12 5 21 5 3" />
-                            </svg>
-                        )}
-                    </button>
-
-                    {/* Expand/Collapse Chevron Button */}
-                    <button
-                        type="button"
-                        onClick={handleToggleExpanded}
-                        className={`flex h-7 w-7 items-center justify-center rounded-xl border border-charcoal bg-white text-charcoal shadow-[1px_1px_0px_#29243A] hover:bg-butter hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer ${
-                            isMenuOpen ? 'bg-butter' : ''
-                        }`}
-                        title={isMenuOpen ? 'Collapse controls' : 'Expand full controls'}
-                        aria-label="Expand audio controls"
-                        aria-expanded={isMenuOpen}
-                    >
+                    ) : (
+                        /* When Paused: Headphones Icon */
                         <svg
-                            className={`h-3 w-3 transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`}
+                            className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-charcoal transition-transform group-hover:scale-110"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="2.5"
+                            strokeWidth="2.2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
+                            aria-hidden="true"
                         >
-                            <polyline points="18 15 12 9 6 15" />
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
                         </svg>
-                    </button>
-                </div>
+                    )}
+
+                    {/* Sparkle badge when playing */}
+                    {isBgmPlaying && (
+                        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-charcoal bg-purple text-[8px] font-bold text-white shadow-[0.5px_0.5px_0px_#29243A]">
+                            ✦
+                        </span>
+                    )}
+                </button>
             </aside>
         </>
     );
