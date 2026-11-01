@@ -3,6 +3,7 @@ import { Head, usePage } from '@inertiajs/react';
 import Navbar from '@/Components/common/Navbar';
 import Footer from '@/Components/common/Footer';
 import XpToast from '@/Features/Gamification/components/XpToast';
+import FloatingAudioDock from '@/Features/Audio/components/FloatingAudioDock';
 import { PageProps } from '@/types';
 
 interface Props {
@@ -30,6 +31,9 @@ export default function AppLayout({
 
             {/* Global XP Rewards Toast */}
             <XpToast />
+
+            {/* Ambient Study Lo-Fi Audio Controller */}
+            <FloatingAudioDock />
 
             {/* Flash Messages */}
             {flash?.success && (

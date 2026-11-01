@@ -33,7 +33,7 @@ export default function XpPill() {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-white px-3 sm:px-3.5 py-1.5 font-heading text-xs font-bold text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] active:translate-x-0 active:translate-y-0 active:shadow-none cursor-pointer select-none"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal bg-white px-2.5 sm:px-3 py-1.5 font-heading text-xs font-bold text-charcoal shadow-[2px_2px_0px_#29243A] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_#29243A] active:translate-x-0 active:translate-y-0 active:shadow-none cursor-pointer select-none"
                 aria-expanded={isOpen}
                 aria-label="View learning level and XP details"
             >
@@ -42,10 +42,6 @@ export default function XpPill() {
                 </span>
                 <span className="font-bold text-charcoal">
                     {state.totalXp} XP
-                </span>
-                <span className="hidden xl:inline text-charcoal/40 font-normal">|</span>
-                <span className="hidden xl:inline font-bold text-purple truncate max-w-[120px]">
-                    {currentLevel.title}
                 </span>
                 <span className="text-[10px] text-charcoal/60">▼</span>
             </button>

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import Button from '@/Components/ui/Button';
 import XpPill from '@/Features/Gamification/components/XpPill';
-import AudioPlayerButton from '@/Features/Audio/components/AudioPlayerButton';
 import UserMenu from './UserMenu';
 
 interface NavLink {
@@ -12,7 +11,6 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-    { label: 'Home', href: '/', routeName: 'welcome' },
     { label: 'Explore Careers', href: '/careers', routeName: 'careers' },
     { label: 'Compare', href: '/compare', routeName: 'compare' },
     { label: 'How It Works', href: '/how-it-works', routeName: 'how-it-works' },
@@ -97,18 +95,15 @@ export default function Navbar() {
                 </div>
 
                 {/* Actions & Mobile Menu Toggle */}
-                <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                    {/* Audio Player Controller (Lo-Fi Music & SFX) */}
-                    <AudioPlayerButton />
-
-                    {/* XP & Level Widget */}
+                <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                    {/* Compact XP & Level Widget */}
                     <XpPill />
 
                     {/* Auth Status & Profile Menu */}
                     <UserMenu />
 
-                    {/* Primary Button on Large Desktop */}
-                    <div className="hidden xl:block shrink-0">
+                    {/* Primary Button on Desktop */}
+                    <div className="hidden lg:block shrink-0">
                         <Button href={route('quiz')} size="sm">
                             Find My Path
                         </Button>
