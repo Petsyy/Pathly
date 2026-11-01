@@ -179,9 +179,12 @@ export default function CompareMatrix({ profile1, profile2 }: CompareMatrixProps
                             </div>
 
                             <div className="rounded-xl border-2 border-dashed border-charcoal/30 bg-butter/30 p-3.5">
-                                <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-charcoal/70 block mb-0.5">
-                                    💡 Try Building This First:
-                                </span>
+                                <div className="flex items-center gap-1.5 mb-1">
+                                    <span className="text-purple font-bold text-xs">✦</span>
+                                    <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-charcoal/70">
+                                        Starter Project
+                                    </span>
+                                </div>
                                 <h4 className="font-heading text-sm font-bold text-charcoal">
                                     {profile1.starterProject.title}
                                 </h4>
@@ -209,9 +212,12 @@ export default function CompareMatrix({ profile1, profile2 }: CompareMatrixProps
                             </div>
 
                             <div className="rounded-xl border-2 border-dashed border-charcoal/30 bg-butter/30 p-3.5">
-                                <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-charcoal/70 block mb-0.5">
-                                    💡 Try Building This First:
-                                </span>
+                                <div className="flex items-center gap-1.5 mb-1">
+                                    <span className="text-purple font-bold text-xs">✦</span>
+                                    <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-charcoal/70">
+                                        Starter Project
+                                    </span>
+                                </div>
                                 <h4 className="font-heading text-sm font-bold text-charcoal">
                                     {profile2.starterProject.title}
                                 </h4>
