@@ -66,10 +66,35 @@ export default function QuizResultCard({
                         <p className="mt-4 font-sans text-xs sm:text-sm leading-relaxed text-muted max-w-xl">
                             {detail.description}
                         </p>
+
+                        {/* Example Entry Roles */}
+                        {detail.roles && detail.roles.length > 0 && (
+                            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-muted">
+                                    Entry Roles:
+                                </span>
+                                {detail.roles.map((role) => (
+                                    <span
+                                        key={role}
+                                        className="inline-flex items-center rounded-lg border border-charcoal bg-cream px-2.5 py-0.5 font-sans text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]"
+                                    >
+                                        {role}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                     </div>
 
                     {/* Match Score Progress Bar */}
                     <div className="mt-5 w-full">
+                        <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
+                            <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-muted">
+                                Match Score
+                            </span>
+                            <span className="font-heading text-xs font-bold text-purple">
+                                {score.percentage}%
+                            </span>
+                        </div>
                         <div
                             className="h-2.5 sm:h-3 w-full rounded-full border-2 border-charcoal bg-white p-[1.5px] shadow-[1px_1px_0px_#29243A] overflow-hidden"
                             role="progressbar"

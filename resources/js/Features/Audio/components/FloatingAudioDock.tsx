@@ -1,21 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAudio } from '../context/AudioContext';
 
-const VOLUME_RING_RADIUS = 18.5;
-const VOLUME_RING_CIRCUMFERENCE = 2 * Math.PI * VOLUME_RING_RADIUS;
-
 export default function FloatingAudioDock() {
     const {
         isBgmPlaying,
         isSfxEnabled,
-        isAutoplayEnabled,
+        isAutoNextEnabled,
+        isDockVisible,
         bgmVolume,
         currentTrackIndex,
         currentTrack,
         tracks,
         toggleBgm,
         toggleSfx,
-        toggleAutoplay,
+        toggleAutoNext,
+        toggleDockVisibility,
         setBgmVolume,
         nextTrack,
         prevTrack,
@@ -25,15 +24,6 @@ export default function FloatingAudioDock() {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const popoverRef = useRef<HTMLDivElement>(null);
-
-    const strokeDashoffset =
-        VOLUME_RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, bgmVolume)));
-
-    const handleDockWheel = (e: React.WheelEvent) => {
-        const delta = e.deltaY < 0 ? 0.05 : -0.05;
-        const nextVolume = Math.max(0, Math.min(1, Math.round((bgmVolume + delta) * 100) / 100));
-        setBgmVolume(nextVolume);
-    };
 
     // Close popover when clicking outside
     useEffect(() => {
@@ -53,6 +43,53 @@ export default function FloatingAudioDock() {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [isMenuOpen]);
+
+    // COLLAPSED EDGE TAB: Minimalist Little Bookmark
+    if (!isDockVisible) {
+        return (
+            <button
+                type="button"
+                onClick={() => {
+                    playClick();
+                    toggleDockVisibility(true);
+                }}
+                className={`fixed right-0 bottom-24 sm:bottom-28 z-40 flex items-center justify-center rounded-l-xl border-y-2 border-l-2 border-r-0 border-charcoal p-2 sm:p-2.5 text-charcoal shadow-[-2.5px_2.5px_0px_#29243A] transition-all duration-200 hover:-translate-x-1.5 active:translate-x-0 cursor-pointer group ${
+                    isBgmPlaying ? 'bg-mint' : 'bg-butter hover:bg-white'
+                }`}
+                title={
+                    isBgmPlaying
+                        ? `${currentTrack.title} Playing (Click to open audio dock)`
+                        : 'Restore Study Audio Dock'
+                }
+                aria-label="Restore Study Audio Dock"
+            >
+                {/* Headset Icon */}
+                <svg
+                    className="h-4.5 w-4.5 sm:h-5 sm:w-5 text-charcoal transition-transform group-hover:scale-110"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+
+                {/* Mini Playing Sparkle */}
+                {isBgmPlaying && (
+                    <span
+                        className="absolute -top-1 -left-1 flex h-3 w-3 items-center justify-center rounded-full border border-charcoal bg-purple text-[7px] font-bold text-white shadow-[0.5px_0.5px_0px_#29243A] select-none"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
+                )}
+            </button>
+        );
+    }
 
     const handleToggleExpanded = () => {
         playClick();
@@ -76,7 +113,7 @@ export default function FloatingAudioDock() {
 
     const handleSelectTrack = (index: number) => {
         playClick();
-        selectTrack(index);
+        selectTrack(index, true);
     };
 
     return (
@@ -106,15 +143,29 @@ export default function FloatingAudioDock() {
                                     Study Audio
                                 </span>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setIsMenuOpen(false)}
-                                className="flex h-5 w-5 items-center justify-center rounded-md border border-charcoal bg-cream text-charcoal text-[10px] font-bold hover:bg-peach transition-colors shadow-[0.5px_0.5px_0px_#29243A] cursor-pointer"
-                                aria-label="Collapse audio controls"
-                                title="Collapse"
-                            >
-                                ✕
-                            </button>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        playClick();
+                                        setIsMenuOpen(false);
+                                        toggleDockVisibility(false);
+                                    }}
+                                    className="font-sans text-[11px] font-bold text-muted hover:text-charcoal hover:underline transition-colors cursor-pointer select-none"
+                                    title="Hide audio dock (can be restored anytime in footer or profile)"
+                                >
+                                    Hide Dock
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="flex h-5 w-5 items-center justify-center rounded-md border border-charcoal bg-cream text-charcoal text-[10px] font-bold hover:bg-peach transition-colors shadow-[0.5px_0.5px_0px_#29243A] cursor-pointer"
+                                    aria-label="Collapse audio controls"
+                                    title="Collapse"
+                                >
+                                    ✕
+                                </button>
+                            </div>
                         </div>
 
                         {/* Row 2: 3-Pill Horizontal Track Selector (Single-line with animated bars beside label) */}
@@ -243,27 +294,28 @@ export default function FloatingAudioDock() {
 
                         {/* Row 4: Single-Line Settings Toggles */}
                         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-charcoal/10">
-                            {/* Auto-play Switch */}
+                            {/* Auto-next Switch */}
                             <div className="flex items-center justify-between rounded-xl border border-charcoal/15 bg-cream/30 px-2.5 py-1.5">
                                 <span className="font-sans text-[11px] font-bold text-charcoal">
-                                    Auto-play
+                                    Auto-next
                                 </span>
                                 <button
                                     type="button"
                                     role="switch"
-                                    aria-checked={isAutoplayEnabled}
+                                    aria-checked={isAutoNextEnabled}
                                     onClick={() => {
                                         playClick();
-                                        toggleAutoplay();
+                                        toggleAutoNext();
                                     }}
                                     className={`relative inline-flex h-4.5 w-8 shrink-0 cursor-pointer rounded-full border border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[0.5px_0.5px_0px_#29243A] ${
-                                        isAutoplayEnabled ? 'bg-purple' : 'bg-charcoal/15'
+                                        isAutoNextEnabled ? 'bg-purple' : 'bg-charcoal/15'
                                     }`}
-                                    aria-label="Toggle auto-play music"
+                                    aria-label="Toggle continuous playlist auto-advance"
+                                    title="Automatically play next track when current finishes"
                                 >
                                     <span
                                         className={`pointer-events-none inline-block h-3 w-3 transform rounded-full border border-charcoal bg-white shadow-[0.5px_0.5px_0px_#29243A] transition-transform duration-200 ease-in-out mt-0.5 ${
-                                            isAutoplayEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
+                                            isAutoNextEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
                                         }`}
                                     />
                                 </button>
@@ -298,105 +350,47 @@ export default function FloatingAudioDock() {
                     </div>
                 )}
 
-                {/* Floating Circular Audio Headset Button with Smooth Circular Volume Ring */}
+                {/* Floating Circular Audio Headset Button */}
                 <button
                     type="button"
                     onClick={handleToggleExpanded}
-                    onWheel={handleDockWheel}
-                    className={`group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-charcoal transition-all duration-200 cursor-pointer active:scale-95 ${
+                    className={`group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-charcoal transition-all duration-200 cursor-pointer active:scale-95 ${
                         isBgmPlaying
                             ? 'bg-mint text-charcoal shadow-[3px_3px_0px_#29243A] -translate-y-0.5'
                             : 'bg-white text-charcoal shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_#29243A]'
                     }`}
-                    title={
-                        isBgmPlaying
-                            ? `${currentTrack.title} Playing · ${Math.round(bgmVolume * 100)}% Volume (Tap for controls)`
-                            : `Study Audio · ${Math.round(bgmVolume * 100)}% Volume (Tap to open)`
-                    }
-                    aria-label={`Study audio controls, currently ${isBgmPlaying ? 'playing ' + currentTrack.title : 'paused'}, volume ${Math.round(bgmVolume * 100)}%`}
+                    title={isBgmPlaying ? `${currentTrack.title} Playing (Tap for controls)` : 'Study Audio (Tap to open)'}
+                    aria-label="Open study audio controls"
                     aria-expanded={isMenuOpen}
                 >
-                    {/* SVG Circular Volume Progress Ring */}
-                    <svg
-                        className="absolute inset-0 h-full w-full -rotate-90 pointer-events-none"
-                        viewBox="0 0 44 44"
-                        aria-hidden="true"
-                    >
-                        {/* Background Track Ring */}
-                        <circle
-                            cx="22"
-                            cy="22"
-                            r={VOLUME_RING_RADIUS}
+                    {/* When Playing: Animated Equalizer Bars */}
+                    {isBgmPlaying ? (
+                        <span className="flex items-end gap-1 h-4 w-4 pb-0.5" aria-hidden="true">
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce1_0.75s_ease-in-out_infinite]" />
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce2_0.55s_ease-in-out_infinite_0.15s]" />
+                            <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce3_0.85s_ease-in-out_infinite_0.35s]" />
+                        </span>
+                    ) : (
+                        /* When Paused: Headphones Icon */
+                        <svg
+                            className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-charcoal transition-transform group-hover:scale-110"
+                            viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="2.5"
-                            className="text-charcoal/15"
-                        />
-                        {/* Animated Active Volume Ring */}
-                        <circle
-                            cx="22"
-                            cy="22"
-                            r={VOLUME_RING_RADIUS}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeDasharray={VOLUME_RING_CIRCUMFERENCE}
-                            strokeDashoffset={strokeDashoffset}
-                            strokeLinecap={bgmVolume <= 0.01 ? undefined : 'round'}
-                            className="text-purple"
-                            style={{
-                                transition: 'stroke-dashoffset 350ms cubic-bezier(0.16, 1, 0.3, 1)',
-                            }}
-                        />
-                    </svg>
-
-                    {/* Button Center Content: Equalizer Bars (playing) or Headphones Icon (paused) */}
-                    <div className="relative z-10 flex items-center justify-center">
-                        {isBgmPlaying ? (
-                            <span className="flex items-end gap-1 h-4 w-4 pb-0.5" aria-hidden="true">
-                                <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce1_0.75s_ease-in-out_infinite]" />
-                                <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce2_0.55s_ease-in-out_infinite_0.15s]" />
-                                <span className="w-[2.5px] bg-charcoal rounded-full shrink-0 animate-[eqBounce3_0.85s_ease-in-out_infinite_0.35s]" />
-                            </span>
-                        ) : (
-                            <svg
-                                className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-charcoal transition-transform group-hover:scale-110"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                            </svg>
-                        )}
-                    </div>
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                        </svg>
+                    )}
 
                     {/* Sparkle badge when playing */}
                     {isBgmPlaying && (
-                        <span className="absolute -top-1 -right-1 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-charcoal bg-purple text-[8px] font-bold text-white shadow-[0.5px_0.5px_0px_#29243A]">
+                        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-charcoal bg-purple text-[8px] font-bold text-white shadow-[0.5px_0.5px_0px_#29243A]">
                             ✦
-                        </span>
-                    )}
-
-                    {/* Muted badge when volume is 0% */}
-                    {bgmVolume === 0 && (
-                        <span
-                            className="absolute -bottom-1 -left-1 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-charcoal bg-peach text-[8px] font-bold text-charcoal shadow-[0.5px_0.5px_0px_#29243A]"
-                            title="Muted (0%)"
-                            aria-hidden="true"
-                        >
-                            ✕
-                        </span>
-                    )}
-
-                    {/* Desktop Hover Tooltip showing current Volume */}
-                    {!isMenuOpen && (
-                        <span className="pointer-events-none absolute -top-8 right-0 hidden sm:flex items-center gap-1 rounded-md border border-charcoal bg-white px-2 py-0.5 text-[10px] font-heading font-bold text-charcoal shadow-[1px_1px_0px_#29243A] opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap z-20">
-                            <span>{bgmVolume === 0 ? 'Muted' : `${Math.round(bgmVolume * 100)}% Vol`}</span>
                         </span>
                     )}
                 </button>

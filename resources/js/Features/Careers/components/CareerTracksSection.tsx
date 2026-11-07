@@ -8,18 +8,23 @@ interface CareerTracksSectionProps {
     careerTitle: string;
 }
 
-const TRACK_BG_COLORS: Record<string, string> = {
-    lavender: 'bg-[#F4EEFD]',
-    mint: 'bg-[#EBFBF3]',
-    butter: 'bg-[#FFFDE8]',
-    peach: 'bg-[#FFF2EB]',
-};
-
-const TRACK_BADGE_COLORS: Record<string, string> = {
-    lavender: 'bg-lavender text-charcoal',
-    mint: 'bg-mint text-charcoal',
-    butter: 'bg-butter text-charcoal',
-    peach: 'bg-peach text-charcoal',
+const TRACK_ACCENTS: Record<string, { bg: string; badge: string }> = {
+    lavender: {
+        bg: 'bg-[#F4EEFD]',
+        badge: 'bg-lavender text-charcoal',
+    },
+    mint: {
+        bg: 'bg-[#EBFBF3]',
+        badge: 'bg-mint text-charcoal',
+    },
+    butter: {
+        bg: 'bg-[#FFFDE8]',
+        badge: 'bg-butter text-charcoal',
+    },
+    peach: {
+        bg: 'bg-[#FFF2EB]',
+        badge: 'bg-peach text-charcoal',
+    },
 };
 
 export default function CareerTracksSection({
@@ -31,9 +36,15 @@ export default function CareerTracksSection({
     const [selectedTrackIndex, setSelectedTrackIndex] = useState(0);
     const selectedTrack = tracks[selectedTrackIndex] || tracks[0];
 
+    const style = TRACK_ACCENTS[selectedTrack.color] || TRACK_ACCENTS.lavender;
+    const displayRoles =
+        selectedTrack.roles && selectedTrack.roles.length > 0
+            ? selectedTrack.roles
+            : entryRoles;
+
     return (
         <section className="mt-8 sm:mt-12">
-            {/* Header */}
+            {/* Section Header */}
             <div className="mb-6">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-butter px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-charcoal shadow-[1px_1px_0px_#29243A]">
                     <span className="text-purple">✦</span>
@@ -45,16 +56,18 @@ export default function CareerTracksSection({
                 </h2>
                 <p className="mt-1.5 max-w-2xl font-sans text-sm sm:text-base leading-relaxed text-muted">
                     {careerTitle} is an umbrella field. Beginners often pick one specific
-                    track to build confidence before branching out. Tap a track below to explore its focus:
+                    track to build confidence before branching out. Select a track below to explore its focus, tech stack, and entry-level job titles:
                 </p>
             </div>
 
-            {/* Responsive Track Grid (2-col or 3-col based on track count) */}
-            <div className={`grid grid-cols-1 gap-5 ${tracks.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
+            {/* Interactive Track Selector Tabs */}
+            <div
+                className={`grid grid-cols-1 gap-3 sm:gap-4 ${
+                    tracks.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+                }`}
+            >
                 {tracks.map((track, idx) => {
                     const isSelected = selectedTrackIndex === idx;
-                    const bgClass = TRACK_BG_COLORS[track.color] || 'bg-white';
-                    const badgeClass = TRACK_BADGE_COLORS[track.color] || 'bg-lavender';
 
                     return (
                         <button
@@ -64,69 +77,130 @@ export default function CareerTracksSection({
                                 playClick();
                                 setSelectedTrackIndex(idx);
                             }}
-                            className={`group relative text-left rounded-[1.75rem] border-2 border-charcoal p-5 sm:p-6 transition-all cursor-pointer flex flex-col justify-between ${bgClass} ${
+                            className={`group relative flex items-center justify-between rounded-2xl border-2 border-charcoal p-3.5 sm:p-4 text-left transition-all cursor-pointer ${
                                 isSelected
-                                    ? 'shadow-[5px_5px_0px_#29243A] -translate-y-1 ring-2 ring-purple/50'
-                                    : 'shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_#29243A] opacity-90 hover:opacity-100'
+                                    ? 'bg-purple text-white shadow-[4px_4px_0px_#29243A] -translate-y-0.5'
+                                    : 'bg-white text-charcoal shadow-[2.5px_2.5px_0px_#29243A] hover:-translate-y-0.5 hover:bg-cream hover:shadow-[3.5px_3.5px_0px_#29243A]'
                             }`}
                         >
-                            {/* Selected Indicator Pill */}
-                            {isSelected && (
-                                <span className="absolute -top-3 right-4 rounded-full border-2 border-charcoal bg-white px-2.5 py-0.5 font-heading text-[11px] font-bold text-purple shadow-[1.5px_1.5px_0px_#29243A]">
-                                    ✦ Active View
-                                </span>
-                            )}
-
-                            <div>
-                                {/* Sub-Role Badge */}
+                            <div className="min-w-0 pr-2">
                                 <span
-                                    className={`inline-block rounded-full border border-charcoal px-2.5 py-0.5 font-heading text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow-[1px_1px_0px_#29243A] ${badgeClass}`}
+                                    className={`block font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${
+                                        isSelected ? 'text-butter' : 'text-purple'
+                                    }`}
                                 >
                                     {track.badge}
                                 </span>
-
-                                <h3 className="font-heading text-xl font-bold text-charcoal leading-snug">
+                                <h3
+                                    className={`font-heading text-base sm:text-lg font-bold leading-snug truncate ${
+                                        isSelected ? 'text-white' : 'text-charcoal'
+                                    }`}
+                                >
                                     {track.title}
                                 </h3>
-
-                                <p className="mt-2 font-sans text-xs sm:text-sm font-semibold text-charcoal/80 leading-relaxed">
-                                    "{track.tagline}"
-                                </p>
-
-                                <p className="mt-3 font-sans text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-                                    {track.focus}
-                                </p>
                             </div>
 
-                            {/* Tech Stack Chips */}
-                            <div className="mt-5 border-t border-charcoal/10 pt-3.5">
-                                <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-muted block mb-1.5">
-                                    Starter Tech Stack:
-                                </span>
-                                <div className="flex flex-wrap gap-1.5">
-                                    {track.sampleStack.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="rounded-lg border border-charcoal bg-white px-2 py-0.5 font-sans text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
+                            <span
+                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal transition-transform ${
+                                    isSelected
+                                        ? 'bg-white text-purple shadow-[1px_1px_0px_#29243A]'
+                                        : 'bg-cream text-charcoal group-hover:scale-105 shadow-[1px_1px_0px_#29243A]'
+                                }`}
+                            >
+                                <span className="text-xs font-bold leading-none select-none">✦</span>
+                            </span>
                         </button>
                     );
                 })}
             </div>
 
-            {/* Simplified Entry-Level Roles Banner */}
-            {((selectedTrack.roles && selectedTrack.roles.length > 0) || entryRoles.length > 0) && (
-                <div className="mt-6 rounded-2xl sm:rounded-3xl border-2 border-charcoal bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] flex flex-col gap-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
+            {/* Unified Track Spotlight Showcase */}
+            <div
+                className={`mt-5 sm:mt-6 rounded-[2rem] border-2 border-charcoal ${style.bg} p-6 sm:p-8 shadow-[5px_5px_0px_#29243A] transition-all duration-300`}
+            >
+                {/* Spotlight Top Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-charcoal/15">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <span
+                            className={`rounded-full border border-charcoal px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider shadow-[1px_1px_0px_#29243A] ${style.badge}`}
+                        >
+                            {selectedTrack.badge}
+                        </span>
+                        <span className="font-heading text-xs font-bold uppercase tracking-wider text-muted">
+                            Track Spotlight
+                        </span>
+                    </div>
+
+                    <span className="rounded-full border border-charcoal bg-white px-3 py-1 font-heading text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]">
+                        Track {selectedTrackIndex + 1} of {tracks.length}
+                    </span>
+                </div>
+
+                {/* Track Title, Tagline & Focus Prose */}
+                <div className="mt-5 space-y-2">
+                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-charcoal leading-tight">
+                        {selectedTrack.title}
+                    </h3>
+                    <p className="font-sans text-sm sm:text-base font-semibold text-charcoal/80 italic">
+                        "{selectedTrack.tagline}"
+                    </p>
+                    <p className="font-sans text-sm sm:text-base text-charcoal/85 leading-relaxed pt-1 max-w-3xl">
+                        {selectedTrack.focus}
+                    </p>
+                </div>
+
+                {/* Unified Companion Box: Starter Tech Stack & Entry-Level Job Titles */}
+                <div className="mt-6 rounded-2xl border-2 border-charcoal bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#29243A] space-y-5">
+                    {/* Shelf 1: Starter Tech Stack */}
+                    <div>
+                        <div className="flex items-center gap-2.5 mb-2.5">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-charcoal bg-lavender text-charcoal shadow-[1px_1px_0px_#29243A]">
                                 <svg
-                                    className="h-3.5 w-3.5"
+                                    className="h-4 w-4"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                    <polyline points="2 17 12 22 22 17" />
+                                    <polyline points="2 12 12 17 22 12" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal leading-tight">
+                                    Starter Tech Stack
+                                </h4>
+                                <span className="font-sans text-[11px] text-muted">
+                                    Foundational tools and languages you will learn and build with
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                            {selectedTrack.sampleStack.map((tech) => (
+                                <span
+                                    key={tech}
+                                    className="rounded-lg border border-charcoal bg-cream px-3 py-1 font-sans text-xs font-bold text-charcoal shadow-[1px_1px_0px_#29243A]"
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Divider Line */}
+                    <div className="border-t border-charcoal/10" />
+
+                    {/* Shelf 2: Entry-Level Job Titles */}
+                    <div>
+                        <div className="flex items-center gap-2.5 mb-2.5">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-charcoal bg-butter text-charcoal shadow-[1px_1px_0px_#29243A]">
+                                <svg
+                                    className="h-4 w-4"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     stroke="currentColor"
@@ -139,36 +213,30 @@ export default function CareerTracksSection({
                                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                                 </svg>
                             </span>
-                            <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal">
-                                Entry-Level Roles & Opportunities
-                            </h4>
+                            <div>
+                                <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal leading-tight">
+                                    Entry-Level Job Titles
+                                </h4>
+                                <span className="font-sans text-[11px] text-muted">
+                                    Career roles to look for specifically in {selectedTrack.title}
+                                </span>
+                            </div>
                         </div>
 
-                        {selectedTrack && (
-                            <span className="rounded-full border border-charcoal bg-[#F4EEFD] px-2.5 py-0.5 font-heading text-[11px] font-bold text-purple shadow-[1px_1px_0px_#29243A]">
-                                {selectedTrack.title}
-                            </span>
-                        )}
-                    </div>
-
-                    <p className="font-sans text-xs sm:text-sm text-muted">
-                        Common career roles and job titles you can pursue in this path:
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-charcoal/10">
-                        {(selectedTrack.roles || entryRoles).map((role) => (
-                            <span
-                                key={role}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:-translate-y-0.5 hover:bg-butter"
-                            >
-                                <span className="text-purple">✦</span>
-                                <span>{role}</span>
-                            </span>
-                        ))}
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                            {displayRoles.map((role) => (
+                                <span
+                                    key={role}
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-charcoal bg-cream px-3 py-1 font-sans text-xs sm:text-sm font-bold text-charcoal shadow-[1px_1px_0px_#29243A] transition-all hover:bg-butter hover:-translate-y-0.5"
+                                >
+                                    <span className="text-purple text-[10px]">✦</span>
+                                    <span>{role}</span>
+                                </span>
+                            ))}
+                        </div>
                     </div>
                 </div>
-            )}
+            </div>
         </section>
     );
 }
-

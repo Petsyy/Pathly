@@ -39,18 +39,22 @@ export const BGM_PLAYLIST: BgmTrack[] = [
 interface AudioContextValue {
     isBgmPlaying: boolean;
     isSfxEnabled: boolean;
+    isAutoNextEnabled: boolean;
     isAutoplayEnabled: boolean;
+    isDockVisible: boolean;
     bgmVolume: number;
     currentTrackIndex: number;
     currentTrack: BgmTrack;
     tracks: BgmTrack[];
     toggleBgm: () => void;
     toggleSfx: () => void;
+    toggleAutoNext: () => void;
     toggleAutoplay: () => void;
+    toggleDockVisibility: (visible?: boolean) => void;
     setBgmVolume: (volume: number) => void;
     nextTrack: () => void;
     prevTrack: () => void;
-    selectTrack: (index: number) => void;
+    selectTrack: (index: number, forcePlay?: boolean) => void;
     playClick: () => void;
     playSuccess: () => void;
 }
@@ -67,17 +71,23 @@ const AUDIO_FILES = {
 export function AudioProvider({ children }: { children: ReactNode }) {
     const [isBgmPlaying, setIsBgmPlaying] = useState<boolean>(false);
     const [isSfxEnabled, setIsSfxEnabled] = useState<boolean>(true);
-    const [isAutoplayEnabled, setIsAutoplayEnabled] = useState<boolean>(false);
+    const [isAutoNextEnabled, setIsAutoNextEnabled] = useState<boolean>(true);
+    const [isDockVisible, setIsDockVisible] = useState<boolean>(true);
     const [bgmVolume, setBgmVolumeState] = useState<number>(0.3);
     const [currentTrackIndex, setCurrentTrackIndex] = useState<number>(0);
     const bgmRef = useRef<HTMLAudioElement | null>(null);
+    const autoNextRef = useRef<boolean>(true);
+
+    // Keep ref in sync with state for use inside audio event listeners
+    useEffect(() => {
+        autoNextRef.current = isAutoNextEnabled;
+    }, [isAutoNextEnabled]);
 
     // Initialize audio element and load persisted user preferences
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
         let initialTrackIndex = 0;
-        let initialAutoplay = false;
         let initialVolume = 0.3;
 
         try {
@@ -87,9 +97,13 @@ export function AudioProvider({ children }: { children: ReactNode }) {
                 if (typeof parsed.isSfxEnabled === 'boolean') {
                     setIsSfxEnabled(parsed.isSfxEnabled);
                 }
-                if (typeof parsed.isAutoplayEnabled === 'boolean') {
-                    initialAutoplay = parsed.isAutoplayEnabled;
-                    setIsAutoplayEnabled(parsed.isAutoplayEnabled);
+                if (typeof parsed.isAutoNextEnabled === 'boolean') {
+                    setIsAutoNextEnabled(parsed.isAutoNextEnabled);
+                } else if (typeof parsed.isAutoplayEnabled === 'boolean') {
+                    setIsAutoNextEnabled(parsed.isAutoplayEnabled);
+                }
+                if (typeof parsed.isDockVisible === 'boolean') {
+                    setIsDockVisible(parsed.isDockVisible);
                 }
                 if (typeof parsed.bgmVolume === 'number') {
                     initialVolume = parsed.bgmVolume;
@@ -108,88 +122,30 @@ export function AudioProvider({ children }: { children: ReactNode }) {
             // Ignore storage parsing issues
         }
 
-        // Initialize background music element with selected track
+        // Initialize background music element in paused state with selected track
         const initialSrc = BGM_PLAYLIST[initialTrackIndex]?.src || BGM_PLAYLIST[0].src;
         const bgm = new Audio(initialSrc);
-        bgm.loop = false; // We use 'ended' event to loop playlist smoothly
+        bgm.loop = false;
         bgm.preload = 'metadata';
         bgm.volume = initialVolume;
         bgmRef.current = bgm;
 
-        // If autoplay was enabled, attempt to resume playback (and restore track position)
-        if (initialAutoplay) {
-            try {
-                const savedTime = sessionStorage.getItem('pathly_audio_time');
-                if (savedTime) {
-                    const time = parseFloat(savedTime);
-                    if (!isNaN(time) && isFinite(time) && time > 0) {
-                        bgm.currentTime = time;
-                    }
-                }
-            } catch {}
-
-            const attemptAutoplay = () => {
-                bgm.play()
-                    .then(() => {
-                        setIsBgmPlaying(true);
-                    })
-                    .catch(() => {
-                        // If browser blocks autoplay before user gesture:
-                        // attach a one-time gesture listener so playback resumes on first user touch/click/press
-                        const startOnFirstInteraction = () => {
-                            if (bgmRef.current) {
-                                bgmRef.current
-                                    .play()
-                                    .then(() => setIsBgmPlaying(true))
-                                    .catch(() => {});
-                            }
-                            window.removeEventListener('pointerdown', startOnFirstInteraction);
-                            window.removeEventListener('keydown', startOnFirstInteraction);
-                        };
-                        window.addEventListener('pointerdown', startOnFirstInteraction, { once: true });
-                        window.addEventListener('keydown', startOnFirstInteraction, { once: true });
-                    });
-            };
-
-            attemptAutoplay();
-        }
-
-        // Save playback position periodically so reload seamlessly resumes
-        let lastSavedSec = -1;
-        const handleTimeUpdate = () => {
-            if (!bgmRef.current) return;
-            const currentSec = Math.floor(bgmRef.current.currentTime);
-            if (currentSec !== lastSavedSec && currentSec % 2 === 0) {
-                lastSavedSec = currentSec;
-                try {
-                    sessionStorage.setItem('pathly_audio_time', bgmRef.current.currentTime.toString());
-                } catch {}
-            }
-        };
-
-        const handleBeforeUnload = () => {
-            if (bgmRef.current) {
-                try {
-                    sessionStorage.setItem('pathly_audio_time', bgmRef.current.currentTime.toString());
-                } catch {}
-            }
-        };
-
-        bgm.addEventListener('timeupdate', handleTimeUpdate);
-        window.addEventListener('beforeunload', handleBeforeUnload);
-
-        // Auto-advance to next track when one finishes
+        // Auto-advance to next track when current finished (if auto-next is enabled)
         const handleEnded = () => {
+            if (!autoNextRef.current) {
+                setIsBgmPlaying(false);
+                return;
+            }
             setCurrentTrackIndex((prev) => {
                 const next = (prev + 1) % BGM_PLAYLIST.length;
                 if (bgmRef.current) {
                     bgmRef.current.src = BGM_PLAYLIST[next].src;
                     bgmRef.current.currentTime = 0;
-                    bgmRef.current.play().catch(() => {});
+                    bgmRef.current
+                        .play()
+                        .then(() => setIsBgmPlaying(true))
+                        .catch(() => setIsBgmPlaying(false));
                 }
-                try {
-                    sessionStorage.removeItem('pathly_audio_time');
-                } catch {}
                 return next;
             });
         };
@@ -198,8 +154,6 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
         return () => {
             bgm.removeEventListener('ended', handleEnded);
-            bgm.removeEventListener('timeupdate', handleTimeUpdate);
-            window.removeEventListener('beforeunload', handleBeforeUnload);
             bgm.pause();
             bgm.src = '';
             bgmRef.current = null;
@@ -221,13 +175,19 @@ export function AudioProvider({ children }: { children: ReactNode }) {
                 STORAGE_KEY,
                 JSON.stringify({
                     isSfxEnabled,
-                    isAutoplayEnabled,
+                    isAutoNextEnabled,
+                    isAutoplayEnabled: isAutoNextEnabled,
+                    isDockVisible,
                     bgmVolume,
                     currentTrackIndex,
                 }),
             );
         } catch {}
-    }, [isSfxEnabled, isAutoplayEnabled, bgmVolume, currentTrackIndex]);
+    }, [isSfxEnabled, isAutoNextEnabled, isDockVisible, bgmVolume, currentTrackIndex]);
+
+    const toggleDockVisibility = useCallback((forcedState?: boolean) => {
+        setIsDockVisible((prev) => (typeof forcedState === 'boolean' ? forcedState : !prev));
+    }, []);
 
     const toggleBgm = useCallback(() => {
         const bgm = bgmRef.current;
@@ -249,28 +209,30 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     }, [isBgmPlaying]);
 
     const selectTrack = useCallback(
-        (index: number) => {
+        (index: number, forcePlay?: boolean) => {
             if (index < 0 || index >= BGM_PLAYLIST.length || !bgmRef.current) return;
             const targetTrack = BGM_PLAYLIST[index];
-            const wasPlaying = isBgmPlaying;
+            const shouldPlay = typeof forcePlay === 'boolean' ? forcePlay : isBgmPlaying;
 
             setCurrentTrackIndex(index);
-            try {
-                sessionStorage.removeItem('pathly_audio_time');
-            } catch {}
             bgmRef.current.pause();
             bgmRef.current.src = targetTrack.src;
             bgmRef.current.currentTime = 0;
             bgmRef.current.load();
 
-            if (wasPlaying || isAutoplayEnabled) {
+            if (shouldPlay) {
                 bgmRef.current
                     .play()
                     .then(() => setIsBgmPlaying(true))
-                    .catch(() => setIsBgmPlaying(false));
+                    .catch((err) => {
+                        console.warn('Audio playback was prevented by the browser:', err);
+                        setIsBgmPlaying(false);
+                    });
+            } else {
+                setIsBgmPlaying(false);
             }
         },
-        [isBgmPlaying, isAutoplayEnabled],
+        [isBgmPlaying],
     );
 
     const nextTrack = useCallback(() => {
@@ -295,18 +257,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         setIsSfxEnabled((prev) => !prev);
     }, []);
 
-    const toggleAutoplay = useCallback(() => {
-        setIsAutoplayEnabled((prev) => {
-            const next = !prev;
-            if (next && !isBgmPlaying && bgmRef.current) {
-                bgmRef.current
-                    .play()
-                    .then(() => setIsBgmPlaying(true))
-                    .catch(() => {});
-            }
-            return next;
-        });
-    }, [isBgmPlaying]);
+    const toggleAutoNext = useCallback(() => {
+        setIsAutoNextEnabled((prev) => !prev);
+    }, []);
 
     const playClick = useCallback(() => {
         if (!isSfxEnabled || typeof Audio === 'undefined') return;
@@ -333,14 +286,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
             value={{
                 isBgmPlaying,
                 isSfxEnabled,
-                isAutoplayEnabled,
+                isAutoNextEnabled,
+                isAutoplayEnabled: isAutoNextEnabled,
+                isDockVisible,
                 bgmVolume,
                 currentTrackIndex,
                 currentTrack,
                 tracks: BGM_PLAYLIST,
                 toggleBgm,
                 toggleSfx,
-                toggleAutoplay,
+                toggleAutoNext,
+                toggleAutoplay: toggleAutoNext,
+                toggleDockVisibility,
                 setBgmVolume,
                 nextTrack,
                 prevTrack,
@@ -360,14 +317,18 @@ export function useAudio(): AudioContextValue {
         return {
             isBgmPlaying: false,
             isSfxEnabled: true,
-            isAutoplayEnabled: false,
+            isAutoNextEnabled: true,
+            isAutoplayEnabled: true,
+            isDockVisible: true,
             bgmVolume: 0.3,
             currentTrackIndex: 0,
             currentTrack: BGM_PLAYLIST[0],
             tracks: BGM_PLAYLIST,
             toggleBgm: () => {},
             toggleSfx: () => {},
+            toggleAutoNext: () => {},
             toggleAutoplay: () => {},
+            toggleDockVisibility: () => {},
             setBgmVolume: () => {},
             nextTrack: () => {},
             prevTrack: () => {},

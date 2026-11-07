@@ -1,5 +1,6 @@
 import { useState, FormEventHandler } from 'react';
 import { useForm } from '@inertiajs/react';
+import { useAudio } from '@/Features/Audio/context/AudioContext';
 
 interface ProfileIdentityUser {
     id: number;
@@ -14,6 +15,7 @@ interface ProfileIdentityCardProps {
 
 export default function ProfileIdentityCard({ user }: ProfileIdentityCardProps) {
     const [isEditing, setIsEditing] = useState(false);
+    const { isDockVisible, toggleDockVisibility, playClick } = useAudio();
 
     const { data, setData, patch, processing, errors } = useForm({
         name: user.name,
@@ -109,6 +111,55 @@ export default function ProfileIdentityCard({ user }: ProfileIdentityCardProps) 
                         Student Account
                     </span>
                 </div>
+            </div>
+
+            {/* Ambient Study Audio Dock Settings Row */}
+            <div className="mt-6 pt-5 border-t border-charcoal/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-charcoal bg-lavender text-charcoal shadow-[1px_1px_0px_#29243A]">
+                        <svg
+                            className="h-4.5 w-4.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 className="font-heading text-sm font-bold text-charcoal leading-snug">
+                            Ambient Study Audio Dock
+                        </h3>
+                        <p className="font-sans text-xs text-muted">
+                            Show the floating Lo-Fi music and sound effects controller
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isDockVisible}
+                    onClick={() => {
+                        playClick();
+                        toggleDockVisibility();
+                    }}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-charcoal transition-colors duration-200 ease-in-out focus:outline-none shadow-[1px_1px_0px_#29243A] self-start sm:self-center ${
+                        isDockVisible ? 'bg-purple' : 'bg-charcoal/20'
+                    }`}
+                    aria-label="Toggle floating audio dock visibility"
+                >
+                    <span
+                        className={`pointer-events-none inline-block h-4.5 w-4.5 transform rounded-full border border-charcoal bg-white shadow-[0.5px_0.5px_0px_#29243A] transition-transform duration-200 ease-in-out mt-[1px] ${
+                            isDockVisible ? 'translate-x-5' : 'translate-x-0.5'
+                        }`}
+                    />
+                </button>
             </div>
         </div>
     );

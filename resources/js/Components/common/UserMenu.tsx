@@ -35,7 +35,7 @@ export default function UserMenu() {
                     href={route('register')}
                     className="inline-flex sm:hidden items-center rounded-full border-2 border-charcoal bg-white px-3 py-1 font-heading text-xs font-bold text-charcoal shadow-[2px_2px_0px_#29243A]"
                 >
-                    Sign In
+                    Sign Up
                 </Link>
             </div>
         );
@@ -95,22 +95,6 @@ export default function UserMenu() {
                                 <span>My Student Profile</span>
                             </span>
                             <span className="text-purple">→</span>
-                        </Link>
-                        <Link
-                            href={route('quiz.results')}
-                            onClick={() => setIsOpen(false)}
-                            className="flex items-center justify-between rounded-xl px-3 py-2 text-charcoal hover:bg-cream transition-colors"
-                        >
-                            <span>Saved Career Matches</span>
-                            <span className="text-purple">↗</span>
-                        </Link>
-                        <Link
-                            href={route('careers')}
-                            onClick={() => setIsOpen(false)}
-                            className="flex items-center justify-between rounded-xl px-3 py-2 text-charcoal hover:bg-cream transition-colors"
-                        >
-                            <span>Explore Careers</span>
-                            <span className="text-purple">↗</span>
                         </Link>
                     </div>
 
